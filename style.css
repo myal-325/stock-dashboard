@@ -1,0 +1,68 @@
+/* yal — 站点样式（从 index.html 的内联样式抽出） */
+:root {
+  --bg: #0f1115;
+  --fg: #e8eaf0;
+  --muted: #9aa3b2;
+  --line: #232833;
+  --accent: #7cc4ff;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #fbfbfd;
+    --fg: #171a21;
+    --muted: #5d6673;
+    --line: #e6e8ee;
+    --accent: #0b63c5;
+  }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", Roboto, Helvetica, Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8vh 24px;
+  text-align: center;
+}
+main { max-width: 640px; width: 100%; }
+.mark {
+  font-size: clamp(44px, 12vw, 88px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin: 0;
+}
+.mark span { color: var(--accent); }
+.sub {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+.rule {
+  width: 64px;
+  height: 1px;
+  background: var(--line);
+  margin: 40px auto;
+}
+.placeholder {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+footer {
+  position: fixed;
+  bottom: 18px;
+  left: 0;
+  right: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  opacity: .8;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }

@@ -9,6 +9,8 @@
 
 ```
 index.html   # 首页（占位）
+style.css    # 样式（原 index.html 内联样式已抽出）
+script.js    # 脚本（页脚年份）
 .nojekyll    # 跳过 Jekyll，静态文件原样发布
 ```
 
@@ -22,7 +24,7 @@ python -m http.server 8080
 
 ## 修改
 
-改 `index.html` 即可，提交后 GitHub Pages 一般 30~60 秒生效。
+改 `index.html`、`style.css`、`script.js` 即可，提交后 GitHub Pages 一般 30~60 秒生效。
 
 ```bash
 git add -A && git commit -m "update" && git push
