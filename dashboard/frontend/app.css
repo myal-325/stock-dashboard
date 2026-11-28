@@ -141,3 +141,9 @@ body{background:#f3f4f6}
   .mt .mc{font-size:12px}
   .doc{font-size:13px}
 }
+
+/* 关键读数：判定这类长文本行，值紧跟标签左对齐，不要 space-between 拉出大洞 */
+.railcard .rl:first-child{gap:8px}
+.railcard .rl:first-child>span{letter-spacing:-.02em}
+.railcard .rl:first-child>b{flex:1 1 auto;text-align:left;white-space:normal;font-size:13.5px;letter-spacing:-.03em;line-height:1.5}
+.railcard .rl>b{letter-spacing:-.03em;font-size:13.5px}
