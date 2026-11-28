@@ -408,3 +408,38 @@ body::after{
   pointer-events:none;opacity:0;transition:opacity .12s;white-space:normal}
 .gtip.measuring{opacity:0!important;left:-9999px;top:0}
 .gtip.on{opacity:1}
+
+/* ===== 最终：取消背景效果 / 分区标题显眼 / 观察名单与整体一致 ===== */
+body::before,body::after{content:none!important;display:none!important;background:none!important;filter:none!important}
+html,body{background:#f1f2f4!important}
+.topbar{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  border-bottom:1px solid var(--line)!important;box-shadow:none!important}
+.wb{background:#fff!important;border:1px solid var(--line)!important;box-shadow:0 1px 2px rgba(16,24,40,.04)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.main>.mkt,.main>.bmp,.main>.two>.card,.main>.sects>.sect,.rail>.card,.main>.two{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+.main>.mkt,.main>.bmp,.main>.two>.card,.main>.sects>.sect,.rail>.card{
+  background:#fff!important;border:1px solid var(--line)!important}
+
+/* 分区标题：整条底色 + 竖杠 + 加粗 */
+.main>.secttl{margin:0!important;padding:9px 14px!important;border-radius:10px!important;
+  background:#f6f7f9!important;border:1px solid var(--line)!important;box-shadow:none!important}
+.main>.secttl h2{font-size:14.5px!important;font-weight:800!important;color:#111418!important;letter-spacing:0!important}
+.main>.secttl h2::before{content:'';display:inline-block;width:3px;height:14px;margin-right:8px;
+  vertical-align:-2px;border-radius:2px;background:var(--up)}
+.main>.secttl .cnote{font-size:11.5px!important;color:var(--mut)!important}
+@media(max-width:900px){
+  .main>.secttl{padding:8px 12px!important}
+  .main>.secttl h2{font-size:13.5px!important}
+}
+
+/* 观察名单：去掉内层小卡，改成清单行，和整体一致 */
+.grid2{gap:12px!important;align-items:stretch!important}
+.grid2>.sect{border:1px solid var(--line)!important;border-radius:10px!important;padding:12px 14px!important;background:#fff!important}
+.grid2>.sect .stk,.stk{border:0!important;border-radius:0!important;background:transparent!important;
+  padding:8px 0!important;margin:0!important;border-top:1px dashed var(--line)!important}
+.grid2>.sect .stk:first-child,.stk:first-child{border-top:0!important;padding-top:2px!important}
+
+/* 分区标题与其内容贴紧，和上一块拉开 */
+.main>.secttl{margin-bottom:-6px!important}
+.main>.secttl+.mkt,.main>.secttl+.bmp,.main>.secttl+.two,.main>.secttl+.sects{margin-top:0!important}
