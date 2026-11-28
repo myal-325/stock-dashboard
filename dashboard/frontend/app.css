@@ -245,12 +245,41 @@ body{background:#f3f4f6}
   .rail{gap:10px;border-top:0}
 }
 
-/* 页面背景图（雨夜街景）：固定铺满 + 浅色遮罩，保证读数对比度 */
+/* 页面背景图（雨夜街景）——玻璃方案：背景本身虚化，不用浅色遮罩压白 */
 body{position:relative;min-height:100vh}
-body::before{content:'';position:fixed;inset:0;z-index:-2;background:url('https://cdn.jsdelivr.net/gh/myal-325/pic-go@main/img/bg.jpg') center/cover no-repeat}
-body::after{content:'';position:fixed;inset:0;z-index:-1;background:rgba(250,250,252,.30)}
-.wb{background:rgba(255,255,255,.54)}
-.main>.mkt,.main>.bmp,.main>.two>.card,.main>.sects>.sect,.rail>.card{background:rgba(255,255,255,.97)}
+body::before{
+  content:'';position:fixed;inset:0;z-index:-2;
+  background:url('https://cdn.jsdelivr.net/gh/myal-325/pic-go@main/img/bg.jpg') center/cover no-repeat;
+  filter:blur(3px) saturate(280%) contrast(1.28) brightness(1.12);
+  transform:scale(1.04);
+}
+/* 只留一层很淡的暗角，避免四角发亮抢视线，不改变整体明暗 */
+body::after{
+  content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(120% 80% at 50% 0%,rgba(8,12,20,0) 45%,rgba(8,12,20,.28) 100%);
+}
+/* 底板：玻璃（模糊 + 增色 + 叠白 + 亮边 + 内发光厚度） */
+.wb{
+  background:linear-gradient(180deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.10) 55%,rgba(255,255,255,.16) 100%);
+  -webkit-backdrop-filter:blur(12px) saturate(200%);
+  backdrop-filter:blur(20px) saturate(180%);
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 56px rgba(255,255,255,.32),0 24px 64px rgba(6,10,18,.38);
+}
+/* 卡片：略透的白，叠在玻璃上，保证读数清晰 */
+.main>.mkt,.main>.bmp,.main>.two>.card,.main>.sects>.sect,.rail>.card{
+  background:rgba(255,255,255,.76);
+  -webkit-backdrop-filter:blur(10px) saturate(170%);
+  backdrop-filter:blur(10px) saturate(170%);
+  border:1px solid rgba(255,255,255,.6);
+  box-shadow:inset 0 0 18px rgba(255,255,255,.35),0 8px 24px rgba(6,10,18,.14);
+}
 
 /* 背景图下的章节标题：加一层浅色底，避免压在图上读不清 */
-.main>.secttl{background:rgba(255,255,255,.78);border:1px solid rgba(228,230,234,.9);border-radius:8px;padding:7px 12px;margin:0 0 8px}
+.main>.secttl{
+  background:rgba(255,255,255,.55);
+  -webkit-backdrop-filter:blur(12px) saturate(160%);
+  backdrop-filter:blur(12px) saturate(160%);
+  border:1px solid rgba(255,255,255,.5);border-radius:8px;padding:7px 12px;margin:0 0 8px;
+  box-shadow:inset 0 0 12px rgba(255,255,255,.25);
+}
