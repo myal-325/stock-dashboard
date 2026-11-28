@@ -222,3 +222,25 @@ body{background:#f3f4f6}
   .main>.sects>.sect{padding:14px}
   .rail{border-left:0;border-top:1px solid var(--line)}
 }
+
+/* ===== 最终版：白色底板 + 分区卡片，卡片之间的缝是白的（没有灰缝） ===== */
+.wb{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+    padding:12px;gap:12px;margin:16px auto 60px;align-items:start}
+.main{min-width:0;display:flex;flex-direction:column;gap:12px}
+.main>.secttl{margin:0;padding:0 2px}
+.main>.mkt,.main>.bmp{margin:0!important;border:1px solid var(--line);border-radius:10px;
+    overflow:hidden;background:var(--panel)}
+.main>.mkt .mt,.main>.bmp .bm{background:var(--panel)}
+.main>.two{margin:0!important;gap:12px;border:0;border-radius:0}
+.main>.two>.card{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:14px 16px 12px}
+.main>.sects{gap:12px;border:0}
+.main>.sects>.sect{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:14px 16px}
+.rail{gap:12px;border-left:0;position:static}
+.rail>.card{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:0!important;padding:14px 16px}
+@media (max-width:900px){
+  .wb{padding:10px;gap:10px;margin:12px auto 40px}
+  .main{gap:10px}
+  .main>.two{gap:10px}
+  .main>.sects{gap:10px}
+  .rail{gap:10px;border-top:0}
+}
