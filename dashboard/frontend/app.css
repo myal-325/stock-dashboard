@@ -93,8 +93,8 @@
 .sects{display:flex;flex-direction:column;gap:12px}
 .sect{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;
   box-shadow:none;min-width:0}
-.sect h3{margin:0 0 8px;font-size:12.5px;font-weight:650;color:var(--fg)}
-.sect .doc{font-size:13px;line-height:1.75;color:var(--fg2)}
+.sect h3{margin:0 0 6px;font-size:12px;font-weight:650;color:var(--fg);letter-spacing:.01em}
+.sect .doc{font-size:12.5px;line-height:1.62;color:var(--fg2)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
 
 @media (max-width:1180px){.mkt{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -283,3 +283,28 @@ body::after{
   border:1px solid rgba(255,255,255,.5);border-radius:8px;padding:7px 12px;margin:0 0 8px;
   box-shadow:inset 0 0 12px rgba(255,255,255,.25);
 }
+
+/* 排版精简：右栏单卡、节间距收紧 */
+.rail>{position:static}
+.railcard{padding:12px 14px}
+.railcard .selwrap{margin-bottom:8px}
+.railcard .rl{padding:6px 0}
+.railcard .rl:first-of-type{padding-top:0}
+.main>.sects{gap:8px}
+.main>.sects>.sect{padding:12px 14px}
+.main>.secttl{padding:6px 11px;margin:0 0 8px}
+.main>.secttl h2{font-size:13px}
+.bmp .bm{padding:12px 14px}
+
+/* 右栏随滚动跟随 + 正文紧凑 */
+.rail{position:sticky;top:70px;align-self:start}
+@media (max-width:900px){.rail{position:static}}
+.doc,.sect,.stk{line-height:1.5}
+.doc .p,.doc .li{line-height:1.5}
+
+/* 精简第二轮：正文与卡片内边距再收一档 */
+.main>.sects>.sect{padding:10px 13px}
+.main>.secttl{padding:5px 10px;margin:0 0 6px}
+.main>.secttl h2{font-size:12.5px}
+.doc{line-height:1.62}
+.stk{padding:8px 10px}
