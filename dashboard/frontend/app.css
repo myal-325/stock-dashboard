@@ -24,7 +24,7 @@
 .doc .down{color:var(--down)}
 .doc .dim{color:var(--dim)}
 
-.railcard .rl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.railcard .rl{letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}
 .railcard .rl>span{flex:0 0 auto;white-space:nowrap}
 .railcard .rl>b{flex:1 1 auto;text-align:right;white-space:nowrap}
 .railcard .rl:last-child{border-bottom:0}
@@ -76,7 +76,7 @@
 
 .mkt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0}
 .mkt .mt{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;
-  box-shadow:0 1px 2px rgba(16,24,40,.05);display:flex;flex-direction:column;gap:2px;min-width:0}
+  box-shadow:none;display:flex;flex-direction:column;gap:2px;min-width:0}
 .mkt .mt .mk{font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mkt .mt .mv{font-size:22px;font-weight:650;line-height:1.2;white-space:nowrap;
   font-variant-numeric:tabular-nums;transform-origin:left center}
@@ -86,13 +86,13 @@
 
 .bmp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 0}
 .bmp .bm{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;
-  box-shadow:0 1px 2px rgba(16,24,40,.05);min-width:0}
+  box-shadow:none;min-width:0}
 .bmp .bm .mk{font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bmp .bm .mv{font-size:20px;font-weight:650;line-height:1.25;margin-top:2px;font-variant-numeric:tabular-nums}
 
 .sects{display:flex;flex-direction:column;gap:12px}
 .sect{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;
-  box-shadow:0 1px 2px rgba(16,24,40,.05);min-width:0}
+  box-shadow:none;min-width:0}
 .sect h3{margin:0 0 8px;font-size:12.5px;font-weight:650;color:var(--fg)}
 .sect .doc{font-size:13px;line-height:1.75;color:var(--fg2)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
@@ -109,8 +109,8 @@
 body{background:#f3f4f6}
 .sect .doc{padding:0;margin:0}
 .sect h3{color:#111418}
-.sect{box-shadow:0 1px 3px rgba(16,24,40,.06)}
-.mkt .mt,.bmp .bm{box-shadow:0 1px 3px rgba(16,24,40,.06)}
+.sect{box-shadow:none}
+.mkt .mt,.bmp .bm{box-shadow:none}
 .sects .sect .doc .h{display:none}
 
 /* 观察两栏：等高 + 内部股票卡 */
