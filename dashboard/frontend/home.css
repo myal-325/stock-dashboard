@@ -98,7 +98,7 @@ body{
 }
 /* 底部中心引文：与按钮同量级 */
 .quote{
-  position:absolute;right:clamp(14px,3vw,40px);bottom:calc(clamp(36px,7vh,76px) + 9px);text-align:right;
+  position:absolute;right:calc(clamp(18px,3.2vw,40px) + 9px);bottom:clamp(36px,7vh,76px);text-align:right;
   margin:0;white-space:nowrap;
   font-family:Georgia,"Songti SC","Noto Serif SC",serif;font-style:normal;
   font-size:clamp(8px,.95vw,13px);line-height:1.5;letter-spacing:.06em;
@@ -107,7 +107,7 @@ body{
 }
 @media (max-width:640px){
   .mark{left:14px;bottom:56px;transform:scale(1.05);transform-origin:left bottom}
-  .quote{font-size:14px;letter-spacing:.04em;right:14px;bottom:64px}
+  .quote{font-size:14px;letter-spacing:.04em;right:23px;bottom:64px}
   .brandmk{font-size:15px}
 }
 
@@ -125,11 +125,9 @@ body::after{
 }
 @keyframes bgIn{from{opacity:0}to{opacity:1}}
 @keyframes bgOut{from{opacity:1}to{opacity:0}}
-}
 @keyframes riseIn{
   from{opacity:0;transform:translateY(.5em);clip-path:inset(110% 0 -6% 0)}
   to{opacity:1;transform:translateY(0);clip-path:inset(-40% -30% -40% -30%)}
-}
 }
 .avatar{animation:riseIn .95s cubic-bezier(.16,1,.3,1) 1.15s both}
 .brandmk{animation:riseIn .95s cubic-bezier(.16,1,.3,1) 1.22s both}
@@ -140,6 +138,10 @@ body::after{
 .mark .l3{animation:riseIn 1s cubic-bezier(.16,1,.3,1) 1.64s both}
 .quote{animation:riseIn 1s cubic-bezier(.16,1,.3,1) 1.74s both}
 .avatar,.brandmk,.nav .iconbtn,.mark span,.quote{will-change:transform,opacity;backface-visibility:hidden}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){
-  body::before,body::after,.avatar,.brandmk,.nav .iconbtn,.mark span,.quote{animation:none!important}
+  body::before,body::after{animation:none!important}
+  .avatar,.brandmk,.nav .iconbtn,.mark span,.quote{
+    animation-name:fadeIn!important;animation-duration:.45s!important;
+  }
 }
