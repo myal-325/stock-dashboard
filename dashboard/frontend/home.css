@@ -27,21 +27,34 @@ body{
   border:2px solid rgba(255,255,255,.85);
   box-shadow:0 8px 22px rgba(8,16,30,.28),inset 0 0 0 1px rgba(255,255,255,.25);
 }
-.nav{display:flex;align-items:center;gap:10px}
+.nav{display:flex;align-items:center;gap:12px}
 .iconbtn{
-  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
-  color:#fff;text-decoration:none;transition:transform .16s ease,background .16s ease;
+  position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  color:#fff;text-decoration:none;background:transparent;border:1px solid transparent;
+  transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .16s ease;
 }
-.iconbtn svg{width:20px;height:20px;display:block}
-.iconbtn:hover{background:rgba(255,255,255,.24)}
+.iconbtn svg{width:21px;height:21px;display:block;filter:drop-shadow(0 1px 2px rgba(8,16,30,.38))}
+.iconbtn:hover,.iconbtn:focus-visible{
+  background:rgba(255,255,255,.10);
+  border-color:rgba(255,255,255,.75);
+  -webkit-backdrop-filter:blur(16px) saturate(180%);
+  backdrop-filter:blur(16px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 0 5px rgba(255,255,255,.05),0 10px 26px rgba(8,16,30,.22);
+}
 .iconbtn:active{transform:scale(.96)}
 .iconbtn .tt{
-  position:absolute;top:54px;right:0;white-space:nowrap;font-size:11.5px;letter-spacing:.02em;
-  padding:5px 9px;border-radius:8px;background:rgba(12,18,28,.72);opacity:0;pointer-events:none;
-  transition:opacity .16s ease;
+  position:absolute;top:calc(100% + 10px);left:50%;
+  transform:translateX(-50%) translateY(-4px);
+  padding:4px 10px;border-radius:999px;white-space:nowrap;
+  font-size:11.5px;letter-spacing:.02em;color:#fff;
+  background:rgba(12,18,28,.62);
+  -webkit-backdrop-filter:blur(10px) saturate(160%);backdrop-filter:blur(10px) saturate(160%);
+  border:1px solid rgba(255,255,255,.24);
+  box-shadow:0 6px 18px rgba(8,16,30,.22);
+  opacity:0;pointer-events:none;
+  transition:opacity .16s ease,transform .16s ease;
 }
-.iconbtn{position:relative}
-.iconbtn:hover .tt{opacity:1}
+.iconbtn:hover .tt,.iconbtn:focus-visible .tt{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* 左下：艺术字 */
 .mark{align-self:end;justify-self:start;line-height:1;padding-bottom:6px;user-select:none}
