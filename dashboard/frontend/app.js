@@ -287,7 +287,6 @@ createApp({
     const railRows = computed(() => {
       const b = breadth.value;
       return [
-        ['判定', verdict.value || '—'],
         ['护盘裂口', gapLast.value == null ? '—' : fmtN(gapLast.value, 2) + 'pp'],
         ['最高连板', b.max_board == null ? '—' : b.max_board + ' 板'],
         ['晋级率', b.promote == null ? '—' : fmtN(b.promote, 2)],
@@ -318,7 +317,7 @@ createApp({
 
   <div class="wb">
     <div class="main">
-      <div class="secttl"><h2>今日大盘</h2><span class="cnote">收盘快照</span></div>
+      <div class="secttl"><h2>今日大盘</h2></div>
       <div class="mkt">
         <div v-for="(t,i) in tiles" :key="i" class="mt">
           <div class="mk">{{ t.label }}</div>
@@ -413,14 +412,9 @@ createApp({
 
     <aside class="rail">
       <section class="card railcard">
-        <div class="mk">复盘日期</div>
         <div class="selwrap"><select v-model="date">
           <option v-for="d in data.dates" :key="d" :value="d">{{ d }}</option>
         </select></div>
-        <div class="cnote" style="margin-top:6px">收盘后快照 · 无实时行情</div>
-      </section>
-      <section class="card railcard" style="margin-top:12px">
-        <div class="mk">关键读数</div>
         <div class="rl" v-for="(r,i) in railRows" :key="i"><span>{{ r[0] }}</span><b>{{ r[1] }}</b></div>
       </section>
     </aside>
