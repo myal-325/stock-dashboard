@@ -100,7 +100,7 @@ const LineChart = {
                 :cx="view.xs[hover]" :cy="view.y(s.vals[hover])" r="3" :fill="s.color"/>
       </g>
     </svg>
-    <div class="tip" :class="{on:hover>=0&&view}" ref="tip">
+    <Teleport to="body"><div class="tip" :class="{on:hover>=0&&view}" ref="tip">
       <template v-if="hover>=0&&view">
         <div style="color:#c9ced6;margin-bottom:3px">{{ dates[dates.length-view.k+hover] }}</div>
         <div v-for="(s,i) in view.ser" :key="'t'+i">
@@ -283,7 +283,7 @@ createApp({
     const obsSects = computed(() => docSects.value
       .filter((x) => /观察名单/.test(x.title))
       .map((x) => ({ ...x, blocks: groupStocks(x.lines) })));
-    const bodySects = computed(() => docSects.value.filter((x) => !/观察名单/.test(x.title)));
+    const bodySects = computed(() => docSects.value.filter((x) => !/观察名单/.test(x.title) && !/模拟账户|模拟仓|模拟盘/.test(x.title)));
     const railRows = computed(() => {
       const b = breadth.value;
       return [
