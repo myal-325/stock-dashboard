@@ -147,3 +147,56 @@ body{background:#f3f4f6}
 .railcard .rl:first-child>span{letter-spacing:-.02em}
 .railcard .rl:first-child>b{flex:1 1 auto;text-align:left;white-space:normal;font-size:13.5px;letter-spacing:-.03em;line-height:1.5}
 .railcard .rl>b{letter-spacing:-.03em;font-size:13.5px}
+
+/* 磁贴/宽度卡：去掉卡片之间的灰缝，合并成一张卡 + 1px 分隔线 */
+.mkt{gap:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:10px}
+.mkt .mt{background:transparent;border:0;border-right:1px solid var(--line);border-radius:0}
+.mkt .mt:nth-child(6n){border-right:0}
+.bmp{gap:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:12px}
+.bmp .bm{background:transparent;border:0;border-right:1px solid var(--line);border-radius:0;padding:12px 14px}
+.bmp .bm:last-child{border-right:0}
+@media (max-width:900px){
+  .mkt{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mkt .mt{border-bottom:1px solid var(--line)}
+  .mkt .mt:nth-child(6n){border-right:1px solid var(--line)}
+  .mkt .mt:nth-child(2n){border-right:0}
+  .mkt .mt:nth-last-child(-n+2){border-bottom:0}
+  .bmp{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bmp .bm{border-bottom:1px solid var(--line)}
+  .bmp .bm:last-child{border-right:0;border-bottom:0}
+  .bmp .bm:nth-child(2n){border-right:0}
+  .bmp .bm:nth-last-child(-n+2){border-bottom:0}
+}
+
+/* 同一板块内不再留灰缝：今日大盘（磁贴+宽度卡）拼成一张，两张图卡拼成一张 */
+.mkt{margin-top:10px;border-radius:var(--r) var(--r) 0 0;border-bottom:0}
+.bmp{margin-top:0;border-radius:0 0 var(--r) var(--r)}
+.two{gap:0}
+.two>.card:first-child{border-radius:var(--r) 0 0 var(--r);border-right:0}
+.two>.card:last-child{border-radius:0 var(--r) var(--r) 0}
+@media (max-width:900px){
+  .mkt{border-radius:var(--r) var(--r) 0 0}
+  .bmp{border-radius:0 0 var(--r) var(--r);margin-top:0;border-top:0}
+  .two>.card:first-child{border-radius:var(--r) var(--r) 0 0;border-right:1px solid var(--line);border-bottom:0}
+  .two>.card:last-child{border-radius:0 0 var(--r) var(--r)}
+}
+
+/* 纵向也去缝：图卡与复盘分节贴合到同一条 1px 线上 */
+.two{margin-top:12px!important;border-radius:var(--r) var(--r) 0 0}
+.two>.card:first-child,.two>.card:last-child{border-bottom:0}
+.sects{gap:0}
+.sects>.sect{border-radius:0;border-top:0}
+.sects>.sect:first-child{border-top:1px solid var(--line)}
+.sects>.sect:last-child{border-radius:0 0 var(--r) var(--r)}
+.grid2{gap:0}
+.grid2>.sect{border-radius:0}
+@media (max-width:900px){
+  .two{border-radius:var(--r) var(--r) 0 0;border-bottom:1px solid var(--line)}
+  .sects>.sect:last-child{border-radius:0 0 var(--r) var(--r)}
+}
+
+/* 顶部大盘块与图卡块贴合；右栏两卡也贴合 */
+.two{margin-top:0!important}
+.bmp{border-bottom:0}
+.rail>.card:first-child{border-radius:var(--r) var(--r) 0 0;border-bottom:0}
+.rail>.card+ .card{margin-top:0!important;border-radius:0 0 var(--r) var(--r)}
