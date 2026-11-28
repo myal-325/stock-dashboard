@@ -7,3 +7,6 @@ __pycache__/
 *.class
 .DS_Store
 Thumbs.db
+
+# GitHub Contents API 临时文件
+_put*.json
