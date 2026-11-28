@@ -19,7 +19,7 @@ body{
 .page{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(18px,3.2vw,40px)}
 
 /* 顶栏：左上头像 / 右上图标 */
-.top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
 .who{display:flex;align-items:center;gap:10px}
 .avatar{
   width:clamp(30px,3vw,36px);height:clamp(30px,3vw,36px);border-radius:50%;
@@ -27,7 +27,7 @@ body{
   border:1px solid rgba(255,255,255,.45);
   box-shadow:0 3px 10px rgba(8,16,30,.22);
 }
-.nav{display:flex;align-items:center;gap:6px}
+.nav{display:flex;align-items:center;gap:6px;margin-bottom:-9px}
 .iconbtn{
   position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
   color:rgba(230,236,244,.72);text-decoration:none;background:transparent;border:1px solid transparent;
