@@ -200,3 +200,25 @@ body{background:#f3f4f6}
 .bmp{border-bottom:0}
 .rail>.card:first-child{border-radius:var(--r) var(--r) 0 0;border-bottom:0}
 .rail>.card+ .card{margin-top:0!important;border-radius:0 0 var(--r) var(--r)}
+
+/* 整页就是一张大卡片：白底 + 1px 描边 + 12px 圆角，内部分区只用 1px 线，不再有灰缝 */
+.wb{gap:0;padding:0;margin:16px auto 60px;background:var(--panel);border:1px solid var(--line);
+    border-radius:var(--r);align-items:start}
+.main{min-width:0;padding:0}
+.main>.secttl{padding:16px 18px 10px;margin:0}
+.main>.mkt,.main>.bmp,.main>.two,.main>.sects{margin:0!important;border:0;border-radius:0;border-top:1px solid var(--line)}
+.main>.two{gap:0}
+.main>.two>.card{border:0;border-radius:0;padding:14px 16px 12px}
+.main>.two>.card:first-child{border-right:1px solid var(--line)}
+.main>.sects{gap:0}
+.main>.sects>.sect{border:0;border-radius:0;padding:16px 18px;border-top:1px solid var(--line)}
+.main>.sects>.sect:first-child{border-top:0}
+.rail{position:static;gap:0;border-left:1px solid var(--line)}
+.rail>.card{border:0;border-radius:0;margin:0!important;padding:14px 16px}
+.rail>.card+.card{border-top:1px solid var(--line)}
+@media (max-width:900px){
+  .wb{margin:12px auto 40px}
+  .main>.secttl{padding:14px 14px 8px}
+  .main>.sects>.sect{padding:14px}
+  .rail{border-left:0;border-top:1px solid var(--line)}
+}
