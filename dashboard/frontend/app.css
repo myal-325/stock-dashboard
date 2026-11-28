@@ -304,7 +304,44 @@ body::after{
 
 /* 精简第二轮：正文与卡片内边距再收一档 */
 .main>.sects>.sect{padding:10px 13px}
-.main>.secttl{padding:5px 10px;margin:0 0 6px}
+.main>.secttl{padding:6px 13px;margin:0 0 6px}
 .main>.secttl h2{font-size:12.5px}
 .doc{line-height:1.62}
 .stk{padding:8px 10px}
+
+/* ===== 界面元素统一：一套 token ===== */
+:root{
+  --fs-h:12.5px;    /* 块标题 */
+  --fs-l:11.5px;    /* 小标签 / 刻度 / 图例 */
+  --fs-b:12.5px;    /* 正文 */
+  --fs-n:20px;      /* 主数值 */
+  --fs-n2:13.5px;   /* 次数值 */
+  --r-card:10px;    /* 卡片圆角 */
+}
+/* 块标题：磁贴区外的所有标题同字号同字重 */
+.secttl h2,.sect h3,.ehead h2,.mktcard .ctitle,.railcard .mk{
+  font-size:var(--fs-h);font-weight:650;color:var(--fg);letter-spacing:.01em;
+}
+/* 主数值：磁贴、宽度卡统一 20px */
+.mkt .mt .mv,.bmp .bm .mv,.mt .mv.nowrap,.mt .mv.nowrap span{font-size:var(--fs-n);font-weight:650}
+/* 次数值 */
+.mkt .mt .mc,.railcard .rl b,.bm .mc{font-size:var(--fs-n2);font-weight:650}
+/* 小标签 */
+.mkt .mt .mk,.mkt .mt .mnote,.bmp .bm .mk,.bmp .bm .mnote,.cnote,.railcard .rl>span,.elegend,.etick,.hd-sub{
+  font-size:var(--fs-l);
+}
+/* 正文 */
+.doc,.sect .doc{font-size:var(--fs-b)}
+/* 卡片内边距与圆角统一 */
+.main>.mkt,.main>.bmp{border-radius:var(--r-card)}
+.main>.two>.card,.main>.sects>.sect,.rail>.card{padding:11px 13px;border-radius:var(--r-card)}
+.main>.secttl{border-radius:8px}
+/* seg / 缩放按钮统一尺寸 */
+.seg button,.zctl button{height:25px;font-size:11.5px;padding:0 8px;border-radius:8px}
+
+/* 窄屏：统一 token 之后再做一次降档，避免 20px 数字被裁 */
+@media (max-width:900px){
+  .mkt .mt .mv,.bmp .bm .mv,.mt .mv.nowrap,.mt .mv.nowrap span{font-size:17px}
+  .railcard .rl b{font-size:13px}
+  .mkt .mt .mc{font-size:11.5px}
+}
