@@ -61,7 +61,7 @@ body{
 .mark{
   display:flex;flex-direction:column;align-items:flex-start;gap:0;
   transform:scale(1.4);transform-origin:0 100%;
-  margin-left:0;margin-bottom:clamp(14px,5vh,54px);
+  margin-left:0;margin-bottom:clamp(4px,1.2vh,12px);
   font-family:Georgia,"Times New Roman","Songti SC",serif;color:#fff;
   text-shadow:0 3px 26px rgba(10,12,16,.55),0 1px 3px rgba(10,12,16,.5);
 }
@@ -88,6 +88,6 @@ body{
 }
 
 @media (max-width:640px){
-  .mark{transform:scale(1.05);margin-bottom:14px}
+  .mark{transform:scale(1.05);margin-bottom:6px}
   .mark .l3{letter-spacing:.16em}
 }
