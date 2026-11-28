@@ -98,7 +98,7 @@ body{
 }
 /* 底部中心引文：与按钮同量级 */
 .quote{
-  position:absolute;right:clamp(14px,3vw,40px);bottom:clamp(14px,3.4vh,30px);text-align:right;
+  position:absolute;right:clamp(14px,3vw,40px);bottom:calc(clamp(36px,7vh,76px) + 9px);text-align:right;
   margin:0;white-space:nowrap;
   font-family:Georgia,"Songti SC","Noto Serif SC",serif;font-style:normal;
   font-size:clamp(8px,.95vw,13px);line-height:1.5;letter-spacing:.06em;
