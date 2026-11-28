@@ -422,20 +422,42 @@ createApp({
 </template>`,
 }).mount('#app');
 
-/* ⓘ 说明气泡：CSS 用 --tippx/--tippy/--tipw 定位，这里按视口实时算，避免溢出 */
+/* ⓘ 说明气泡：挂到 body 的单一浮层，避开卡片 backdrop-filter 造成的 fixed 定位基准偏移 */
 (function(){
+  const box = document.createElement('div');
+  box.className = 'gtip';
+  document.body.appendChild(box);
+
   function place(el){
+    const text = el.getAttribute('data-tip') || '';
+    if (!text) return;
+    box.textContent = text;
+    box.classList.add('measuring');
     const r = el.getBoundingClientRect();
-    const w = Math.min(250, window.innerWidth - 44);
-    const left = Math.max(12, Math.min(r.left - 6, window.innerWidth - 12 - w));
-    el.style.setProperty('--tipw', w + 'px');
-    el.style.setProperty('--tippx', left + 'px');
-    el.style.setProperty('--tippy', (r.bottom + 8) + 'px');
+    const w = box.offsetWidth, h = box.offsetHeight;
+    const vw = window.innerWidth, vh = window.innerHeight;
+    let left = r.left + r.width / 2 - w / 2;
+    left = Math.max(10, Math.min(left, vw - w - 10));
+    let top = r.bottom + 8;
+    if (top + h > vh - 8) top = Math.max(8, r.top - h - 8);
+    box.style.left = left + 'px';
+    box.style.top = top + 'px';
+    box.classList.remove('measuring');
+    box.classList.add('on');
   }
-  const handler = (e) => {
+  function hide(){ box.classList.remove('on'); }
+
+  const show = (e) => {
     const t = e.target;
     const el = t && t.closest ? t.closest('.info') : null;
     if (el) place(el);
   };
-  ['mouseover','focusin','touchstart','click'].forEach(ev => document.addEventListener(ev, handler, true));
+  const leave = (e) => {
+    const t = e.target;
+    const el = t && t.closest ? t.closest('.info') : null;
+    if (el) hide();
+  };
+  ['mouseover','focusin','touchstart','click'].forEach(ev => document.addEventListener(ev, show, true));
+  ['mouseout','focusout'].forEach(ev => document.addEventListener(ev, leave, true));
+  window.addEventListener('scroll', hide, true);
 })();
