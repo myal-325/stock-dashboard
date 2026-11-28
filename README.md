@@ -33,3 +33,12 @@ git pull          # 拉取改动
 ```
 
 > 本机全局 git 代理（127.0.0.1:7890）已失效，仓库内已把 `http.proxy` / `https.proxy` 置空；若换机器请自行确认代理设置。
+
+## 字体与图标
+
+继承自旧站 dsh-yal（现归档于 `site/`）：
+
+- 标题与中文等宽：`dashboard/frontend/assets/fonts/jbmm/`（JetBrains Maple Mono，183 个 woff2 分片约 11 MB，`jbmm.css` 按 unicode-range 逐片声明）
+- 数字与等宽：`dashboard/frontend/fonts/`（JetBrains Mono latin 400/700，SIL OFL 1.1，见 `OFL.txt`）
+- 站点图标：`dashboard/frontend/icons/`（`favicon/favicon.ico|svg|32.png`、`apple/apple-touch-icon.png`）
+- 正文中文仍走系统字体栈（与旧站一致），数字/图表刻度/卡片数值用 JetBrains Mono

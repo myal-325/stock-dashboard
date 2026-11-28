@@ -4,7 +4,7 @@
 .mktcard .mt:nth-child(6n){border-right:0}
 .mktcard .mkt{border-top:1px solid var(--line)}
 .mt .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.mt .duo .mv{font-size:24px}
+.mt .duo .mv{font-size:24px;font-family:var(--font-mono)}
 .mt .mnote{margin-top:2px;color:var(--dim);font-size:11.5px}
 
 .cw{position:relative;padding:2px 0 0}
@@ -120,3 +120,8 @@ body{background:#f3f4f6}
 .stk .sn{font-size:12.5px;font-weight:650;line-height:1.55;color:var(--fg)}
 .stk .sr{font-size:12px;line-height:1.65;color:var(--body);padding-left:0}
 .splain{font-size:12.5px;line-height:1.7;color:var(--body);margin-top:8px}
+
+/* 字体（移植自 dsh-yal）：数字与等宽场景统一 JetBrains Mono，标题用 JetBrains Maple Mono */
+.mt .mv,.mt .mc,.mt .ma,.mt .mnote,.mkt .bm,.mkt .bn,.secttl .cnote,
+.bmp .bv,.chart .etick,.elegend,.wcard .wc,.arow .av,.stk .sc{font-family:var(--font-mono)}
+.secttl h2,.mktcard .ctitle,.ehead h2{font-family:var(--font-title)}
