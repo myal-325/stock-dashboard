@@ -60,8 +60,8 @@ body{
 /* 左下：三行艺术字 */
 .mark{
   display:flex;flex-direction:column;align-items:flex-start;gap:0;
-  transform:scale(1.25);transform-origin:0 100%;
-  margin-left:clamp(4px,1.6vw,22px);margin-bottom:clamp(8px,3.4vh,40px);
+  transform:scale(2);transform-origin:0 100%;
+  margin-left:clamp(8px,4.4vw,64px);margin-bottom:clamp(14px,5vh,54px);
   font-family:Georgia,"Times New Roman","Songti SC",serif;color:#fff;
   text-shadow:0 2px 18px rgba(8,16,30,.45),0 1px 2px rgba(8,16,30,.35);
 }
@@ -85,4 +85,9 @@ body{
   .iconbtn{width:42px;height:42px;border-radius:12px}
   .mark{padding-bottom:2px}
   .sheet{padding:20px 18px}
+}
+
+@media (max-width:640px){
+  .mark{transform:scale(1.5);margin-bottom:14px}
+  .mark .l3{letter-spacing:.16em}
 }
