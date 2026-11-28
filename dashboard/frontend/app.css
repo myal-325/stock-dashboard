@@ -244,3 +244,13 @@ body{background:#f3f4f6}
   .main>.sects{gap:10px}
   .rail{gap:10px;border-top:0}
 }
+
+/* 页面背景图（雨夜街景）：固定铺满 + 浅色遮罩，保证读数对比度 */
+body{position:relative;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;z-index:-2;background:url('https://cdn.jsdelivr.net/gh/myal-325/pic-go@main/img/bg.jpg') center/cover no-repeat}
+body::after{content:'';position:fixed;inset:0;z-index:-1;background:rgba(250,250,252,.30)}
+.wb{background:rgba(255,255,255,.54)}
+.main>.mkt,.main>.bmp,.main>.two>.card,.main>.sects>.sect,.rail>.card{background:rgba(255,255,255,.97)}
+
+/* 背景图下的章节标题：加一层浅色底，避免压在图上读不清 */
+.main>.secttl{background:rgba(255,255,255,.78);border:1px solid rgba(228,230,234,.9);border-radius:8px;padding:7px 12px;margin:0 0 8px}
