@@ -1,0 +1,78 @@
+/* 首页：简洁 + 玻璃。背景图不做任何处理 */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:#8fb0c9 url("assets/home/bg.jpg") center center / cover no-repeat fixed;
+  font-family:"JetBrains Maple Mono",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:#fff;overflow:hidden;
+}
+
+/* 玻璃通用 */
+.glass{
+  background:rgba(255,255,255,.20);
+  -webkit-backdrop-filter:blur(18px) saturate(180%);
+  backdrop-filter:blur(18px) saturate(180%);
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 32px rgba(8,16,30,.18);
+}
+
+.page{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(18px,3.2vw,40px)}
+
+/* 顶栏：左上头像 / 右上图标 */
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.who{display:flex;align-items:center;gap:12px}
+.avatar{
+  width:clamp(52px,5vw,64px);height:clamp(52px,5vw,64px);border-radius:50%;
+  background:url("assets/home/avatar.jpg") center/cover no-repeat;
+  border:2px solid rgba(255,255,255,.85);
+  box-shadow:0 8px 22px rgba(8,16,30,.28),inset 0 0 0 1px rgba(255,255,255,.25);
+}
+.nav{display:flex;align-items:center;gap:10px}
+.iconbtn{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  color:#fff;text-decoration:none;transition:transform .16s ease,background .16s ease;
+}
+.iconbtn svg{width:20px;height:20px;display:block}
+.iconbtn:hover{background:rgba(255,255,255,.24)}
+.iconbtn:active{transform:scale(.96)}
+.iconbtn .tt{
+  position:absolute;top:54px;right:0;white-space:nowrap;font-size:11.5px;letter-spacing:.02em;
+  padding:5px 9px;border-radius:8px;background:rgba(12,18,28,.72);opacity:0;pointer-events:none;
+  transition:opacity .16s ease;
+}
+.iconbtn{position:relative}
+.iconbtn:hover .tt{opacity:1}
+
+/* 左下：艺术字 */
+.mark{align-self:end;justify-self:start;line-height:1;padding-bottom:6px;user-select:none}
+.mark .hello{
+  display:block;font-family:Georgia,"Times New Roman","Songti SC",serif;font-style:italic;
+  font-size:clamp(64px,9.5vw,132px);font-weight:400;letter-spacing:-.03em;
+  color:#fff;text-shadow:0 10px 34px rgba(8,16,30,.38),0 2px 6px rgba(8,16,30,.22);
+}
+.mark .yal{
+  display:block;margin-top:6px;font-size:clamp(16px,1.6vw,21px);font-weight:600;
+  letter-spacing:.34em;text-transform:lowercase;color:rgba(255,255,255,.96);
+  text-shadow:0 4px 16px rgba(8,16,30,.42);
+}
+
+/* 设置页复用 */
+.sheet{max-width:600px;margin:0 auto;border-radius:18px;padding:26px 26px 20px}
+.sheet.glass{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border-color:rgba(255,255,255,.78);color:#16202b}
+.sheet h1{margin:0 0 4px;font-size:19px;letter-spacing:.01em;color:#0f1720}
+.sheet .sub{margin:0 0 18px;font-size:12.5px;color:rgba(22,32,43,.68)}
+.row{display:flex;justify-content:space-between;gap:16px;padding:13px 2px;font-size:13.5px;border-top:1px solid rgba(20,30,45,.12)}
+.row:first-of-type{border-top:0}
+.row .k{color:rgba(22,32,43,.62)}
+.row .v{font-variant-numeric:tabular-nums}
+.back{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:9px 14px;border-radius:12px;
+  color:#16202b;text-decoration:none;font-size:12.5px;background:rgba(20,30,45,.07);border-color:rgba(20,30,45,.16);box-shadow:none}
+
+@media (max-width:640px){
+  body{background-position:32% 58%}
+  .page{padding:14px}
+  .nav{gap:8px}
+  .iconbtn{width:42px;height:42px;border-radius:12px}
+  .mark{padding-bottom:2px}
+  .sheet{padding:20px 18px}
+}
