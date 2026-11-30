@@ -23,15 +23,6 @@
   }
 
   /* ================= 模糊脉冲 ================= */
-  var veil = document.getElementById('veil');
-  function pulse() {
-    if (!veil) return;
-    veil.classList.remove('off');
-    veil.classList.add('on');
-    void veil.offsetWidth;          /* 立刻生效，再开始淡出 */
-    veil.classList.remove('on');
-    veil.classList.add('off');
-  }
 
   /* ================= 视图切换 ================= */
   var ORDER = ['home', 'about', 'blog', 'projects', 'settings'];
@@ -57,7 +48,6 @@
     var from = views[cur], to = views[next];
     var forward = ORDER.indexOf(next) > ORDER.indexOf(cur);
 
-    pulse();
 
     from.classList.remove('is-active');
     if (forward) { from.classList.add('is-left'); }
