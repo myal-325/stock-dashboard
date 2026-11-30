@@ -212,14 +212,25 @@ body::before{
 .row .v{font-size:12.5px;letter-spacing:.02em;text-align:right}
 
 
+/* 视图标题：桌面沿用原来小标签的观感 */
+.vt{
+  margin:0 0 4px;font-size:11px;font-weight:500;letter-spacing:.34em;text-transform:uppercase;
+  opacity:.72;text-align:center;color:#fff;
+}
+
 /* 手机：图标落到底栏 */
 @media (max-width:640px){
   body{background-position:72% 46%}
   .top{padding:20px 22px 0}
   .avatar{width:40px;height:40px}
+
+  /* 头像旁的 .myal 在手机上常驻显示 */
+  .brandmk{opacity:1;transform:translateY(-50%) translateX(0);transition:none}
+
+  /* 底栏：可点、压在最上层 */
   .nav{
     position:fixed;left:50%;bottom:24px;transform:translateX(-50%);
-    z-index:5;gap:4px;padding:6px;border-radius:999px;
+    z-index:8;gap:4px;padding:6px;border-radius:999px;pointer-events:auto;
     background:rgba(12,18,28,.34);
     -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
     border:1px solid rgba(255,255,255,.22);
@@ -227,12 +238,27 @@ body::before{
   }
   .iconbtn{width:40px;height:40px}
   .iconbtn .tt{display:none}
-  .view{padding:16px 20px 104px}
-  .view[data-view="home"]{padding-top:32vh}
-  .view[data-view="blog"],.view[data-view="projects"],
-  .view[data-view="settings"],.view[data-view="about"]{padding-top:24vh}
+
+  /* 四个页面：标题大且左对齐，内容自上而下 */
+  .view{padding:16px 20px 104px;align-items:stretch;justify-content:flex-start}
+  .view[data-view="home"]{align-items:center;justify-content:center;padding-top:32vh}
+  .view[data-view="about"],.view[data-view="article"],
+  .view[data-view="projects"],.view[data-view="settings"]{padding-top:15vh}
+
+  .vt{font-size:21px;font-weight:700;letter-spacing:0;opacity:1;text-align:left;margin:0 0 14px;text-shadow:0 2px 12px rgba(8,12,18,.45)}
+
   .hero{white-space:normal;text-align:center;font-size:16.5px;line-height:1.8;max-width:19em}
-  .cards{flex-direction:column;align-items:center;gap:12px}
-  .card{width:min(340px,86vw);padding:18px 20px}
+
+  .empty{align-items:flex-start;text-align:left;gap:4px}
+  .empty-v{font-size:22px;opacity:.92}
+
+  .about{align-items:flex-start;text-align:left}
+  .about-t,.about-v{text-align:left}
+
+  /* 卡片：默认单列从上往下；内容多（>2 张）自动双列 */
+  .cards{display:grid;grid-template-columns:1fr;gap:12px;width:100%}
+  .cards.many{grid-template-columns:1fr 1fr;gap:10px}
+  .card{width:auto;padding:16px 18px}
+
   .sheet{padding:22px 20px 18px}
 }
