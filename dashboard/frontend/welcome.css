@@ -1,9 +1,16 @@
+/* 鸿蒙字体：中文用鸿蒙，英文/数字仍走系统栈 */
+@font-face{
+  font-family:"HarmonySC";src:url("/fonts/harmonyos-sans-sc.woff2") format("woff2");
+  font-display:swap;font-weight:400;font-style:normal;
+  unicode-range:U+2E80-2EFF,U+3000-303F,U+3400-4DBF,U+4E00-9FFF,U+F900-FAFF,U+FF00-FFEF;
+}
+
 /* 欢迎页：居中一列 + 8px 模糊背景 */
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{
   background:#cbb8a4;
-  font-family:"JetBrains Maple Mono",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-family:"HarmonySC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
   color:#fff;overflow:hidden;
 }
 body::before{
