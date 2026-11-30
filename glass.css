@@ -1,0 +1,90 @@
+/* 玻璃画板：图层栈 + 控件。文字层在 welcome.css 里。 */
+
+.gw{position:fixed;inset:0;overflow:hidden;z-index:0;background:#0d1524}
+#gw-slot{position:absolute;inset:0}
+#gw-pane{position:absolute;inset:0;overflow:hidden;isolation:isolate}
+
+.gw-ly{position:absolute;inset:0;pointer-events:none}
+
+#gw-img{background:#0d1524 url("/assets/home/bg.jpg") center center/cover no-repeat}
+#gw-refr{position:absolute;inset:0;filter:url(#gw-refr-f)}
+#gw-img2{position:absolute;inset:0;background:url("/assets/home/bg.jpg") center center/cover no-repeat}
+#gw-dmap{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+
+#gw-ripple{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:overlay;opacity:.9}
+#gw-drops{position:absolute;inset:0;width:100%;height:100%}
+
+.gw-grade-c{background:#3a5587;mix-blend-mode:color;opacity:.38}
+.gw-grade-s{background:linear-gradient(168deg,rgba(198,218,248,.16),rgba(14,26,50,.30));mix-blend-mode:soft-light}
+.gw-frost{background:rgba(226,238,252,.04);backdrop-filter:blur(1.3px) saturate(106%)}
+.gw-noise{
+  opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.5'/></svg>");
+  background-size:140px 140px;
+}
+.gw-depth{background:radial-gradient(122% 92% at 50% 40%,rgba(6,12,24,0) 38%,rgba(5,10,20,.46) 100%)}
+
+#gw-fogwipe{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;filter:blur(.9px)}
+#gw-input{position:absolute;inset:0;width:100%;height:100%;z-index:6;cursor:crosshair;touch-action:none}
+
+/* ---------- 右下角控件 ---------- */
+.gw-panel{
+  position:fixed;right:clamp(16px,2.6vw,34px);bottom:clamp(16px,2.6vw,34px);
+  z-index:20;display:flex;align-items:flex-end;gap:14px;
+  padding:10px 14px;border-radius:16px;
+  background:rgba(16,26,44,.30);
+  border:1px solid rgba(255,255,255,.20);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 12px 30px rgba(4,10,20,.34);
+  backdrop-filter:blur(14px) saturate(140%);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+}
+.gw-ctrl{display:flex;gap:8px;align-items:center}
+.gw-cbtn{
+  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.34);
+  color:#eaf2ff;cursor:pointer;transition:transform .18s ease,background .18s ease,border-color .18s ease;
+}
+.gw-cbtn:hover{background:rgba(255,255,255,.20);border-color:rgba(255,255,255,.62);transform:translateY(-1px)}
+.gw-cbtn:active{transform:scale(.94)}
+.gw-cbtn svg{width:16px;height:16px;display:block}
+
+.gw-therms{display:flex;gap:14px;align-items:flex-end}
+.gw-therm{display:flex;flex-direction:column;gap:6px;cursor:pointer;user-select:none;-webkit-user-select:none}
+.gw-therm-label{font-size:10.5px;letter-spacing:.14em;color:rgba(226,236,252,.72)}
+.gw-therm-row{display:flex;align-items:center;gap:7px}
+.gw-therm-body{
+  position:relative;width:96px;height:10px;border-radius:6px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);overflow:hidden;
+}
+.gw-therm-fill{
+  position:absolute;left:0;top:0;height:100%;width:35%;
+  background:linear-gradient(90deg,rgba(196,222,255,.62),rgba(236,246,255,.92));
+  border-radius:6px;transition:width .06s linear;
+}
+.gw-therm-bulb{
+  width:13px;height:13px;border-radius:50%;flex:0 0 auto;
+  background:radial-gradient(circle at 35% 32%,rgba(255,255,255,.95),rgba(178,206,240,.75));
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:0 0 8px rgba(180,214,255,.45);
+}
+.gw-therm-val{
+  font-family:"HarmonySC",system-ui,sans-serif;font-size:10.5px;
+  color:rgba(230,240,255,.82);min-width:30px;text-align:right;font-variant-numeric:tabular-nums;
+}
+
+.gw-hint{
+  position:fixed;left:clamp(18px,3vw,40px);bottom:clamp(18px,3vw,40px);z-index:20;
+  font-size:11px;letter-spacing:.14em;color:rgba(226,238,255,.58);
+  text-shadow:0 1px 6px rgba(6,12,24,.6);pointer-events:none;
+}
+
+@media (max-width:760px){
+  .gw-panel{gap:10px;padding:8px 11px;border-radius:14px}
+  .gw-ctrl{gap:6px}
+  .gw-cbtn{width:30px;height:30px}
+  .gw-therm-body{width:66px}
+  .gw-hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  #gw-drops{display:none}
+}
