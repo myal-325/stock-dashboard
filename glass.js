@@ -29,9 +29,9 @@ var CHROMIUM=/Chrom(e|ium)\//.test(navigator.userAgent||'');
 var CELL=4.5,MAXW=520;              /* 网格一格约 4.5px，最宽 520 格 */
 var STEP=1/60,C2=0.30,DAMP=0.992;   /* 每秒 60 步；波速；每步衰减 */
 var GAP=64,DSP=56;                  /* 位移图垫在画下面多远；滤镜位移量程 px */
-var KR=30,SOFT=1.6;                 /* 坡度→挪多少 px；陡处压一压 */
+var KR=62,SOFT=1.6;                 /* 坡度→挪多少 px；陡处压一压 */
 var LX=0.36,LY=0.93;                /* 光从上偏左 */
-var GS=220,GC=170,CAPL=135,CAPD=110;/* 明暗力度与封顶 */
+var GS=980,GC=200,CAPL=180,CAPD=140;/* 明暗力度与封顶 */
 var QG=9e-6,QL=9e-6;                /* 小于这个数算平格：不画光影、不挪画 */
 var NEUT=0xFF808080|0,LW=0xFFF0E4,LD=0x2E160A;
 
@@ -121,7 +121,7 @@ function dip(cx,cy,ux,uy,amp,rad){
 }
 function emit(dl,x,y,amp,rad){later.push({t:simT+dl,x:x,y:y,a:amp/4,r:rad,k:4})}
 
-function stepWater(){
+function stepWater(){/* v2 */
   var a=h1,b=h2,d=dmp,w=SW,c2=C2,y,i,c,n,q,e=0;
   for(y=1;y<SH-1;y++){
     i=y*w+1;
@@ -265,20 +265,23 @@ function paintHaze(){
   blotch(0.82,0.74,0.55,fa(0.13));
   blotch(0.60,0.12,0.40,fa(0.10));
 }
-function renderWipeStroke(p){
-  var w=p.w||BRUSH;
+function renderWipeStroke(p,alpha){
+  var w=p.w||BRUSH;var A=(alpha==null?0.92:alpha);
+  if(A<=0.001)return;
   fog.globalCompositeOperation='destination-out';
   fog.lineCap='round';fog.lineJoin='round';
-  fog.strokeStyle='rgba(0,0,0,0.92)';fog.lineWidth=w;
-  if(p.length===1){fog.fillStyle='rgba(0,0,0,0.92)';fog.beginPath();fog.arc(p[0].x*W,p[0].y*H,w/2,0,Math.PI*2);fog.fill()}
+  fog.strokeStyle='rgba(0,0,0,'+A+')';fog.lineWidth=w;
+  if(p.length===1){fog.fillStyle='rgba(0,0,0,'+A+')';fog.beginPath();fog.arc(p[0].x*W,p[0].y*H,w/2,0,Math.PI*2);fog.fill()}
   for(var i=1;i<p.length;i++){fog.beginPath();fog.moveTo(p[i-1].x*W,p[i-1].y*H);fog.lineTo(p[i].x*W,p[i].y*H);fog.stroke()}
   fog.globalCompositeOperation='source-over';
 }
-function redrawFog(){
+function redrawFog(p){
+  var prog=(p==null?refogP:p);
   fog.globalCompositeOperation='source-over';
   fog.clearRect(0,0,W,H);
   paintHaze();
-  for(var i=0;i<wipeStrokes.length;i++)renderWipeStroke(wipeStrokes[i]);
+  var A=0.92*(1-prog);
+  for(var i=0;i<wipeStrokes.length;i++)renderWipeStroke(wipeStrokes[i],A);
   fog.globalCompositeOperation='source-over';
 }
 function wipeSegLive(a,b,w){
@@ -290,7 +293,8 @@ function wipeSegLive(a,b,w){
 }
 
 /* ---------- 指针：划水 + 擦雾 ---------- */
-var BRUSH=19,stirPts={};
+var BRUSH=19,stirPts={},hoverPts={};
+var refogP=0,lastWipeAt=0,REFOG_MS=52000,lastRefogTick=0;
 function pt(e){var r=inpCv.getBoundingClientRect();return{x:(e.clientX-r.left)/W,y:(e.clientY-r.top)/H}}
 function toSim(p){return{x:p.x*SW,y:p.y*SH}}
 function stirAt(p,amp,rad){
@@ -302,22 +306,25 @@ inpCv.addEventListener('pointerdown',function(e){
   try{inpCv.setPointerCapture(e.pointerId)}catch(_){}
   var p=pt(e);
   curWipe=[p];curWipe.w=BRUSH;wipeStrokes.push(curWipe);
-  renderWipeStroke(curWipe);
+  lastWipeAt=performance.now();refogP=0;
+  renderWipeStroke(curWipe,0.92);
   stirAt(p,-0.45,6.5);                        /* 按下去：先荡一圈 */
   stirPts[e.pointerId]={x:p.x,y:p.y};
   e.preventDefault();
 });
 inpCv.addEventListener('pointermove',function(e){
   var p=pt(e);
-  var st=stirPts[e.pointerId];
+  var st=stirPts[e.pointerId]||hoverPts[e.pointerId];
   if(st){
     var dx=(p.x-st.x),dy=(p.y-st.y),dd=Math.hypot(dx*W,dy*H);
-    if(dd>0.6){
+    var down=!!stirPts[e.pointerId];
+    if(dd>(down?0.6:0.9)){
       var s=toSim(p);
-      dip(s.x,s.y,dx,dy,0.10*Math.min(2,dd/Math.max(1,BRUSH)),5.0);  /* 手指划过推出来的水 */
+      if(down) dip(s.x,s.y,dx,dy,3.4*Math.min(2,dd/Math.max(1,BRUSH)),5.6);
+      else     dip(s.x,s.y,dx,dy,4.6*Math.min(1.9,dd/20),5.8);   /* 空手移动：水面被轻轻带起 */
       st.x=p.x;st.y=p.y;
     }
-  }
+  }else{ hoverPts[e.pointerId]={x:p.x,y:p.y}; }
   if(!curWipe)return;
   var lastP=curWipe[curWipe.length-1];
   if(Math.hypot((p.x-lastP.x)*W,(p.y-lastP.y)*H)<1.2)return;
@@ -327,10 +334,23 @@ inpCv.addEventListener('pointermove',function(e){
 function up(e){
   delete stirPts[e.pointerId];
   if(!curWipe)return;
-  redrawFog();curWipe=null;
+  lastWipeAt=performance.now();refogP=0;
+  redrawFog(0);curWipe=null;
 }
 inpCv.addEventListener('pointerup',up);
 inpCv.addEventListener('pointercancel',up);
+
+/* 回雾：擦开的地方过一会儿重新凝回来（52 秒走完） */
+function refogTick(now){
+  if(!wipeStrokes.length)return;
+  if(now-lastWipeAt<1400)return;
+  var np=Math.min(1,(now-lastWipeAt-1400)/REFOG_MS);
+  if(np-refogP>0.02){
+    refogP=np;
+    redrawFog(refogP);
+    if(np>=1){wipeStrokes.length=0;refogP=0;lastWipeAt=0}
+  }
+}
 
 /* 滚轮：调凝雾温度（同一处手感，不额外加控件） */
 window.addEventListener('wheel',function(e){
@@ -377,7 +397,7 @@ function syncTherms(){if(knobFog)knobFog.paint();if(knobBrush)knobBrush.paint()}
 applyFog();applyBrush();
 var btnClear=document.getElementById('gw-clear');
 if(btnClear)btnClear.addEventListener('click',function(){
-  wipeStrokes.length=0;curWipe=null;redrawFog();
+  wipeStrokes.length=0;curWipe=null;refogP=0;lastWipeAt=0;redrawFog(0);
 });
 
 /* ---------- 主循环 ---------- */
@@ -411,6 +431,7 @@ function loop(ts){
   if(!REDUCED)rhythm(dt);
   advance(dt);
   frame(dt);
+  if(ts-lastRefogTick>380){lastRefogTick=ts;refogTick(ts);}   /* 回雾：每 0.38s 检一次 */
 }
 
 /* ---------- 启动 ---------- */
