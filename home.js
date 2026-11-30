@@ -31,10 +31,10 @@
   /* ================= 模糊脉冲 ================= */
 
   /* ================= 视图切换 ================= */
-  /* 可横向切换的四个页面（头像页只能点头像进，不参与滑动） */
-  var ORDER = ['home', 'article', 'projects', 'settings'];
+  /* 可横向切换的六个页面（头像页只能点头像进，不参与滑动） */
+  var ORDER = ['home', 'article', 'projects', 'gallery', 'player', 'settings'];
   /* 视觉顺序（含头像页），只用来决定滑入滑出方向 */
-  var VIS = ['home', 'about', 'article', 'projects', 'settings'];
+  var VIS = ['home', 'about', 'article', 'projects', 'gallery', 'player', 'settings'];
   var views = {};
   Array.prototype.forEach.call(document.querySelectorAll('.view'), function (v) {
     views[v.getAttribute('data-view')] = v;
