@@ -31,7 +31,10 @@
   /* ================= 模糊脉冲 ================= */
 
   /* ================= 视图切换 ================= */
-  var ORDER = ['home', 'about', 'blog', 'projects', 'settings'];
+  /* 可横向切换的四个页面（头像页只能点头像进，不参与滑动） */
+  var ORDER = ['home', 'article', 'projects', 'settings'];
+  /* 视觉顺序（含头像页），只用来决定滑入滑出方向 */
+  var VIS = ['home', 'about', 'article', 'projects', 'settings'];
   var views = {};
   Array.prototype.forEach.call(document.querySelectorAll('.view'), function (v) {
     views[v.getAttribute('data-view')] = v;
@@ -39,6 +42,10 @@
 
   var tabs = document.querySelectorAll('[data-go]');
   var cur = 'home';
+
+  /* 卡片数量决定手机端列数：>2 张走双列 */
+  var cardsBox = document.querySelector('.cards');
+  if (cardsBox && cardsBox.children.length > 2) { cardsBox.classList.add('many'); }
 
   function syncTabs() {
     Array.prototype.forEach.call(tabs, function (t) {
@@ -52,7 +59,7 @@
   function go(next, silent) {
     if (!views[next] || next === cur) return;
     var from = views[cur], to = views[next];
-    var forward = ORDER.indexOf(next) > ORDER.indexOf(cur);
+    var forward = VIS.indexOf(next) > VIS.indexOf(cur);
 
 
     from.classList.remove('is-active');
@@ -92,6 +99,7 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    if (cur === 'about') { go(e.key === 'ArrowRight' ? 'article' : 'home'); return; }
     var idx = ORDER.indexOf(cur) + (e.key === 'ArrowRight' ? 1 : -1);
     if (idx >= 0 && idx < ORDER.length) go(ORDER[idx]);
   });
@@ -99,6 +107,9 @@
   var x0 = null, y0 = null;
   document.addEventListener('touchstart', function (e) {
     if (e.touches.length !== 1) return;
+    /* 头像只接受点击，从它起点的手势不参与横滑；底栏与卡片同理 */
+    var t = e.target;
+    if (t.closest && (t.closest('.who') || t.closest('.nav') || t.closest('.card'))) { x0 = null; return; }
     x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
   }, { passive: true });
 
@@ -108,6 +119,7 @@
     var dx = t.clientX - x0, dy = t.clientY - y0;
     x0 = null;
     if (Math.abs(dx) < 46 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    if (cur === 'about') { go(dx < 0 ? 'article' : 'home'); return; }
     var idx = ORDER.indexOf(cur) + (dx < 0 ? 1 : -1);
     if (idx >= 0 && idx < ORDER.length) go(ORDER[idx]);
   }, { passive: true });
