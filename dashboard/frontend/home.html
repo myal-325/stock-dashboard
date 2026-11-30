@@ -16,10 +16,10 @@
 
   <header class="top">
 
-    <a class="who" href="/about.html" aria-label="关于我">
+    <button class="who" type="button" data-go="about" aria-label="关于">
       <span class="avatar"></span>
       <span class="brandmk" aria-hidden="true">.myal</span>
-    </a>
+    </button>
 
     <nav class="nav">
       <button class="iconbtn" type="button" data-go="home" aria-label="首页">
@@ -53,6 +53,14 @@
 
     <section class="view is-active" data-view="home">
       <p class="hero"><span class="tw" id="tw"></span><i class="caret" aria-hidden="true"></i></p>
+    </section>
+
+    <section class="view" data-view="about">
+      <div class="about">
+        <span class="avatar-lg"></span>
+        <span class="about-t">.myal</span>
+        <span class="about-v">暂无内容</span>
+      </div>
     </section>
 
     <section class="view" data-view="blog">
@@ -92,6 +100,9 @@
     </section>
 
   </main>
+
+  <div class="veil" id="veil" aria-hidden="true"></div>
+
 </div>
 <script src="/home.js"></script>
 </body>
