@@ -1,45 +1,63 @@
-/* 首页交互：打字机 + App 式视图切换 */
+/* 首页交互：逐字打字机 + App 式视图切换 + hash 路由 */
 (function () {
   'use strict';
 
-  /* ---------- 打字机：输入 → 停顿 → 删除 → 停 → 循环 ---------- */
+  /* ================= 打字机：逐字淡入，慢一点、顺一点 ================= */
   var TEXT = '欢迎来到.myal的个人页面';
-  var el = document.getElementById('tw');
-  var TYPE = 140, HOLD = 1800, ERASE = 70, GAP = 520;
+  var box = document.getElementById('tw');
+  var TYPE = 200, TYPE_JITTER = 45, HOLD = 2400, ERASE = 95, GAP = 760;
 
-  if (el) {
+  if (box) {
     var i = 0, dir = 1;
+
+    function put(n) {
+      box.textContent = '';
+      var frag = document.createDocumentFragment();
+      for (var k = 0; k < n; k++) {
+        var s = document.createElement('span');
+        s.textContent = TEXT.charAt(k);
+        frag.appendChild(s);
+      }
+      box.appendChild(frag);
+    }
+
     (function tick() {
-      el.textContent = TEXT.slice(0, i);
       var wait;
       if (dir === 1) {
-        if (i < TEXT.length) { i++; wait = TYPE; }
-        else { dir = -1; wait = HOLD; }
+        if (i < TEXT.length) {
+          put(++i);                                   /* 新字符自带 chIn 淡入 */
+          wait = TYPE + Math.random() * TYPE_JITTER;
+        } else {
+          dir = -1; wait = HOLD;
+        }
       } else {
-        if (i > 0) { i--; wait = ERASE; }
+        if (i > 0) { put(--i); wait = ERASE; }
         else { dir = 1; wait = GAP; }
       }
       setTimeout(tick, wait);
     })();
   }
 
-  /* ---------- 视图切换：方向感知的滑动 ---------- */
-  var ORDER = ['home', 'blog', 'projects'];
+  /* ================= 视图切换 ================= */
+  var ORDER = ['home', 'blog', 'projects', 'settings'];
   var views = {};
   Array.prototype.forEach.call(document.querySelectorAll('.view'), function (v) {
     views[v.getAttribute('data-view')] = v;
   });
 
-  var tabs = document.querySelectorAll('.tab[data-go]');
+  var tabs = document.querySelectorAll('.iconbtn[data-go]');
   var cur = 'home';
 
   function syncTabs() {
     Array.prototype.forEach.call(tabs, function (t) {
-      t.classList.toggle('is-on', t.getAttribute('data-go') === cur);
+      var on = t.getAttribute('data-go') === cur;
+      t.classList.toggle('is-on', on);
+      if (on) { t.setAttribute('aria-current', 'page'); }
+      else { t.removeAttribute('aria-current'); }
     });
   }
 
-  function go(next) {
+  function go(next, silent) {
     if (!views[next] || next === cur) return;
     var from = views[cur], to = views[next];
     var forward = ORDER.indexOf(next) > ORDER.indexOf(cur);
@@ -53,16 +71,38 @@
 
     cur = next;
     syncTabs();
+
+    if (!silent) {
+      var h = next === 'home' ? '' : '#' + next;
+      if (location.hash !== h) {
+        history.replaceState(null, '', location.pathname + h);
+      }
+    }
   }
 
   Array.prototype.forEach.call(tabs, function (t) {
-    t.addEventListener('click', function (e) {
-      e.preventDefault();
+    t.addEventListener('click', function () {
       go(t.getAttribute('data-go'));
     });
   });
 
-  /* 键盘左右键切换 */
+  /* 初始 hash */
+  (function init() {
+    var h = (location.hash || '').replace('#', '');
+    if (h && views[h]) {
+      views.home.classList.remove('is-active');
+      views[h].classList.add('is-active');
+      cur = h;
+    }
+    syncTabs();
+  })();
+
+  window.addEventListener('hashchange', function () {
+    var h = (location.hash || '').replace('#', '') || 'home';
+    go(h, true);
+  });
+
+  /* 键盘左右键 */
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
     var idx = ORDER.indexOf(cur) + (e.key === 'ArrowRight' ? 1 : -1);
