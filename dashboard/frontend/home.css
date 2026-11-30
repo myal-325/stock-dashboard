@@ -124,7 +124,7 @@ body::before{
 /* 基线：首页跟随打字机；博客/项目/设置/头像整体再往上一档 */
 .view[data-view="home"]{padding-top:30vh}
 .view[data-view="article"],.view[data-view="projects"],
-.view[data-view="settings"]{padding-top:calc(30vh - 62px)}
+.view[data-view="settings"]{padding-top:calc(25vh - 72px)}
 .view[data-view="about"]{padding-top:22vh}
 
 /* 首页视图：打字机 */
