@@ -1,51 +1,46 @@
-/* 首页交互：逐字打字机 + App 式视图切换 + hash 路由 */
+/* 首页交互：逐字打字机（无上浮）+ 视图切换 + 每次换页模糊脉冲 + hash 路由 */
 (function () {
   'use strict';
 
-  /* ================= 打字机：逐字淡入，慢一点、顺一点 ================= */
+  /* ================= 打字机：逐字出现，不做上浮淡入 ================= */
   var TEXT = '欢迎来到.myal的个人页面';
   var box = document.getElementById('tw');
-  var TYPE = 200, TYPE_JITTER = 45, HOLD = 2400, ERASE = 95, GAP = 760;
+  var TYPE = 190, TYPE_JITTER = 40, HOLD = 2200, ERASE = 90, GAP = 700;
 
   if (box) {
     var i = 0, dir = 1;
-
-    function put(n) {
-      box.textContent = '';
-      var frag = document.createDocumentFragment();
-      for (var k = 0; k < n; k++) {
-        var s = document.createElement('span');
-        s.textContent = TEXT.charAt(k);
-        frag.appendChild(s);
-      }
-      box.appendChild(frag);
-    }
-
     (function tick() {
       var wait;
       if (dir === 1) {
-        if (i < TEXT.length) {
-          put(++i);                                   /* 新字符自带 chIn 淡入 */
-          wait = TYPE + Math.random() * TYPE_JITTER;
-        } else {
-          dir = -1; wait = HOLD;
-        }
+        if (i < TEXT.length) { i++; box.textContent = TEXT.slice(0, i); wait = TYPE + Math.random() * TYPE_JITTER; }
+        else { dir = -1; wait = HOLD; }
       } else {
-        if (i > 0) { put(--i); wait = ERASE; }
+        if (i > 0) { i--; box.textContent = TEXT.slice(0, i); wait = ERASE; }
         else { dir = 1; wait = GAP; }
       }
       setTimeout(tick, wait);
     })();
   }
 
+  /* ================= 模糊脉冲 ================= */
+  var veil = document.getElementById('veil');
+  function pulse() {
+    if (!veil) return;
+    veil.classList.remove('off');
+    veil.classList.add('on');
+    void veil.offsetWidth;          /* 立刻生效，再开始淡出 */
+    veil.classList.remove('on');
+    veil.classList.add('off');
+  }
+
   /* ================= 视图切换 ================= */
-  var ORDER = ['home', 'blog', 'projects', 'settings'];
+  var ORDER = ['home', 'about', 'blog', 'projects', 'settings'];
   var views = {};
   Array.prototype.forEach.call(document.querySelectorAll('.view'), function (v) {
     views[v.getAttribute('data-view')] = v;
   });
 
-  var tabs = document.querySelectorAll('.iconbtn[data-go]');
+  var tabs = document.querySelectorAll('[data-go]');
   var cur = 'home';
 
   function syncTabs() {
@@ -62,6 +57,8 @@
     var from = views[cur], to = views[next];
     var forward = ORDER.indexOf(next) > ORDER.indexOf(cur);
 
+    pulse();
+
     from.classList.remove('is-active');
     if (forward) { from.classList.add('is-left'); }
     else { from.classList.remove('is-left'); }
@@ -74,22 +71,17 @@
 
     if (!silent) {
       var h = next === 'home' ? '' : '#' + next;
-      if (location.hash !== h) {
-        history.replaceState(null, '', location.pathname + h);
-      }
+      if (location.hash !== h) { history.replaceState(null, '', location.pathname + h); }
     }
   }
 
   Array.prototype.forEach.call(tabs, function (t) {
-    t.addEventListener('click', function () {
-      go(t.getAttribute('data-go'));
-    });
+    t.addEventListener('click', function () { go(t.getAttribute('data-go')); });
   });
 
-  /* 初始 hash */
   (function init() {
     var h = (location.hash || '').replace('#', '');
-    if (h && views[h]) {
+    if (h && views[h] && h !== 'home') {
       views.home.classList.remove('is-active');
       views[h].classList.add('is-active');
       cur = h;
@@ -102,14 +94,12 @@
     go(h, true);
   });
 
-  /* 键盘左右键 */
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
     var idx = ORDER.indexOf(cur) + (e.key === 'ArrowRight' ? 1 : -1);
     if (idx >= 0 && idx < ORDER.length) go(ORDER[idx]);
   });
 
-  /* 触屏左右滑 */
   var x0 = null, y0 = null;
   document.addEventListener('touchstart', function (e) {
     if (e.touches.length !== 1) return;
