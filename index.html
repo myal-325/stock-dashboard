@@ -2,24 +2,92 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#8fb0c9">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1524">
 <title>yal</title>
 <link rel="icon" href="/icons/favicon/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icons/favicon/favicon.ico" sizes="any">
+<link rel="icon" href="/icons/favicon/favicon-32.png" type="image/png">
 <link rel="apple-touch-icon" href="/icons/apple/apple-touch-icon.png">
 <link rel="stylesheet" href="/welcome.css">
+<link rel="stylesheet" href="/glass.css">
 </head>
 <body>
-<div class="stage">
+
+<!-- 玻璃画板：水面 / 涟漪 / 折射 / 雨滴 / 凝雾 -->
+<div class="gw" aria-hidden="true">
+  <div id="gw-slot">
+    <div id="gw-pane">
+      <div class="gw-ly" id="gw-img"></div>
+
+      <div id="gw-refr">
+        <div class="gw-ly" id="gw-img2"></div>
+        <canvas id="gw-dmap"></canvas>
+      </div>
+
+      <canvas class="gw-ly" id="gw-ripple"></canvas>
+      <canvas class="gw-ly" id="gw-drops"></canvas>
+
+      <div class="gw-ly gw-grade-c"></div>
+      <div class="gw-ly gw-grade-s"></div>
+      <div class="gw-ly gw-frost"></div>
+      <div class="gw-ly gw-noise"></div>
+      <div class="gw-ly gw-depth"></div>
+
+      <canvas id="gw-fogwipe"></canvas>
+      <canvas id="gw-input"></canvas>
+    </div>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="gw-refr-f" x="0" y="0" width="1" height="2.2" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feOffset id="gw-refr-off" in="SourceGraphic" dx="0" dy="-1000" result="m0"/>
+      <feFlood id="gw-refr-fl" flood-color="rgb(128,128,128)" x="0" y="0" width="1000" height="1000" result="m1"/>
+      <feMerge id="gw-refr-mg" x="0" y="0" width="1000" height="1000"><feMergeNode in="m1"/><feMergeNode in="m0"/></feMerge>
+      <feDisplacementMap id="gw-refr-dsp" in="SourceGraphic" in2="mp" scale="48" xChannelSelector="R" yChannelSelector="G" x="0" y="0" width="1000" height="1000"/>
+    </filter>
+  </svg>
+</div>
+
+<!-- 文案层 -->
+<main class="stage">
   <div class="col">
-    <span class="avatar" role="img" aria-label="yal"></span>
     <h1 class="name">.myal</h1>
     <span class="rule"></span>
     <p class="quote">可是很多事啊，仓促又无端</p>
-    <a class="enter" href="/home.html">进入首页<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="enter" href="/home.html">进入首页
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h14M13 6.2 18.8 12 13 17.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</main>
+
+<!-- 控件 -->
+<div class="gw-panel" role="group" aria-label="画板控件">
+  <div class="gw-ctrl">
+    <button class="gw-cbtn" id="gw-clear" type="button" title="清掉划痕，重新起雾" aria-label="清除划痕">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5h14M9.5 8.5V6.6c0-.6.5-1.1 1.1-1.1h2.8c.6 0 1.1.5 1.1 1.1v1.9M7 8.5l.9 9.2c.06.6.57 1.1 1.18 1.1h5.84c.61 0 1.12-.5 1.18-1.1L17 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <div class="gw-therms">
+    <div class="gw-therm" id="gw-therm-fog" title="左右拖动 / 滚轮：调凝雾厚度">
+      <span class="gw-therm-label">雾</span>
+      <div class="gw-therm-row">
+        <div class="gw-therm-body"><i class="gw-therm-fill"></i></div>
+        <b class="gw-therm-bulb"></b>
+      </div>
+    </div>
+    <div class="gw-therm" id="gw-therm-brush" title="左右拖动 / 滚轮：调擦雾笔宽">
+      <span class="gw-therm-label">笔</span>
+      <div class="gw-therm-row">
+        <div class="gw-therm-body"><i class="gw-therm-fill"></i></div>
+        <b class="gw-therm-bulb"></b>
+      </div>
+    </div>
   </div>
 </div>
+
+<p class="gw-hint">移动鼠标搅动水面 · 按住拖动擦开雾气</p>
+
+<script src="/glass.js"></script>
 </body>
 </html>
