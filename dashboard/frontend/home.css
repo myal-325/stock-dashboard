@@ -95,6 +95,11 @@ body::before{
   font-display:swap;font-weight:400;font-style:normal;
   unicode-range:U+0020-007E,U+00A0-00FF,U+2000-206F;
 }
+/* 同一份像素字体，另开一个「全字符」家族给首页那行用（中文也用像素） */
+@font-face{
+  font-family:"ZpixAll";src:url("/fonts/zpix.woff2") format("woff2");
+  font-display:swap;font-weight:400;font-style:normal;
+}
 /* 鸿蒙字体只管中文（不含英文/数字） */
 @font-face{
   font-family:"HarmonySC";src:url("/fonts/harmonyos-sans-sc-full.woff2") format("woff2");
@@ -124,7 +129,7 @@ body::before{
 /* 首页视图：打字机 */
 .hero{
   margin:0;display:flex;align-items:baseline;gap:1px;
-  font-family:"Zpix","HarmonySC",ui-monospace,"Courier New",monospace;
+  font-family:"ZpixAll",ui-monospace,"Courier New",monospace;
   font-size:clamp(20.7px,2.42vw,31px);letter-spacing:.02em;line-height:1.7;
   color:#fff;text-shadow:0 3px 24px rgba(10,12,16,.6),0 1px 3px rgba(10,12,16,.5);
   white-space:nowrap;
