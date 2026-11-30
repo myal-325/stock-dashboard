@@ -1,44 +1,40 @@
-# stock-dashboard
+# 个人网页
 
-A 股复盘看板 + 站点。两个部分：
+一个极简的个人首页：全屏背景 + 圆形头像 + 像素字打字机 + 四个页签（文章 / 项目 / 设置 / 头像）。
 
-| 目录 | 内容 | 说明 |
-| --- | --- | --- |
-| `dashboard/` | 当前版本：Vue 3 前端 + Java 后端 + Python 取数 | 每交易日 16:00 由服务器自动更新，线上 <http://8.138.195.52:8899/> |
-| `site/` | 早期版本：纯静态单页（`index.html` + `data/*.json`），无后端 | 已并入本仓库留档，内容为同一套复盘数据的静态渲染 |
+## 文件
 
-## dashboard
+| 文件 | 说明 |
+| --- | --- |
+| `index.html` / `welcome.css` | 欢迎页：背景 8px 高斯模糊、头像、`.myal`、引文、「进入首页」 |
+| `home.html` / `home.css` / `home.js` | 首页：四角布局（头像左上、图标导航右上），App 式页签切换 |
+| `about.html` / `settings.html` | 兼容旧链接，跳回 `home.html#about` / `home.html#settings` |
+| `assets/home/bg.jpg` / `avatar.jpg` | 背景与头像 |
+| `fonts/` | Zpix 像素字（正文与标题）、HarmonyOS Sans SC 子集（中文 UI）、JetBrains Mono（数字/代码） |
+| `icons/` | favicon / apple-touch-icon / 少量图标 |
 
-见 [dashboard/README.md](dashboard/README.md)：架构、目录、本地运行（`run.cmd`，默认 8901）、数据来源、云端部署（ECS + systemd）、定时任务（`/etc/cron.d/wx`）、已知限制。
+## 页面结构
 
-## site
+- **欢迎页** `/index.html`：背景模糊层 + 居中一列（头像 → `.myal` → 细横线 → 引文 → 进入首页）。
+- **首页** `/home.html`：
+  - 左上：头像（悬停滑出 `.myal`），点击进入「头像」页。
+  - 右上：四个图标按钮——首页 / 文章 / 项目 / 设置；手机端变成底部胶囊导航栏。
+  - 中间：打字机循环播放「欢迎来到.myal的个人页面 ☕」，全像素字体。
+  - 页签切换为零透明度瞬变 + 位移，不做透明度过渡（否则玻璃卡会先透后糊）。
+- **文章**：`网站建设中...`（玻璃卡）。
+- **项目**：PicGo 图床、复盘看板两张卡片。
+- **设置 / 头像**：空态页。
 
-旧版静态站点，直接读 `data/` 下的 JSON 与文本：
+## 本地预览
 
-```
-index.html                 入口页
-data/live.json             指数 + 市场宽度（收盘后写入）
-data/cards.json            精选卡片索引
-data/card-YYYY-MM-DD.txt   每日复盘正文
-assets/fonts/jbmm/         JetBrains Maple Mono（OFL）
-```
-
-## 本目录作为镜像
-
-`D:\code` 是本仓库的本地工作副本：
+页面用绝对路径（`/home.css`、`/fonts/...`），需要从仓库根起静态服务：
 
 ```bash
-cd /d/code
-git pull          # 拉取改动
+python -m http.server 8080
+# 打开 http://127.0.0.1:8080/home.html
 ```
 
-> 本机全局 git 代理（127.0.0.1:7890）已失效，仓库内已把 `http.proxy` / `https.proxy` 置空；若换机器请自行确认代理设置。
+## 相关项目
 
-## 字体与图标
-
-继承自旧站 dsh-yal（现归档于 `site/`）：
-
-- 标题与中文等宽：`dashboard/frontend/assets/fonts/jbmm/`（JetBrains Maple Mono，183 个 woff2 分片约 11 MB，`jbmm.css` 按 unicode-range 逐片声明）
-- 数字与等宽：`dashboard/frontend/fonts/`（JetBrains Mono latin 400/700，SIL OFL 1.1，见 `OFL.txt`）
-- 站点图标：`dashboard/frontend/icons/`（`favicon/favicon.ico|svg|32.png`、`apple/apple-touch-icon.png`）
-- 正文中文仍走系统字体栈（与旧站一致），数字/图表刻度/卡片数值用 JetBrains Mono
+- 复盘看板：<https://github.com/myal-325/stock-review>（Java 后端 + Python 取数 + 前端，每日自动更新）
+- 图床：<https://github.com/myal-325/pic-go>
