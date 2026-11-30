@@ -125,11 +125,11 @@ body::before{
 .view[data-view="home"]{padding-top:30vh}
 .view[data-view="article"],.view[data-view="projects"],
 .view[data-view="settings"]{padding-top:calc(25vh - 72px)}
-/* 文章/设置没有标题了，把「网站建设中...」留在原位（标题原本占 62px+2px） */
-.view[data-view="article"],.view[data-view="settings"]{padding-top:calc(25vh - 72px + 64px)}
-/* 项目页标题上移到两眼之间（竖心 ≈242），卡片位置不动 */
-.view[data-view="projects"] .vt{margin-top:-19px}
-.view[data-view="projects"] .cards{margin-top:19px}
+/* 文章/设置：「网站建设中...」做成卡片，竖向与首页那行字对齐（hero 顶 346） */
+.view[data-view="article"],.view[data-view="settings"]{padding-top:calc(25vh + 31px)}
+/* 项目页标题再上移（竖心 ≈214），卡片位置不动 */
+.view[data-view="projects"] .vt{margin-top:-44px}
+.view[data-view="projects"] .cards{margin-top:44px}
 .view[data-view="about"]{padding-top:22vh}
 
 /* 首页视图：打字机 */
@@ -166,6 +166,19 @@ body::before{
   text-shadow:0 4px 26px rgba(10,12,16,.55),0 1px 3px rgba(10,12,16,.45);
 }
 .about-v{font-size:12.5px;letter-spacing:.24em;opacity:.78}
+
+/* 文章/设置：建设中卡片 */
+.empty-card{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:210px;padding:15px 26px;border-radius:12px;
+  background:rgba(255,255,255,.16);
+  backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 26px rgba(6,10,18,.26);
+  font-family:"HarmonySC",system-ui,sans-serif;
+  font-size:20px;font-weight:700;letter-spacing:.08em;color:#fff;
+  text-shadow:0 1px 6px rgba(8,12,18,.5);
+}
 
 /* 博客：暂无 */
 .empty{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
