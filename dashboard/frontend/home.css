@@ -227,6 +227,10 @@ body::before{
   /* 头像旁的 .myal 在手机上常驻显示 */
   .brandmk{opacity:1;transform:translateY(-50%) translateX(0);transition:none}
 
+  /* 顶栏/底栏压在视图之上，否则 .view 全屏元素会把点击吃掉 */
+  .top{position:relative;z-index:10}
+  .views{position:relative;z-index:1}
+
   /* 底栏：可点、压在最上层 */
   .nav{
     position:fixed;left:50%;bottom:24px;transform:translateX(-50%);
@@ -252,8 +256,8 @@ body::before{
   .empty{align-items:flex-start;text-align:left;gap:4px}
   .empty-v{font-size:22px;opacity:.92}
 
-  .about{align-items:flex-start;text-align:left}
-  .about-v{text-align:left}
+  .about{align-items:flex-start;text-align:left;gap:14px}
+  .about-v{text-align:left;opacity:.92;text-shadow:0 1px 8px rgba(8,12,18,.5)}
   /* 顶栏的 .myal 在手机常显，头像页里就不再重复一遍 */
   .about-t{display:none}
 
