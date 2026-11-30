@@ -31,7 +31,7 @@ var STEP=1/60,C2=0.30,DAMP=0.992;   /* 每秒 60 步；波速；每步衰减 */
 var GAP=64,DSP=56;                  /* 位移图垫在画下面多远；滤镜位移量程 px */
 var KR=62,SOFT=1.6;                 /* 坡度→挪多少 px；陡处压一压 */
 var LX=0.36,LY=0.93;                /* 光从上偏左 */
-var GS=980,GC=200,CAPL=180,CAPD=140;/* 明暗力度与封顶 */
+var GS=830,GC=195,CAPL=168,CAPD=128;/* 明暗力度与封顶 */
 var QG=9e-6,QL=9e-6;                /* 小于这个数算平格：不画光影、不挪画 */
 var NEUT=0xFF808080|0,LW=0xFFF0E4,LD=0x2E160A;
 
@@ -320,8 +320,8 @@ inpCv.addEventListener('pointermove',function(e){
     var down=!!stirPts[e.pointerId];
     if(dd>(down?0.6:0.9)){
       var s=toSim(p);
-      if(down) dip(s.x,s.y,dx,dy,3.4*Math.min(2,dd/Math.max(1,BRUSH)),5.6);
-      else     dip(s.x,s.y,dx,dy,4.6*Math.min(1.9,dd/20),5.8);   /* 空手移动：水面被轻轻带起 */
+      if(down) dip(s.x,s.y,dx,dy,2.2*Math.min(2,dd/Math.max(1,BRUSH)),5.6);
+      else     dip(s.x,s.y,dx,dy,3.1*Math.min(1.9,dd/20),5.8);   /* 空手移动：水面被轻轻带起 */
       st.x=p.x;st.y=p.y;
     }
   }else{ hoverPts[e.pointerId]={x:p.x,y:p.y}; }
