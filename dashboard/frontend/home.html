@@ -52,7 +52,7 @@
   <main class="views" id="views">
 
     <section class="view is-active" data-view="home">
-      <p class="hero"><span class="tw" id="tw"></span><span class="emo" aria-hidden="true">☕</span><i class="caret" aria-hidden="true"></i></p>
+      <p class="hero"><span class="tw" id="tw"></span><i class="caret" aria-hidden="true"></i></p>
     </section>
 
     <section class="view" data-view="about">
@@ -89,19 +89,28 @@
     </section>
 
     <section class="view" data-view="settings">
-      <div class="sheet">
-        <h1 class="sheet-t">设置</h1>
-        <p class="sheet-sub">当前站点为只读快照，以下为运行口径</p>
-        <div class="row"><span class="k">数据源</span><span class="v">腾讯行情快照 / 同花顺涨停池</span></div>
-        <div class="row"><span class="k">更新频率</span><span class="v">每交易日 16:00 自动跑一次</span></div>
-        <div class="row"><span class="k">复盘口径</span><span class="v">同花顺 + 本地算法双口径对照</span></div>
-        <div class="row"><span class="k">时区</span><span class="v">Asia/Shanghai</span></div>
-        <div class="row"><span class="k">版本</span><span class="v">stock-dashboard</span></div>
+      <div class="empty">
+        <span class="empty-k">设置</span>
+        <span class="empty-v">暂无</span>
       </div>
     </section>
 
   </main>
 
+
+  <aside class="player" id="player" aria-label="音乐">
+    <span class="pl-cover" aria-hidden="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5a2.5 2.5 0 1 1-2.5-2.5c.35 0 .68.07 1 .2V6.2l9.5-2v9.1a2.5 2.5 0 1 1-2.5-2.5c.35 0 .68.07 1 .2V7.6L9 9.2z" fill="currentColor"/></svg>
+    </span>
+    <div class="pl-body">
+      <b class="pl-t" id="plTitle">暂无音乐</b>
+      <span class="pl-s" id="plSub">等待上传</span>
+      <div class="pl-track"><i class="pl-fill" id="plFill"></i></div>
+    </div>
+    <button class="pl-btn" id="plBtn" type="button" aria-label="播放" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2L19 12z" fill="currentColor"/></svg>
+    </button>
+  </aside>
 
 </div>
 <script src="/home.js"></script>
