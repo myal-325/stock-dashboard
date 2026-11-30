@@ -3,9 +3,8 @@
   'use strict';
 
   /* ================= 打字机：逐字出现，不做上浮淡入 ================= */
-  var TEXT = '欢迎来到.myal的个人页面';
+  var TEXT = '欢迎来到.myal的个人页面 ☕';
   var box = document.getElementById('tw');
-  var emo = document.querySelector('.hero .emo');   /* 咖啡跟着打字机一起出现 */
   var TYPE = 190, TYPE_JITTER = 40, HOLD = 2200, ERASE = 90, GAP = 700;
 
   if (box) {
@@ -15,14 +14,12 @@
       if (dir === 1) {
         if (i < TEXT.length) {
           i++; box.textContent = TEXT.slice(0, i);
-          if (emo && i === TEXT.length) emo.classList.add('on');
           wait = TYPE + Math.random() * TYPE_JITTER;
         }
         else { dir = -1; wait = HOLD; }
       } else {
         if (i > 0) {
           i--; box.textContent = TEXT.slice(0, i);
-          if (emo) emo.classList.remove('on');
           wait = ERASE;
         }
         else { dir = 1; wait = GAP; }
