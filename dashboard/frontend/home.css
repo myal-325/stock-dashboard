@@ -18,7 +18,7 @@ body::before{
 
 .app{position:fixed;inset:0;display:flex;flex-direction:column}
 
-/* 顶栏：头像按钮整体往中间收 */
+/* 顶栏：头像与按钮整体往中间收 */
 .top{
   display:flex;align-items:center;justify-content:space-between;gap:16px;
   padding:clamp(22px,3.4vh,44px) clamp(30px,5vw,74px) 0;
@@ -26,8 +26,21 @@ body::before{
 }
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 
-/* 头像：hover 时名字从头像后面滑出 */
-.who{position:relative;display:flex;align-items:center;text-decoration:none;color:inherit}
+/* 头像按钮：hover 时名字从头像后面滑出 */
+.who{
+  position:relative;display:flex;align-items:center;
+  appearance:none;border:0;background:transparent;padding:0;cursor:pointer;
+  color:inherit;font-family:inherit;
+}
+.who::after{
+  content:'';position:absolute;left:-5px;top:50%;transform:translateY(-50%);
+  width:45px;height:45px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.6);
+  background:rgba(255,255,255,.1);
+  -webkit-backdrop-filter:blur(12px) saturate(170%);backdrop-filter:blur(12px) saturate(170%);
+  opacity:0;transition:opacity .24s ease;
+}
+.who:hover::after,.who:focus-visible::after,.who.is-on::after{opacity:1}
 .avatar{
   position:relative;z-index:2;
   width:45px;height:45px;border-radius:50%;display:block;flex:0 0 auto;
@@ -79,7 +92,7 @@ body::before{
 /* 视图容器 */
 .views{position:relative;flex:1 1 auto;overflow:hidden}
 .view{
-  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
   padding:clamp(16px,3vw,40px);
   opacity:0;visibility:hidden;pointer-events:none;
   transform:translateX(26px);
@@ -88,26 +101,41 @@ body::before{
 .view.is-active{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(0)}
 .view.is-left{transform:translateX(-26px)}
 
-/* 首页视图：打字机，位置在中线偏上 */
-.view[data-view="home"]{align-items:flex-start;padding-top:26vh;padding-bottom:0}
+/* 所有视图同一基线：跟随首页打字机的竖向位置 */
+.view{padding-top:30vh}
+
+/* 首页视图：打字机 */
 .hero{
   margin:0;display:flex;align-items:baseline;gap:1px;
   font-family:Georgia,"Songti SC","Noto Serif SC",serif;
   font-size:clamp(18px,2.1vw,27px);letter-spacing:.06em;line-height:1.6;
   color:#fff;text-shadow:0 3px 24px rgba(10,12,16,.6),0 1px 3px rgba(10,12,16,.5);
   white-space:nowrap;
+  min-height:1.6em;
 }
-.tw{display:inline-block;min-height:1em}
-.tw > span{display:inline-block;animation:chIn .34s cubic-bezier(.22,1,.3,1) both}
-@keyframes chIn{from{opacity:0;transform:translateY(.32em)}to{opacity:1;transform:translateY(0)}}
+.tw{display:inline-block}
 .caret{
   display:inline-block;width:1px;height:1.05em;background:rgba(255,255,255,.9);
   transform:translateY(.14em);animation:blink 1.05s steps(1,end) infinite;
 }
 @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
 
+/* 头像视图 */
+.about{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.avatar-lg{
+  width:96px;height:96px;border-radius:50%;display:block;
+  background:url("assets/home/avatar.jpg") center/cover no-repeat;
+  border:2px solid rgba(255,255,255,.85);box-shadow:0 12px 34px rgba(8,16,30,.34);
+}
+.about-t{
+  margin-top:6px;font-family:Georgia,"Songti SC",serif;font-style:italic;
+  font-size:26px;letter-spacing:.02em;
+  text-shadow:0 4px 26px rgba(10,12,16,.55),0 1px 3px rgba(10,12,16,.45);
+}
+.about-v{font-size:12.5px;letter-spacing:.24em;opacity:.78}
+
 /* 博客：暂无 */
-.empty{display:flex;flex-direction:column;align-items:center;gap:12px;padding-bottom:6vh}
+.empty{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
 .empty-k{font-size:11.5px;letter-spacing:.42em;text-transform:uppercase;opacity:.7}
 .empty-v{
   font-family:Georgia,"Songti SC",serif;font-size:clamp(34px,4.4vw,52px);
@@ -116,7 +144,7 @@ body::before{
 }
 
 /* 项目：卡片 */
-.cards{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;align-items:stretch;padding-bottom:4vh}
+.cards{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;align-items:stretch}
 .card{
   position:relative;display:flex;flex-direction:column;gap:9px;
   width:min(292px,84vw);padding:22px 24px 20px;border-radius:16px;
@@ -147,19 +175,28 @@ body::before{
   box-shadow:0 18px 50px rgba(8,16,30,.24),inset 0 1px 0 rgba(255,255,255,.4);
 }
 .sheet-t{margin:0;font-size:19px;font-weight:600;letter-spacing:.14em}
-.sheet-sub{margin:8px 0 18px;font-size:12px;line-height:1.6;opacity:.78}
+.sheet-sub{margin:8px 0 16px;font-size:12px;line-height:1.6;opacity:.78}
 .row{display:flex;justify-content:space-between;gap:18px;padding:10px 0;border-top:1px solid rgba(255,255,255,.2)}
 .row:first-of-type{border-top:0}
 .row .k{font-size:12.5px;opacity:.72;letter-spacing:.06em}
 .row .v{font-size:12.5px;letter-spacing:.02em;text-align:right}
 
-@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+/* 切换时的模糊脉冲：每次换页都模糊一下 */
+.veil{
+  position:fixed;inset:-12%;z-index:3;pointer-events:none;opacity:0;
+  background:url("assets/home/bg.jpg") center center / cover no-repeat;
+  filter:blur(16px) saturate(104%);
+  transform:scale(1.04);
+}
+.veil.on{opacity:.92;transition:none}
+.veil.off{opacity:0;transition:opacity .52s ease}
 
 /* 手机：图标落到底栏 */
 @media (max-width:640px){
   body{background-position:72% 46%}
   .top{padding:20px 22px 0}
   .avatar{width:40px;height:40px}
+  .who::after{width:40px;height:40px;left:-5px}
   .nav{
     position:fixed;left:50%;bottom:24px;transform:translateX(-50%);
     z-index:5;gap:4px;padding:6px;border-radius:999px;
@@ -170,11 +207,9 @@ body::before{
   }
   .iconbtn{width:40px;height:40px}
   .iconbtn .tt{display:none}
-  .view{padding:16px 20px 104px}
-  .view[data-view="home"]{padding-top:30vh}
+  .view{padding:16px 20px 104px;padding-top:32vh}
   .hero{white-space:normal;text-align:center;font-size:16.5px;line-height:1.8;max-width:19em}
   .cards{flex-direction:column;align-items:center;gap:12px}
   .card{width:min(340px,86vw);padding:18px 20px}
-  .empty{padding-bottom:8vh}
   .sheet{padding:22px 20px 18px}
 }
