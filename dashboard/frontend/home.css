@@ -253,7 +253,9 @@ body::before{
   .empty-v{font-size:22px;opacity:.92}
 
   .about{align-items:flex-start;text-align:left}
-  .about-t,.about-v{text-align:left}
+  .about-v{text-align:left}
+  /* 顶栏的 .myal 在手机常显，头像页里就不再重复一遍 */
+  .about-t{display:none}
 
   /* 卡片：默认单列从上往下；内容多（>2 张）自动双列 */
   .cards{display:grid;grid-template-columns:1fr;gap:12px;width:100%}
