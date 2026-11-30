@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#8fb0c9">
+<title>yal · 首页</title>
+<link rel="icon" href="/icons/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/favicon/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/icons/apple/apple-touch-icon.png">
+<link rel="stylesheet" href="/home.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <a class="who" href="/" aria-label="回到欢迎页">
+      <span class="avatar"></span>
+      <span class="brandmk">.myal</span>
+    </a>
+
+    <nav class="nav">
+      <button class="tab" type="button" data-go="blog">博客</button>
+      <button class="tab" type="button" data-go="projects">项目</button>
+      <a class="tab" href="/settings.html" target="_blank" rel="noopener">设置</a>
+    </nav>
+  </header>
+
+  <main class="views" id="views">
+
+    <section class="view is-active" data-view="home">
+      <p class="hero"><span class="tw" id="tw"></span><i class="caret" aria-hidden="true"></i></p>
+    </section>
+
+    <section class="view" data-view="blog">
+      <div class="empty">
+        <span class="empty-k">博客</span>
+        <span class="empty-v">暂无</span>
+      </div>
+    </section>
+
+    <section class="view" data-view="projects">
+      <div class="cards">
+        <a class="card" href="https://myal-325.github.io/pic-go/" target="_blank" rel="noopener">
+          <span class="card-k">图床</span>
+          <b class="card-t">PicGo 图床</b>
+          <span class="card-d">上传、浏览、删除图片，公开链接直接可用</span>
+          <span class="card-go">打开<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="card" href="/dashboard.html">
+          <span class="card-k">数据</span>
+          <b class="card-t">复盘看板</b>
+          <span class="card-d">A股情绪周期：宽度、封板、护盘裂口与连板梯队</span>
+          <span class="card-go">打开<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+</div>
+<script src="/home.js"></script>
+</body>
+</html>
