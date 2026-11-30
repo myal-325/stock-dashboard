@@ -129,10 +129,15 @@ body::after{
   from{opacity:0;transform:translateY(.5em);clip-path:inset(110% 0 -6% 0)}
   to{opacity:1;transform:translateY(0);clip-path:inset(-40% -30% -40% -30%)}
 }
-.avatar{animation:riseIn .95s cubic-bezier(.16,1,.3,1) 1.15s both}
-.brandmk{animation:riseIn .95s cubic-bezier(.16,1,.3,1) 1.22s both}
-.nav .iconbtn:nth-child(1){animation:riseIn .95s cubic-bezier(.16,1,.3,1) 1.29s both}
-.nav .iconbtn:nth-child(2){animation:riseIn .95s cubic-bezier(.16,1,.3,1) 1.36s both}
+/* 图标类元素只做位移+淡入：riseIn 收尾带 clip-path，会把 hover 气泡裁掉下半截 */
+@keyframes riseIcon{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.avatar{animation:riseIcon .95s cubic-bezier(.16,1,.3,1) 1.15s both}
+.brandmk{animation:riseIcon .95s cubic-bezier(.16,1,.3,1) 1.22s both}
+.nav .iconbtn:nth-child(1){animation:riseIcon .95s cubic-bezier(.16,1,.3,1) 1.29s both}
+.nav .iconbtn:nth-child(2){animation:riseIcon .95s cubic-bezier(.16,1,.3,1) 1.36s both}
 .mark .l1{animation:riseIn 1s cubic-bezier(.16,1,.3,1) 1.44s both}
 .mark .l2{animation:riseIn 1s cubic-bezier(.16,1,.3,1) 1.54s both}
 .mark .l3{animation:riseIn 1s cubic-bezier(.16,1,.3,1) 1.64s both}
