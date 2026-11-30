@@ -3,7 +3,7 @@
 html,body{height:100%;margin:0}
 body{
   background:#cbb8a4 url("assets/home/bg.jpg") center center / cover no-repeat fixed;
-  font-family:"JetBrains Maple Mono",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-family:"HarmonySC","PixLatin",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
   color:#fff;overflow:hidden;
 }
 
@@ -89,9 +89,17 @@ body::before{
 .iconbtn:hover .tt,.iconbtn:focus-visible .tt{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* 像素字体（Zpix 3.3.0） */
+/* 像素字体只管英文、数字和标点（中文交给鸿蒙） */
 @font-face{
   font-family:"Zpix";src:url("/fonts/zpix.woff2") format("woff2");
   font-display:swap;font-weight:400;font-style:normal;
+  unicode-range:U+0020-007E,U+00A0-00FF,U+2000-206F;
+}
+/* 鸿蒙字体只管中文（不含英文/数字） */
+@font-face{
+  font-family:"HarmonySC";src:url("/fonts/harmonyos-sans-sc.woff2") format("woff2");
+  font-display:swap;font-weight:400;font-style:normal;
+  unicode-range:U+2E80-2EFF,U+3000-303F,U+3400-4DBF,U+4E00-9FFF,U+F900-FAFF,U+FF00-FFEF;
 }
 
 /* 视图容器 */
@@ -114,7 +122,7 @@ body::before{
 /* 首页视图：打字机 */
 .hero{
   margin:0;display:flex;align-items:baseline;gap:1px;
-  font-family:"Zpix","Fusion Pixel 12px",ui-monospace,"Courier New",monospace;
+  font-family:"Zpix","HarmonySC",ui-monospace,"Courier New",monospace;
   font-size:clamp(20.7px,2.42vw,31px);letter-spacing:.02em;line-height:1.7;
   color:#fff;text-shadow:0 3px 24px rgba(10,12,16,.6),0 1px 3px rgba(10,12,16,.5);
   white-space:nowrap;
