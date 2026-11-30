@@ -50,7 +50,7 @@ body::before{
 }
 .who:hover .avatar{transform:scale(1.04);box-shadow:0 5px 16px rgba(8,16,30,.32)}
 .brandmk{
-  position:absolute;left:calc(100% + 1px);top:50%;z-index:1;padding-right:2px;
+  position:absolute;left:calc(100% + 10px);top:50%;z-index:1;padding-right:2px;
   font-family:Georgia,"Times New Roman","Songti SC",serif;font-style:italic;
   font-size:clamp(15px,1.4vw,19px);letter-spacing:.02em;white-space:nowrap;
   text-shadow:0 2px 12px rgba(10,12,16,.55),0 1px 2px rgba(10,12,16,.45);
@@ -102,7 +102,7 @@ body::before{
 }
 /* 鸿蒙字体只管中文（不含英文/数字） */
 @font-face{
-  font-family:"HarmonySC";src:url("/fonts/harmonyos-sans-sc-full.woff2") format("woff2");
+  font-family:"HarmonySC";src:url("/fonts/harmonyos-sans-sc.woff2") format("woff2");
   font-display:swap;font-weight:400;font-style:normal;
   unicode-range:U+2E80-2EFF,U+3000-303F,U+3400-4DBF,U+4E00-9FFF,U+F900-FAFF,U+FF00-FFEF;
 }
@@ -186,13 +186,13 @@ body::before{
   transform:translateY(-4px);background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.7);
   box-shadow:0 22px 54px rgba(8,16,30,.3),inset 0 1px 0 rgba(255,255,255,.5);
 }
-.card-k{font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;opacity:.72}
-.card-t{font-size:19px;font-weight:600;letter-spacing:.02em}
-.card-d{font-size:12.5px;line-height:1.65;opacity:.86}
+.card-k{font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;opacity:.92;text-shadow:0 1px 8px rgba(8,12,18,.45)}
+.card-t{font-size:19px;font-weight:600;letter-spacing:.02em;text-shadow:0 2px 14px rgba(8,12,18,.5)}
+.card-d{font-size:12.5px;line-height:1.65;opacity:1;text-shadow:0 1px 10px rgba(8,12,18,.45)}
 /* 卡片里分出「说明（GitHub 部分）」和「网页基础功能」两行 */
-.card-fn{font-size:11.5px;line-height:1.5;letter-spacing:.02em;opacity:.62}
+.card-fn{font-size:11.5px;line-height:1.5;letter-spacing:.02em;opacity:.88;text-shadow:0 1px 8px rgba(8,12,18,.4)}
 .card-fn::before{content:'· ';opacity:.7}
-.card-go{margin-top:6px;display:inline-flex;align-items:center;gap:6px;font-size:12px;letter-spacing:.1em;opacity:.9}
+.card-go{margin-top:6px;display:inline-flex;align-items:center;gap:6px;font-size:12px;letter-spacing:.1em;opacity:1;text-shadow:0 1px 8px rgba(8,12,18,.45)}
 .card-go svg{width:14px;height:14px;display:block;transition:transform .3s cubic-bezier(.16,1,.3,1)}
 .card:hover .card-go svg{transform:translateX(4px)}
 
@@ -212,6 +212,37 @@ body::before{
 .row .v{font-size:12.5px;letter-spacing:.02em;text-align:right}
 
 
+/* 右下角音乐控件（卡片风格，等音乐文件接进来） */
+.player{
+  position:fixed;right:clamp(18px,3.2vw,40px);bottom:clamp(18px,3.2vw,40px);z-index:4;
+  display:flex;align-items:center;gap:11px;width:min(258px,calc(100vw - 36px));
+  padding:11px 13px;border-radius:14px;color:#fff;
+  background:rgba(255,255,255,.16);
+  -webkit-backdrop-filter:blur(18px) saturate(175%);backdrop-filter:blur(18px) saturate(175%);
+  border:1px solid rgba(255,255,255,.34);
+  box-shadow:0 14px 40px rgba(8,16,30,.22),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.pl-cover{
+  flex:0 0 auto;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;
+  color:rgba(255,255,255,.8);
+  background:linear-gradient(140deg,rgba(255,255,255,.32),rgba(255,255,255,.08));
+  border:1px solid rgba(255,255,255,.3);
+}
+.pl-cover svg{width:19px;height:19px}
+.pl-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pl-t{font-size:12.5px;font-weight:600;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-s{font-size:10.5px;letter-spacing:.06em;opacity:.72}
+.pl-track{margin-top:5px;height:2px;border-radius:2px;background:rgba(255,255,255,.26);overflow:hidden}
+.pl-fill{display:block;height:100%;width:0;background:rgba(255,255,255,.9);border-radius:2px}
+.pl-btn{
+  flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  appearance:none;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.18);
+  color:#fff;cursor:pointer;transition:background .24s ease,transform .24s ease;
+}
+.pl-btn svg{width:15px;height:15px}
+.pl-btn:not(:disabled):hover{background:rgba(255,255,255,.3);transform:scale(1.06)}
+.pl-btn:disabled{cursor:default;opacity:.55}
+
 /* 手机：图标落到底栏 */
 @media (max-width:640px){
   body{background-position:72% 46%}
@@ -226,6 +257,7 @@ body::before{
     box-shadow:0 12px 34px rgba(8,16,30,.3);
   }
   .iconbtn{width:40px;height:40px}
+  .player{left:16px;right:16px;bottom:92px;width:auto}
   .iconbtn .tt{display:none}
   .view{padding:16px 20px 104px}
   .view[data-view="home"]{padding-top:32vh}
