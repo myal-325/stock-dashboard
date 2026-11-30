@@ -123,8 +123,9 @@ body::before{
 
 /* 基线：首页跟随打字机；博客/项目/设置/头像整体再往上一档 */
 .view[data-view="home"]{padding-top:30vh}
-.view[data-view="blog"],.view[data-view="projects"],
-.view[data-view="settings"],.view[data-view="about"]{padding-top:22vh}
+.view[data-view="article"],.view[data-view="projects"],
+.view[data-view="settings"]{padding-top:calc(30vh - 62px)}
+.view[data-view="about"]{padding-top:22vh}
 
 /* 首页视图：打字机 */
 .hero{
@@ -214,8 +215,10 @@ body::before{
 
 /* 视图标题：桌面沿用原来小标签的观感 */
 .vt{
-  margin:0 0 4px;font-size:11px;font-weight:500;letter-spacing:.34em;text-transform:uppercase;
-  opacity:.72;text-align:center;color:#fff;
+  margin:0 0 2px;font-family:Georgia,"Songti SC",serif;
+  font-size:clamp(34px,4.4vw,52px);letter-spacing:.18em;line-height:1.15;
+  opacity:.92;text-align:center;color:#fff;
+  text-shadow:0 4px 30px rgba(10,12,16,.55),0 1px 3px rgba(10,12,16,.45);
 }
 
 /* 手机：图标落到底栏 */
