@@ -124,9 +124,11 @@ body::before{
 /* 基线：首页跟随打字机；博客/项目/设置/头像整体再往上一档 */
 .view[data-view="home"]{padding-top:30vh}
 .view[data-view="article"],.view[data-view="projects"],
+.view[data-view="gallery"],.view[data-view="player"],
 .view[data-view="settings"]{padding-top:calc(25vh - 72px)}
 /* 文章/设置：「网站建设中...」做成卡片，竖向与首页那行字对齐（hero 顶 346） */
-.view[data-view="article"],.view[data-view="settings"]{padding-top:calc(25vh + 31px)}
+.view[data-view="article"],.view[data-view="gallery"],
+.view[data-view="player"],.view[data-view="settings"]{padding-top:calc(25vh + 31px)}
 /* 项目页标题再上移（竖心 ≈214），卡片位置不动 */
 .view[data-view="projects"] .vt{margin-top:-44px}
 .view[data-view="projects"] .cards{margin-top:44px}
@@ -268,7 +270,8 @@ body::before{
   .view{padding:16px 20px 104px;align-items:stretch;justify-content:flex-start}
   .view[data-view="home"]{align-items:center;justify-content:center;padding-top:32vh}
   .view[data-view="about"],.view[data-view="article"],
-  .view[data-view="projects"],.view[data-view="settings"]{padding-top:15vh}
+  .view[data-view="projects"],.view[data-view="gallery"],
+  .view[data-view="player"],.view[data-view="settings"]{padding-top:15vh}
 
   .vt{font-size:21px;font-weight:700;letter-spacing:0;opacity:1;text-align:left;margin:0 0 14px;text-shadow:0 2px 12px rgba(8,12,18,.45)}
 
