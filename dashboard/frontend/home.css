@@ -107,11 +107,13 @@ body::before{
 .view{
   position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
   padding:clamp(16px,3vw,40px);
-  opacity:0;visibility:hidden;pointer-events:none;
+  /* 不用 opacity 过渡：卡片有 backdrop-filter，祖先透明度<1 时模糊会缺席，
+     看上去就是「先透一层再突然变玻璃」的闪。改成瞬时显隐 + 只动位移。 */
+  opacity:0;pointer-events:none;
   transform:translateX(26px);
-  transition:opacity .3s ease,transform .42s cubic-bezier(.22,1,.3,1);
+  transition:transform .42s cubic-bezier(.22,1,.3,1);
 }
-.view.is-active{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(0)}
+.view.is-active{opacity:1;pointer-events:auto;transform:translateX(0)}
 .view.is-left{transform:translateX(-26px)}
 
 /* 基线：首页跟随打字机；博客/项目/设置/头像整体再往上一档 */
