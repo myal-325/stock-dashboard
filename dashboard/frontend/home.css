@@ -1,4 +1,4 @@
-/* 首页：原四角布局复活（背景不做模糊），改为 App 式视图切换 */
+/* 首页：四角布局 + App 式视图切换；背景不模糊 */
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{
@@ -18,41 +18,65 @@ body::before{
 
 .app{position:fixed;inset:0;display:flex;flex-direction:column}
 
-/* 顶栏：头像与按钮整体往中间收 */
+/* 顶栏：头像按钮整体往中间收 */
 .top{
   display:flex;align-items:center;justify-content:space-between;gap:16px;
   padding:clamp(22px,3.4vh,44px) clamp(30px,5vw,74px) 0;
   animation:fadeIn .8s ease-out .05s both;
 }
-.who{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* 头像：hover 时名字从头像后面滑出 */
+.who{position:relative;display:flex;align-items:center;text-decoration:none;color:inherit}
 .avatar{
-  width:45px;height:45px;border-radius:50%;display:block;
+  position:relative;z-index:2;
+  width:45px;height:45px;border-radius:50%;display:block;flex:0 0 auto;
   background:url("assets/home/avatar.jpg") center/cover no-repeat;
   border:1px solid rgba(255,255,255,.45);
   box-shadow:0 3px 12px rgba(8,16,30,.26);
+  transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s ease;
 }
+.who:hover .avatar{transform:scale(1.04);box-shadow:0 5px 16px rgba(8,16,30,.32)}
 .brandmk{
+  position:relative;z-index:1;margin-left:-10px;padding-left:20px;padding-right:2px;
   font-family:Georgia,"Times New Roman","Songti SC",serif;font-style:italic;
-  font-size:clamp(16px,1.5vw,20px);letter-spacing:.02em;
+  font-size:clamp(15px,1.4vw,19px);letter-spacing:.02em;white-space:nowrap;
   text-shadow:0 2px 12px rgba(10,12,16,.55),0 1px 2px rgba(10,12,16,.45);
+  opacity:0;transform:translateX(-16px);
+  transition:opacity .26s ease,transform .42s cubic-bezier(.16,1,.3,1);
+  pointer-events:none;
 }
-.nav{display:flex;align-items:center;gap:8px}
-.tab{
-  appearance:none;cursor:pointer;text-decoration:none;
-  display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;
-  border:1px solid rgba(255,255,255,.34);
-  background:rgba(255,255,255,.09);
-  -webkit-backdrop-filter:blur(10px) saturate(160%);backdrop-filter:blur(10px) saturate(160%);
-  color:#fff;font-size:13px;letter-spacing:.08em;white-space:nowrap;
-  font-family:inherit;
-  text-shadow:0 1px 8px rgba(10,12,16,.45);
-  transition:background .22s ease,border-color .22s ease,transform .28s cubic-bezier(.16,1,.3,1);
-}
-.tab:hover,.tab:focus-visible{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.8);transform:translateY(-1px)}
-.tab:active{transform:translateY(0) scale(.97)}
-.tab.is-on{background:rgba(255,255,255,.26);border-color:#fff}
+.who:hover .brandmk,.who:focus-visible .brandmk{opacity:1;transform:translateX(0)}
 
-/* 视图容器：App 式切换 */
+/* 导航：纯图标 + 悬停气泡 */
+.nav{display:flex;align-items:center;gap:6px}
+.iconbtn{
+  position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  appearance:none;cursor:pointer;color:rgba(238,243,249,.86);text-decoration:none;
+  background:transparent;border:1px solid transparent;font-family:inherit;
+  transition:color .24s ease,background .24s ease,border-color .24s ease,transform .3s cubic-bezier(.16,1,.3,1);
+}
+.iconbtn svg{width:23px;height:23px;display:block;fill:currentColor;filter:drop-shadow(0 1px 2px rgba(8,16,30,.3))}
+.iconbtn:hover,.iconbtn:focus-visible{
+  color:#fff;transform:translateY(-2px);
+  background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.6);
+  -webkit-backdrop-filter:blur(12px) saturate(170%);backdrop-filter:blur(12px) saturate(170%);
+}
+.iconbtn:active{transform:translateY(0) scale(.96)}
+.iconbtn.is-on{color:#fff;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.65)}
+.iconbtn .tt{
+  position:absolute;top:calc(100% + 9px);left:50%;
+  transform:translateX(-50%) translateY(-4px);
+  padding:4px 10px;border-radius:999px;white-space:nowrap;
+  font-size:11.5px;letter-spacing:.02em;color:#fff;
+  background:rgba(12,18,28,.62);
+  -webkit-backdrop-filter:blur(10px) saturate(160%);backdrop-filter:blur(10px) saturate(160%);
+  border:1px solid rgba(255,255,255,.24);box-shadow:0 6px 18px rgba(8,16,30,.22);
+  opacity:0;pointer-events:none;transition:opacity .16s ease,transform .16s ease;
+}
+.iconbtn:hover .tt,.iconbtn:focus-visible .tt{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* 视图容器 */
 .views{position:relative;flex:1 1 auto;overflow:hidden}
 .view{
   position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
@@ -64,18 +88,21 @@ body::before{
 .view.is-active{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(0)}
 .view.is-left{transform:translateX(-26px)}
 
-/* 首页视图：一行打字机，位置略高于中线 */
-.view[data-view="home"]{align-items:center;padding-bottom:12vh}
+/* 首页视图：打字机，位置在中线偏上 */
+.view[data-view="home"]{align-items:flex-start;padding-top:26vh;padding-bottom:0}
 .hero{
-  margin:0;display:flex;align-items:baseline;gap:2px;
+  margin:0;display:flex;align-items:baseline;gap:1px;
   font-family:Georgia,"Songti SC","Noto Serif SC",serif;
   font-size:clamp(18px,2.1vw,27px);letter-spacing:.06em;line-height:1.6;
   color:#fff;text-shadow:0 3px 24px rgba(10,12,16,.6),0 1px 3px rgba(10,12,16,.5);
   white-space:nowrap;
 }
+.tw{display:inline-block;min-height:1em}
+.tw > span{display:inline-block;animation:chIn .34s cubic-bezier(.22,1,.3,1) both}
+@keyframes chIn{from{opacity:0;transform:translateY(.32em)}to{opacity:1;transform:translateY(0)}}
 .caret{
   display:inline-block;width:1px;height:1.05em;background:rgba(255,255,255,.9);
-  transform:translateY(.14em);animation:blink 1s steps(1,end) infinite;
+  transform:translateY(.14em);animation:blink 1.05s steps(1,end) infinite;
 }
 @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
 
@@ -107,36 +134,47 @@ body::before{
 .card-k{font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;opacity:.72}
 .card-t{font-size:19px;font-weight:600;letter-spacing:.02em}
 .card-d{font-size:12.5px;line-height:1.65;opacity:.86}
-.card-go{
-  margin-top:6px;display:inline-flex;align-items:center;gap:6px;
-  font-size:12px;letter-spacing:.1em;opacity:.9;
-}
+.card-go{margin-top:6px;display:inline-flex;align-items:center;gap:6px;font-size:12px;letter-spacing:.1em;opacity:.9}
 .card-go svg{width:14px;height:14px;display:block;transition:transform .3s cubic-bezier(.16,1,.3,1)}
 .card:hover .card-go svg{transform:translateX(4px)}
 
-@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-/* 顶栏不能带 transform：会让子元素 position:fixed（手机底栏）相对它定位 */
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+/* 设置：与其它页同一套玻璃卡片 */
+.sheet{
+  width:min(520px,86vw);padding:26px 28px 22px;border-radius:16px;
+  background:rgba(255,255,255,.15);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+  border:1px solid rgba(255,255,255,.36);
+  box-shadow:0 18px 50px rgba(8,16,30,.24),inset 0 1px 0 rgba(255,255,255,.4);
+}
+.sheet-t{margin:0;font-size:19px;font-weight:600;letter-spacing:.14em}
+.sheet-sub{margin:8px 0 18px;font-size:12px;line-height:1.6;opacity:.78}
+.row{display:flex;justify-content:space-between;gap:18px;padding:10px 0;border-top:1px solid rgba(255,255,255,.2)}
+.row:first-of-type{border-top:0}
+.row .k{font-size:12.5px;opacity:.72;letter-spacing:.06em}
+.row .v{font-size:12.5px;letter-spacing:.02em;text-align:right}
 
-/* 手机：底栏 */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* 手机：图标落到底栏 */
 @media (max-width:640px){
   body{background-position:72% 46%}
-  .top{padding:22px 24px 0}
+  .top{padding:20px 22px 0}
   .avatar{width:40px;height:40px}
   .nav{
-    position:fixed;left:50%;bottom:26px;transform:translateX(-50%);
-    z-index:5;gap:6px;padding:7px;border-radius:999px;
+    position:fixed;left:50%;bottom:24px;transform:translateX(-50%);
+    z-index:5;gap:4px;padding:6px;border-radius:999px;
     background:rgba(12,18,28,.34);
     -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
     border:1px solid rgba(255,255,255,.22);
     box-shadow:0 12px 34px rgba(8,16,30,.3);
   }
-  .tab{height:34px;padding:0 14px;font-size:12.5px;border-color:transparent;background:transparent}
-  .tab.is-on{background:rgba(255,255,255,.28);border-color:rgba(255,255,255,.5)}
-  .view{padding:16px 20px 108px}
-  .view[data-view="home"]{padding-bottom:22vh}
-  .hero{white-space:normal;text-align:center;font-size:17px;line-height:1.75;max-width:19em}
+  .iconbtn{width:40px;height:40px}
+  .iconbtn .tt{display:none}
+  .view{padding:16px 20px 104px}
+  .view[data-view="home"]{padding-top:30vh}
+  .hero{white-space:normal;text-align:center;font-size:16.5px;line-height:1.8;max-width:19em}
   .cards{flex-direction:column;align-items:center;gap:12px}
   .card{width:min(340px,86vw);padding:18px 20px}
-  .empty{padding-bottom:14vh}
+  .empty{padding-bottom:8vh}
+  .sheet{padding:22px 20px 18px}
 }
