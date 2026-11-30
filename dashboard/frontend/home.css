@@ -212,37 +212,6 @@ body::before{
 .row .v{font-size:12.5px;letter-spacing:.02em;text-align:right}
 
 
-/* 右下角音乐控件（卡片风格，等音乐文件接进来） */
-.player{
-  position:fixed;right:clamp(18px,3.2vw,40px);bottom:clamp(18px,3.2vw,40px);z-index:4;
-  display:flex;align-items:center;gap:11px;width:min(258px,calc(100vw - 36px));
-  padding:11px 13px;border-radius:14px;color:#fff;
-  background:rgba(255,255,255,.16);
-  -webkit-backdrop-filter:blur(18px) saturate(175%);backdrop-filter:blur(18px) saturate(175%);
-  border:1px solid rgba(255,255,255,.34);
-  box-shadow:0 14px 40px rgba(8,16,30,.22),inset 0 1px 0 rgba(255,255,255,.35);
-}
-.pl-cover{
-  flex:0 0 auto;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;
-  color:rgba(255,255,255,.8);
-  background:linear-gradient(140deg,rgba(255,255,255,.32),rgba(255,255,255,.08));
-  border:1px solid rgba(255,255,255,.3);
-}
-.pl-cover svg{width:19px;height:19px}
-.pl-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
-.pl-t{font-size:12.5px;font-weight:600;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pl-s{font-size:10.5px;letter-spacing:.06em;opacity:.72}
-.pl-track{margin-top:5px;height:2px;border-radius:2px;background:rgba(255,255,255,.26);overflow:hidden}
-.pl-fill{display:block;height:100%;width:0;background:rgba(255,255,255,.9);border-radius:2px}
-.pl-btn{
-  flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
-  appearance:none;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.18);
-  color:#fff;cursor:pointer;transition:background .24s ease,transform .24s ease;
-}
-.pl-btn svg{width:15px;height:15px}
-.pl-btn:not(:disabled):hover{background:rgba(255,255,255,.3);transform:scale(1.06)}
-.pl-btn:disabled{cursor:default;opacity:.55}
-
 /* 手机：图标落到底栏 */
 @media (max-width:640px){
   body{background-position:72% 46%}
@@ -257,7 +226,6 @@ body::before{
     box-shadow:0 12px 34px rgba(8,16,30,.3);
   }
   .iconbtn{width:40px;height:40px}
-  .player{left:16px;right:16px;bottom:92px;width:auto}
   .iconbtn .tt{display:none}
   .view{padding:16px 20px 104px}
   .view[data-view="home"]{padding-top:32vh}
