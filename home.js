@@ -485,4 +485,219 @@
   window.addEventListener('resize', function(){ resyncLyric(); });
   window._pl = { load: load, toggle: toggle, tracks: function(){ return tracks; }, state: function(){ return { idx: idx, style: pl.dataset.style, playing: !audio.paused }; } };
   boot();
+
+  /* ================= 可视化：音频分析纸 ================= */
+  var vz = {
+    root: document.getElementById('vz'),
+    from: document.getElementById('vzFrom'),
+    no: document.getElementById('vzNo'),
+    album: document.getElementById('vzAlbum'),
+    quality: document.getElementById('vzQuality'),
+    bpm: document.getElementById('vzBpm'),
+    bpmFill: document.getElementById('vzBpmFill'),
+    genre: document.getElementById('vzGenre'),
+    durBig: document.getElementById('vzDurBig'),
+    spec: document.getElementById('vzSpec'),
+    wave: document.getElementById('vzWave'),
+    head: document.getElementById('vzHead'),
+    tech: document.getElementById('vzTech'),
+    lyric: document.getElementById('vzLyric'),
+    ly: document.querySelector('#vzLyric .vz-ly'),
+    lytr: document.querySelector('#vzLyric .vz-lytr'),
+    color: document.getElementById('vzColor')
+  };
+  var vzPeaks = {};        /* src -> Float32Array */
+  var vzLyricKey = '';
+  var VZ_BG_KEY = 'plVizBg';
+
+  function clockStr(sec){
+    sec = Math.max(0, Math.round(sec || 0));
+    var m = Math.floor(sec / 60), s2 = sec % 60;
+    return m + ':' + (s2 < 10 ? '0' : '') + s2;
+  }
+  function lum(hex){
+    var c = hex.replace('#','');
+    if (c.length === 3) c = c[0]+c[0]+c[1]+c[1]+c[2]+c[2];
+    var r = parseInt(c.substr(0,2),16)/255, g = parseInt(c.substr(2,2),16)/255, b = parseInt(c.substr(4,2),16)/255;
+    return 0.2126*r + 0.7152*g + 0.0722*b;
+  }
+  function applyVzBg(hex, save){
+    if (!hex) return;
+    pl.style.setProperty('--vz-bg', hex);
+    var dark = lum(hex) < 0.45;
+    pl.classList.toggle('vz-dark', dark);
+    if (vz.color && vz.color.value.toLowerCase() !== hex.toLowerCase()) vz.color.value = hex;
+    if (save){ try { localStorage.setItem(VZ_BG_KEY, hex); } catch(e){} }
+  }
+
+  function vzSetTrack(t){
+    if (!vz.from) return;
+    var album = (t && t.album) || '—';
+    vz.from.textContent = album;
+    vz.album.textContent = album;
+    vz.no.textContent = tracks.length ? pad2(idx + 1) : '00';
+    vz.quality.textContent = (t && t.quality) || '—';
+    var bpm = t && t.bpm;
+    vz.bpm.textContent = bpm ? Number(bpm).toFixed(2) : '—';
+    if (vz.bpmFill) vz.bpmFill.style.width = bpm ? Math.max(6, Math.min(100, (bpm - 40) / 1.6)) + '%' : '0%';
+    vz.genre.textContent = (t && t.genre) || '—';
+    vz.durBig.textContent = t && t.dur ? clockStr(t.dur) : '0:00';
+    var tech = t ? [
+      ['Dynamic range', (t.lra != null ? Number(t.lra).toFixed(1) : '—') + (t.lra != null ? ' dB' : '')],
+      ['Loudness*', (t.lufs != null ? Number(t.lufs).toFixed(1) : '—') + (t.lufs != null ? ' dB' : '')],
+      ['Sample rate', t.sr ? Number(t.sr).toFixed(1) + ' kHz' : '—'],
+      ['Bit depth', '—'],
+      ['Channels', t.ch || '—'],
+      ['Bitrate', t.br ? t.br + ' kbps' : '—'],
+      ['File size', t.size ? Number(t.size).toFixed(1) + ' MB' : '—'],
+      ['Format', t.fmt || '—']
+    ] : [];
+    if (vz.tech){
+      vz.tech.innerHTML = tech.map(function(kv){
+        return '<div><span>' + kv[0] + '</span><b>' + kv[1] + '</b></div>';
+      }).join('');
+    }
+    vzPeaksDecode(t);
+  }
+
+  /* 整轨波形：一次解码算峰值，缓存 */
+  function vzPeaksDecode(t){
+    if (!t || !t.src) return;
+    var key = t.src;
+    if (vzPeaks[key]) return;
+    vzPeaks[key] = 'loading';
+    fetch(t.src).then(function(r){ return r.arrayBuffer(); }).then(function(buf){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { vzPeaks[key] = null; return; }
+      var ac = new AC();
+      return ac.decodeAudioData(buf).then(function(ab){
+        var ch = ab.getChannelData(0), n = 1400, step = Math.floor(ch.length / n) || 1;
+        var out = new Float32Array(n), pk = 0;
+        for (var c = 0; c < n; c++){
+          var s0 = c * step, e0 = Math.min(ch.length, s0 + step), mx = 0;
+          for (var q = s0; q < e0; q += 3){ var v = Math.abs(ch[q]); if (v > mx) mx = v; }
+          out[c] = mx; if (mx > pk) pk = mx;
+        }
+        if (pk > 0) for (var k = 0; k < n; k++) out[k] = out[k] / pk;
+        vzPeaks[key] = out;
+        try { ac.close(); } catch(e){}
+      });
+    }).catch(function(){ vzPeaks[key] = null; });
+  }
+
+  function vzDrawSpec(){
+    var cv = vz.spec; if (!cv) return;
+    var F = freq || new Uint8Array(1024);
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var w = cv.clientWidth, h = cv.clientHeight;
+    if (!w || !h) return;
+    if (cv.width !== Math.round(w*dpr) || cv.height !== Math.round(h*dpr)){ cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr); }
+    var ctx = cv.getContext('2d');
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,w,h);
+    var padL = 34, padR = 8, padB = 18, padT = 6;
+    var plotW = w - padL - padR, plotH = h - padB - padT;
+    var ink = getComputedStyle(pl).getPropertyValue('--vz-ink').trim() || '#1c2b4a';
+    var line = getComputedStyle(pl).getPropertyValue('--vz-line').trim() || 'rgba(28,43,74,.2)';
+    ctx.strokeStyle = line; ctx.fillStyle = line;
+    ctx.lineWidth = 1; ctx.font = '9px ui-monospace, monospace';
+    /* dB 网格 */
+    for (var db = 0; db >= -100; db -= 20){
+      var y = padT + plotH * (-db / 100);
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+      ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      ctx.fillText(String(db), padL - 6, y);
+    }
+    /* 频率刻度 */
+    var ticks = [[20,'20'],[200,'200'],[1000,'1K'],[2000,'2K'],[5000,'5K'],[10000,'10K'],[20000,'20K']];
+    var fmin = 20, fmax = 20000;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ticks.forEach(function(tk){
+      var x = padL + plotW * (Math.log(tk[0]/fmin) / Math.log(fmax/fmin));
+      ctx.fillText(tk[1], x, h - padB + 5);
+    });
+    /* 柱：按对数频率取 analyser 能量 */
+    var N = Math.max(48, Math.min(140, Math.round(plotW / 6)));
+    var barW = plotW / N;
+    for (var i = 0; i < N; i++){
+      var f0 = fmin * Math.pow(fmax/fmin, i / N);
+      var f1 = fmin * Math.pow(fmax/fmin, (i+1) / N);
+      var b0 = Math.floor(f0 / 22050 * (F.length - 1));
+      var b1 = Math.max(b0 + 1, Math.floor(f1 / 22050 * (F.length - 1)));
+      var sum = 0, cnt = 0;
+      for (var b = b0; b < b1 && b < F.length; b++){ sum += F[b]; cnt++; }
+      var v = cnt ? (sum / cnt) / 255 : 0;
+      if (levels[i % NB]) v = Math.max(v, levels[i % NB] * 0.9);
+      v = Math.max(v, 0.015);
+      var bh = Math.max(1, v * plotH);
+      ctx.fillStyle = ink; ctx.globalAlpha = .82;
+      ctx.fillRect(padL + i*barW + barW*0.15, padT + plotH - bh, Math.max(1, barW*0.62), bh);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function vzDrawWave(){
+    var cv = vz.wave; if (!cv) return;
+    var t = tracks[idx]; if (!t) return;
+    var peaks = vzPeaks[t.src];
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var w = cv.clientWidth, h = cv.clientHeight;
+    if (!w || !h) return;
+    if (cv.width !== Math.round(w*dpr) || cv.height !== Math.round(h*dpr)){ cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr); }
+    var ctx = cv.getContext('2d');
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,w,h);
+    var ink = getComputedStyle(pl).getPropertyValue('--vz-ink').trim() || '#1c2b4a';
+    var line = getComputedStyle(pl).getPropertyValue('--vz-line').trim() || 'rgba(28,43,74,.2)';
+    var mid = h/2;
+    ctx.strokeStyle = line; ctx.beginPath(); ctx.moveTo(0, mid); ctx.lineTo(w, mid); ctx.stroke();
+    if (!peaks || typeof peaks === 'string') return;
+    var n = peaks.length, bw = w / n;
+    ctx.fillStyle = ink;
+    for (var i = 0; i < n; i++){
+      var bh = Math.max(0.6, peaks[i] * (h*0.46));
+      ctx.fillRect(i*bw, mid - bh, Math.max(0.6, bw*0.7), bh*2);
+    }
+  }
+
+  function vzFrame(){
+    requestAnimationFrame(vzFrame);
+    if (document.hidden) return;
+    if (pl.dataset.style !== 'viz') return;
+    vzDrawSpec(); vzDrawWave();
+    /* 播放头 + 时间 */
+    var t = tracks[idx] || null;
+    var d = (t && t.dur) || (audio && audio.duration) || 0;
+    var c = (audio && audio.currentTime) || 0;
+    if (vz.head && d > 0) vz.head.style.left = Math.min(100, c/d*100) + '%';
+    if (el.vCur) el.vCur.textContent = clockStr(c);
+    if (el.vDur) el.vDur.textContent = clockStr(d);
+    if (document.getElementById('vzMid')) document.getElementById('vzMid').textContent = d ? clockStr(d*0.5) : '—';
+    /* 歌词卡 */
+    if (t && t.lyric && t.lyric.length){
+      var line = null, k = (t.src || '') + ':' + idx;
+      for (var i = 0; i < t.lyric.length; i++) if (t.lyric[i].t <= c + 0.12) line = t.lyric[i];
+      if (!line) line = t.lyric[0];
+      var key = k + '|' + (line ? line.text : '');
+      if (key !== vzLyricKey){
+        vzLyricKey = key;
+        if (vz.ly) vz.ly.textContent = line ? line.text : '';
+        if (vz.lytr) vz.lytr.textContent = (line && line.tr) || '';
+        if (vz.lyric) vz.lyric.classList.toggle('is-empty', !line);
+      }
+    } else if (vz.lyric && !vz.lyric.classList.contains('is-empty')){
+      vz.lyric.classList.add('is-empty'); vzLyricKey = '';
+    }
+  }
+
+  if (vz.color){
+    var saved = '';
+    try { saved = localStorage.getItem(VZ_BG_KEY) || ''; } catch(e){}
+    if (saved) applyVzBg(saved, false);
+    vz.color.addEventListener('input', function(){ applyVzBg(this.value, true); });
+  }
+  var _paint0 = paint;
+  paint = function(t){ _paint0(t); vzSetTrack(t); };
+  requestAnimationFrame(vzFrame);
+
 })();
