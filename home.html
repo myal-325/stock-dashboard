@@ -127,45 +127,67 @@
             </button>
           </div>
 
-          <!-- ============ 可视化：仿参考视频的界面卡 ============ -->
-          <div class="viz">
-            <div class="viz-ghost" id="vizGhost">WACCA ULTRA DREAM MEGAMIX</div>
-            <div class="viz-card">
-              <div class="viz-cv">
-                <div class="viz-cv-img" id="plCover"></div>
-                <b class="viz-cv-no" id="vizCvNo">20</b>
-                <i class="viz-ck tl"></i><i class="viz-ck tr"></i><i class="viz-ck bl"></i><i class="viz-ck br"></i>
+          <!-- ============ 可视化：音频分析纸（参照用户给的参考图） ============ -->
+          <div class="vz" id="vz">
+            <div class="vz-l">
+              <div class="vz-dial">
+                <svg class="vz-rings" viewBox="0 0 420 420" aria-hidden="true">
+                  <circle cx="210" cy="210" r="196" class="rg1"></circle>
+                  <circle cx="210" cy="210" r="168" class="rg2"></circle>
+                  <circle cx="210" cy="210" r="120" class="rg2"></circle>
+                  <circle cx="210" cy="210" r="96" class="rg3"></circle>
+                </svg>
+                <span class="vz-dir n">N</span><span class="vz-dir w">W</span>
+                <span class="vz-dir e">E</span><span class="vz-dir s">S</span>
+                <span class="vz-deg d270">270</span><span class="vz-deg d90">90</span>
+                <div class="vz-cv"><div class="vz-cv-img" id="plCover"></div></div>
+                <div class="vz-album" id="vzAlbum">黑色磁带</div>
+                <div class="vz-no">#<b id="vzNo">04</b></div>
               </div>
-              <div class="viz-body">
-                <div class="viz-r1">
-                  <i class="viz-sq"></i>
-                  <span class="viz-from">From: <b id="vizFrom">20</b></span>
-                  <span class="viz-rule"></span>
-                  <span class="viz-api">AUDIO VISUALIZATION INTERFACE <b>&raquo;</b></span>
-                </div>
-                <div class="viz-rbar"><i></i></div>
-                <h2 class="viz-title" id="vTitle">暂无音乐</h2>
-                <div class="viz-ubar"><i></i></div>
-                <div class="viz-meta">
-                  <div class="vm"><span>ARTIST</span><b id="vArtist">把你的歌放进 music.json</b></div>
-                  <div class="vm"><span>ALBUM</span><b id="vAlbum">—</b></div>
-                  <div class="vm vm-track"><span>TRACK</span><b id="vTrack">09</b><i class="viz-ck tl"></i><i class="viz-ck br"></i></div>
-                </div>
-                <div class="viz-wave">
-                  <i class="viz-tri"></i><span class="viz-wl">WAVEFORM PREVIEW</span>
-                  <canvas class="viz-canvas" id="vCanvas"></canvas>
-                  <span class="viz-live">LIVE FEED <i></i></span>
-                </div>
+              <div class="vz-ctrl">
+                <button class="vz-btn" id="vPrev" aria-label="上一首">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M18.5 5v14L8.6 12zM6.5 5h1.8v14H6.5z"/></svg>
+                </button>
+                <button class="vz-btn vz-play" id="vPlay" aria-label="播放">
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5.2v13.6L19 12z"/></svg>
+                </button>
+                <button class="vz-btn" id="vNext" aria-label="下一首">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M5.5 5v14l9.9-7zM15.7 5h1.8v14h-1.8z"/></svg>
+                </button>
               </div>
+              <label class="vz-pal" title="背景颜色">
+                <input type="color" id="vzColor" value="#f5efdf">
+                <span>背景色</span>
+              </label>
             </div>
-            <div class="viz-queue" id="vizQueue" aria-hidden="true"></div>
-            <div class="viz-ctrl">
-              <button class="vc-btn" id="vPrev" aria-label="上一首"></button>
-              <button class="vc-btn vc-main" id="vPlay" aria-label="播放"></button>
-              <button class="vc-btn" id="vNext" aria-label="下一首"></button>
-              <div class="viz-prog"><div class="viz-bar" id="vBar" role="slider" aria-label="进度" tabindex="0"><div class="viz-fill" id="vFill"></div></div>
-              <span class="viz-t"><b id="vCur">0:00</b> / <b id="vDur">0:00</b></span></div>
+
+            <div class="vz-r">
+              <div class="vz-from"><i></i>From: <b id="vzFrom">—</b><span class="vz-rule"></span></div>
+              <h1 class="vz-title" id="vTitle">暂无音乐</h1>
+              <div class="vz-by">By <b id="vArtist">—</b></div>
+
+              <div class="vz-stats">
+                <div class="vz-st"><span>Quality</span><b id="vzQuality">—</b></div>
+                <div class="vz-st vz-st-bpm"><span>BPM</span><b id="vzBpm">—</b>
+                  <i class="vz-bpmbar"><em id="vzBpmFill"></em></i></div>
+                <div class="vz-st"><span>Genre</span><b id="vzGenre">—</b></div>
+                <div class="vz-st vz-st-r"><span>Duration</span><b id="vzDurBig">0:00</b></div>
+              </div>
+
+              <div class="vz-specwrap">
+                <canvas id="vzSpec"></canvas>
+              </div>
+
+              <div class="vz-wavewrap">
+                <canvas id="vzWave"></canvas>
+                <i class="vz-head" id="vzHead"></i>
+                <div class="vz-times"><span id="vCur">0:00</span><span id="vzMid">—</span><span id="vDur">0:00</span></div>
+              </div>
+
+              <div class="vz-tech" id="vzTech"></div>
             </div>
+
+            <div class="vz-lyric" id="vzLyric"><span class="vz-ly"></span><small class="vz-lytr"></small></div>
           </div>
 
           <!-- ============ 卡片：Apple Music 风（左封面+信息，右歌词） ============ -->
