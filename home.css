@@ -733,3 +733,9 @@ body:has(.pl[data-style="viz"]) .who .av{border-color:rgba(0,0,0,.18)}
 @media (max-width:900px){
   .pl[data-style="amll"] .ly.is-on{font-size:calc(15px * 1.1)}
 }
+
+@media (max-width:900px){
+  .pl[data-style="amll"] .pl-lyric{height:30vh;margin-bottom:8px}
+  .pl-corner{padding:5px;border-radius:999px;background:rgba(18,18,20,.55);
+    backdrop-filter:blur(10px) saturate(140%)}
+}
