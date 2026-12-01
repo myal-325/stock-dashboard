@@ -613,14 +613,14 @@ body:has(.view[data-view="player"].is-active){overflow:hidden}
   .pl[data-style="viz"] .viz-wave{position:static;margin-top:12px}
   .pl[data-style="viz"] .viz-ctrl{position:static;margin:18px 0 4px;display:flex;justify-content:center;gap:24px}
   .pl[data-style="viz"] .viz-prog{position:static;margin:6px 0 18px;min-width:0;width:auto}
-  .pl[data-style="viz"] .pl-top{position:static;padding:12px 14px 4px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .pl[data-style="viz"] .pl-top{position:relative;z-index:3;background:#efeeec;padding:12px 14px 6px;display:flex;align-items:center;justify-content:flex-end;gap:10px}
   .pl[data-style="viz"] .pl-tabs{display:none}
   .pl[data-style="viz"] .pl-tools{margin-left:auto}
   .pl[data-style="viz"] .pl-seg button,
   .pl[data-style="viz"] .pl-imm{white-space:nowrap}
   .pl[data-style="viz"] .viz-meta{grid-template-columns:1fr 1fr}
   .pl[data-style="viz"] .vm-track{grid-column:1 / -1}
-  .pl[data-style="viz"] .viz-card{margin:10px 5vw 0}
+  .pl[data-style="viz"] .viz-card{margin:12px 4vw 0}
   .pl[data-style="viz"] .viz-prog{margin:8px 16px 20px;width:calc(100% - 32px)}
   .pl[data-style="viz"] .viz-t{font-size:9.5px}
 }
