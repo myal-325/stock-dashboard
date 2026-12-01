@@ -517,6 +517,7 @@ body.immersive .pl-exit{display:block}
 .pl[data-style="viz"]{
   position:fixed;inset:0;width:100vw;height:100vh;max-height:none;min-height:0;
   margin:0;border-radius:0;border:0;background:#efeeec;backdrop-filter:none;overflow:hidden}
+.pl[data-style="viz"] .pl-bg{display:none!important}
 .pl[data-style="viz"] .pl-bg{inset:0;filter:blur(90px) saturate(115%) brightness(1.0);opacity:.35}
 .pl[data-style="viz"] .pl-wrap{padding:0;gap:0;overflow:visible}
 /* 顶栏浮在左上/右上，保留本站按钮 */
@@ -573,3 +574,29 @@ body.immersive .pl-exit{display:block}
   transform:none!important;will-change:auto!important;filter:none!important}
 .views:has(.view[data-view="player"].is-active){transform:none!important}
 body:has(.view[data-view="player"].is-active){overflow:hidden}
+
+/* 卡下方虚化的下一首队列（对应参考图卡片下方那几层） */
+.pl[data-style="viz"] .viz-queue{
+  position:absolute;left:3.9vw;right:3vw;top:75.6vh;height:15vh;
+  display:grid;grid-template-columns:repeat(5,1fr);gap:1.2vw;
+  pointer-events:none;opacity:.85;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0) 92%);
+          mask-image:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0) 92%)}
+.vq{position:relative;border-radius:2px;background:var(--q,#dcdad6) center/cover no-repeat;
+  filter:blur(7px) saturate(.9) brightness(1.02);opacity:.55;transform:scale(.985)}
+.vq:nth-child(2){opacity:.42}
+.vq:nth-child(3){opacity:.32}
+.vq:nth-child(4){opacity:.22}
+.vq:nth-child(5){opacity:.14}
+/* 控制点改成纯圆点（参考图底部三颗） */
+.pl[data-style="viz"] .viz-ctrl{gap:clamp(18px,2.6vw,40px)}
+.pl[data-style="viz"] .vc-btn{
+  width:clamp(9px,1.05vw,14px);height:clamp(9px,1.05vw,14px);border:0;border-radius:50%;
+  background:#cdc9c4;color:transparent;box-shadow:none;padding:0;overflow:hidden}
+.pl[data-style="viz"] .vc-btn svg{display:none}
+.pl[data-style="viz"] .vc-main{
+  width:clamp(20px,2.1vw,30px);height:clamp(20px,2.1vw,30px);background:#1b1b1b;
+  box-shadow:0 0 0 6px rgba(239,238,236,.9)}
+.pl[data-style="viz"] .vc-main:hover{background:#2b2825}
+.pl[data-style="viz"] .vc-btn:hover:not(.vc-main){background:#8f8b86}
+@media (max-width:900px){.pl[data-style="viz"] .viz-queue{display:none}}
