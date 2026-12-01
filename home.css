@@ -1125,3 +1125,18 @@ body:has(.pl[data-style="viz"].vz-dark) .brandmk{color:#f2efe6!important}
 /* 图床页顶部小条：白底可读 */
 .gbar{background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:10px;padding:8px 12px;
   box-shadow:0 1px 2px rgba(16,24,40,.05);margin-bottom:8px}
+
+/* 首次进入音乐页的一次性提示 */
+.pl-notice{position:fixed;inset:0;z-index:120;display:grid;place-items:center;
+  background:rgba(8,12,20,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pl-notice[hidden]{display:none}
+.pl-notice-card{width:min(420px,calc(100vw - 40px));padding:26px 26px 20px;border-radius:16px;
+  background:#fffdf8;border:1px solid rgba(28,43,74,.10);box-shadow:0 24px 70px rgba(8,16,30,.35);
+  color:#1c2b4a;letter-spacing:-.01em}
+.pl-notice-k{margin:0 0 8px;font-size:11.5px;letter-spacing:.18em;color:#8b8272}
+.pl-notice-card h3{margin:0 0 12px;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.pl-notice-b{margin:0 0 20px;font-size:13.5px;line-height:1.75;color:#4a5568}
+.pl-notice-btn{display:block;width:100%;padding:11px 16px;border-radius:10px;border:1px solid #1c2b4a;
+  background:#1c2b4a;color:#f7f3ea;font:inherit;font-size:13.5px;cursor:pointer;letter-spacing:.02em}
+.pl-notice-btn:hover{background:#243a63;border-color:#243a63}
+@media (max-width:900px){.pl-notice-card{padding:22px 20px 16px}}
