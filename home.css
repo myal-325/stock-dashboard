@@ -425,6 +425,9 @@ body::before{
 .pl-main{width:46px;height:46px;background:#fff;color:#111;border-color:transparent}
 .pl-main:hover{background:#f1f1f1}
 .pl-hero-r{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}
+.pl[data-style="amll"] .pl-hero-r{order:-1}
+.pl[data-style="amll"] .pl-disc{display:none!important}
+.pl[data-style="amll"] .pl-hero{grid-template-columns:min(34vh,286px) minmax(0,1fr);align-items:center}
 .pl-amll-cv{width:100%;aspect-ratio:1;max-height:min(46vh,340px);border-radius:16px;background:var(--pl-cover,#333) center/cover no-repeat;
   box-shadow:0 18px 40px rgba(0,0,0,.34)}
 .pl-disc{display:none}
