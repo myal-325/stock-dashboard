@@ -1,0 +1,16 @@
+{
+  "tracks": [
+    {
+      "title": "测试音 · 330→510Hz",
+      "artist": "local test",
+      "src": "/_test.wav",
+      "cover": "/assets/home/bg.jpg"
+    },
+    {
+      "title": "第二首（同一文件）",
+      "artist": "local test",
+      "src": "/_test.wav",
+      "cover": "/assets/home/bg.jpg"
+    }
+  ]
+}
