@@ -447,13 +447,28 @@
     }
   }
 
+  /* ---- 风格切换（渲染 + 按钮状态保持一致） ---- */
+  function applyStyle(st){
+    st = (st === 'amll') ? 'amll' : 'viz';
+    pl.dataset.style = st;
+    if (el.style) {
+      [].forEach.call(el.style.querySelectorAll('button[data-style]'), function(x){
+        var on = x.dataset.style === st;
+        x.classList.toggle('is-on', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    return st;
+  }
+
   /* ---- 数据 ---- */
   function boot(){
     var api = window.musicLocal && window.musicLocal.tracks;
     var ready = api ? Promise.resolve({tracks: api}) : fetch('/music.json', {cache:'no-store'}).then(function(r){ return r.json(); });
     ready.then(function(d){
       tracks = (d && d.tracks) || [];
-      var st = localStorage.getItem('plStyle'); pl.dataset.style = (st === 'amll') ? 'amll' : 'viz';
+      var st = localStorage.getItem('plStyle');
+      applyStyle(st === 'amll' ? 'amll' : 'viz');
       if (tracks.length){ if (!audio.src) load(0, false); else { paint(tracks[idx] || tracks[0]); renderList(); } }
       else { paint(null); renderList(); }
       syncTime(); tick();
@@ -480,9 +495,8 @@
 
   if (el.style) el.style.addEventListener('click', function(e){
     var b = e.target.closest('button[data-style]'); if (!b) return;
-    pl.dataset.style = b.dataset.style;
+    applyStyle(b.dataset.style);
     localStorage.setItem('plStyle', b.dataset.style);
-    [].forEach.call(el.style.querySelectorAll('button'), function(x){ x.classList.toggle('is-on', x === b); });
     setTimeout(function(){ drawViz(); resyncLyric(); }, 60);
   });
 
