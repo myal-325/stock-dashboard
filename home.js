@@ -154,6 +154,45 @@
   var tracks = [], idx = -1, actx = null, analyser = null, srcNode = null;
   var freq = null, levels = [], raf = 0, NB = 56;
 
+  /* ---- 音量（可拖拽） ---- */
+  var volEl = document.getElementById('plVol');
+  var volFill = document.getElementById('plVolFill');
+  var volDrag = false;
+  var VOL_KEY = 'plVolume';
+  var initVol = parseFloat(localStorage.getItem(VOL_KEY));
+  if (!isFinite(initVol)) initVol = 0.8;
+  audio.volume = Math.max(0, Math.min(1, initVol));
+
+  function paintVol(){
+    if (!volFill) return;
+    volFill.style.width = (audio.volume * 100).toFixed(1) + '%';
+  }
+  function setVolFrom(ev){
+    if (!volEl) return;
+    var r = volEl.getBoundingClientRect();
+    var x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
+    var v = Math.max(0, Math.min(1, x / r.width));
+    audio.volume = v;
+    try { localStorage.setItem(VOL_KEY, String(v)); } catch(e){}
+    paintVol();
+  }
+  if (volEl) {
+    volEl.addEventListener('pointerdown', function(ev){
+      volDrag = true;
+      try { volEl.setPointerCapture(ev.pointerId); } catch(e){}
+      setVolFrom(ev); ev.preventDefault();
+    });
+    volEl.addEventListener('pointermove', function(ev){ if (volDrag) setVolFrom(ev); });
+    volEl.addEventListener('pointerup', function(){ volDrag = false; });
+    volEl.addEventListener('pointercancel', function(){ volDrag = false; });
+    volEl.addEventListener('wheel', function(ev){
+      audio.volume = Math.max(0, Math.min(1, audio.volume + (ev.deltaY < 0 ? 0.05 : -0.05)));
+      try { localStorage.setItem(VOL_KEY, String(audio.volume)); } catch(e){}
+      paintVol(); ev.preventDefault();
+    }, { passive: false });
+    paintVol();
+  }
+
   function fmt(s){
     if (!isFinite(s) || s < 0) s = 0;
     var m = Math.floor(s / 60), x = Math.floor(s % 60);
