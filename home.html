@@ -111,8 +111,49 @@
     </section>
 
     <section class="view" data-view="player">
-      <div class="empty">
-        <span class="empty-card"><b>网站建设中...</b></span>
+      <div class="pl" id="pl" data-style="disc">
+        <div class="pl-stage">
+          <div class="pl-vinyl" id="plVinyl">
+            <div class="pl-cover" id="plCover"></div>
+            <span class="pl-hole"></span>
+            <span class="pl-arm"></span>
+          </div>
+          <div class="pl-card" id="plCard">
+            <div class="pl-card-cv" id="plCardCv"></div>
+            <div class="pl-card-tx">
+              <span class="pl-card-k">正在播放</span>
+              <b id="plCardTitle">暂无音乐</b>
+              <span id="plCardArtist">把你的歌放进 music.json</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pl-meta">
+          <b class="pl-title" id="plTitle">暂无音乐</b>
+          <span class="pl-artist" id="plArtist">把你的歌放进 music.json</span>
+        </div>
+
+        <div class="pl-bar" id="plBar" role="slider" aria-label="进度" tabindex="0"><div class="pl-fill" id="plFill"></div></div>
+        <div class="pl-time"><span id="plCur">0:00</span><span id="plDur">0:00</span></div>
+
+        <div class="pl-ctrl">
+          <button class="pl-btn" id="plPrev" aria-label="上一首"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5v14L8 12z"/><path d="M5 5v14"/></svg></button>
+          <button class="pl-btn pl-main" id="plPlay" aria-label="播放"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5.2v13.6L19 12z"/></svg></button>
+          <button class="pl-btn" id="plNext" aria-label="下一首"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v14l11-7z"/><path d="M19 5v14"/></svg></button>
+        </div>
+
+        <div class="pl-tools">
+          <div class="pl-seg" id="plStyle" role="group" aria-label="播放器风格">
+            <button data-style="disc" class="is-on">唱片</button>
+            <button data-style="card">卡片</button>
+          </div>
+          <button class="pl-imm" id="plImm" title="沉浸模式（Esc 退出）">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M15 20h5v-5M9 20H4v-5"/></svg>
+            <span>沉浸</span>
+          </button>
+        </div>
+
+        <ul class="pl-list" id="plList"></ul>
       </div>
     </section>
 
