@@ -88,7 +88,7 @@
 
     cur = next;
     syncTabs();
-    if (next === 'player') { setTimeout(function(){ resyncLyric(); }, 60); maybeNotice(); }
+    if (next === 'player') { setTimeout(function(){ (window._plResync || function(){})(); }, 60); maybeNotice(); }
 
     if (!silent) {
       var h = next === 'home' ? '' : '#' + next;
@@ -515,6 +515,7 @@
   }, true);
 
   window.addEventListener('resize', function(){ resyncLyric(); });
+  window._plResync = resyncLyric;
   window._pl = { load: load, toggle: toggle, tracks: function(){ return tracks; }, state: function(){ return { idx: idx, style: pl.dataset.style, playing: !audio.paused }; } };
   boot();
 
