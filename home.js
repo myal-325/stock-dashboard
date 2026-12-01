@@ -542,6 +542,8 @@
   function applyVzBg(hex, save){
     if (!hex) return;
     pl.style.setProperty('--vz-bg', hex);
+    var pal = vz.color && vz.color.closest('.vz-pal');
+    if (pal) pal.style.setProperty('--pal', hex);
     var dark = lum(hex) < 0.45;
     pl.classList.toggle('vz-dark', dark);
     if (vz.color && vz.color.value.toLowerCase() !== hex.toLowerCase()) vz.color.value = hex;
