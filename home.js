@@ -71,6 +71,7 @@
 
     cur = next;
     syncTabs();
+    if (next === 'player') { setTimeout(function(){ resyncLyric(); }, 60); }
 
     if (!silent) {
       var h = next === 'home' ? '' : '#' + next;
@@ -248,6 +249,9 @@
           (l.tr ? '<span class="ly-tr">' + l.tr + '</span>' : '') + '</div>';
       }).join('');
       el.lyric.style.transform = 'translateY(0px)';
+      lyricIdx = -2;
+      syncLyric(-1);
+      if (window.requestAnimationFrame) requestAnimationFrame(resyncLyric);
     }
   }
   function syncLyric(c){
@@ -260,12 +264,18 @@
     for (var n = 0; n < nodes.length; n++){
       if (nodes[n].classList) nodes[n].classList.toggle('is-on', n === i);
     }
-    var act = nodes[i];
+    /* 开头还没到第一句时，也把第一句摆到跟唱位置，避免"从顶上开始、到点才跳" */
+    var act = nodes[i >= 0 ? i : 0];
     if (act){
       var h = lyricWrap.clientHeight || 0;
       var target = h * 0.42 - (act.offsetTop + act.offsetHeight / 2);
       el.lyric.style.transform = 'translateY(' + Math.round(target) + 'px)';
     }
+  }
+
+  function resyncLyric(){
+    lyricIdx = -2;
+    try { syncLyric((audio && audio.currentTime) || 0); } catch(e){}
   }
 
   function paint(t){
@@ -455,7 +465,7 @@
     pl.dataset.style = b.dataset.style;
     localStorage.setItem('plStyle', b.dataset.style);
     [].forEach.call(el.style.querySelectorAll('button'), function(x){ x.classList.toggle('is-on', x === b); });
-    setTimeout(drawViz, 60);
+    setTimeout(function(){ drawViz(); resyncLyric(); }, 60);
   });
 
   function setImm(on){
@@ -472,6 +482,7 @@
     if (imm && e.code === 'Space'){ e.preventDefault(); toggle(); }
   }, true);
 
+  window.addEventListener('resize', function(){ resyncLyric(); });
   window._pl = { load: load, toggle: toggle, tracks: function(){ return tracks; }, state: function(){ return { idx: idx, style: pl.dataset.style, playing: !audio.paused }; } };
   boot();
 })();
