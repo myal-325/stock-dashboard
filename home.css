@@ -718,3 +718,18 @@ body:has(.pl[data-style="viz"]) .who .av{border-color:rgba(0,0,0,.18)}
   .pl[data-style="amll"] .pl-lyric{height:38vh;margin-top:4px}
   .pl[data-style="amll"] .pl-corner{bottom:14px}
 }
+
+/* 卡片模式终稿：去歌词层底 / 未播放模糊 / 当前行仅放大 10% / 封面正方 / 去横杠 */
+.pl-handle{display:none!important}
+.pl[data-style="amll"] .pl-lyric-inner{background:none!important;border-radius:0!important;
+  justify-content:flex-start;align-items:stretch;min-height:0;box-shadow:none!important}
+.pl[data-style="amll"] .ly{filter:blur(1.7px);opacity:.72;
+  transition:color .35s ease,font-size .35s ease,opacity .35s ease,filter .35s ease}
+.pl[data-style="amll"] .ly.is-on{filter:none;opacity:1;
+  font-size:calc(clamp(17px,1.65vw,24px) * 1.1);font-weight:800}
+.pl[data-style="amll"] .pl-amll-cv{aspect-ratio:1/1;height:auto;max-height:none}
+.pl[data-style="amll"] .pl-vol-track{cursor:pointer}
+.pl[data-style="amll"] .pl-vol-fill{width:100%;transition:width .12s linear}
+@media (max-width:900px){
+  .pl[data-style="amll"] .ly.is-on{font-size:calc(15px * 1.1)}
+}
