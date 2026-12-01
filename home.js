@@ -540,7 +540,7 @@
     var bpm = t && t.bpm;
     vz.bpm.textContent = bpm ? Number(bpm).toFixed(2) : '—';
     if (vz.bpmFill){
-      vz.bpmFill.style.width = '26%';
+      vz.bpmFill.style.width = '5px';
       vz.bpmFill.style.animationDuration = bpm ? (60 / Number(bpm) * 6).toFixed(2) + 's' : '2.8s';
     }
     vz.genre.textContent = (t && t.genre) || '—';
@@ -689,9 +689,11 @@
         if (vz.lyric){
           vz.lyric.classList.toggle('is-empty', !line);
           if (line){
-            vz.lyric.classList.remove('is-in');
-            void vz.lyric.offsetWidth;
-            vz.lyric.classList.add('is-in');
+            if (vz.ly){
+              vz.ly.classList.remove('pop');
+              void vz.ly.offsetWidth;
+              vz.ly.classList.add('pop');
+            }
           }
         }
       }
