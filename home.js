@@ -539,7 +539,10 @@
     vz.quality.textContent = (t && t.quality) || '—';
     var bpm = t && t.bpm;
     vz.bpm.textContent = bpm ? Number(bpm).toFixed(2) : '—';
-    if (vz.bpmFill) vz.bpmFill.style.width = bpm ? Math.max(6, Math.min(100, (bpm - 40) / 1.6)) + '%' : '0%';
+    if (vz.bpmFill){
+      vz.bpmFill.style.width = '26%';
+      vz.bpmFill.style.animationDuration = bpm ? (60 / Number(bpm) * 6).toFixed(2) + 's' : '2.8s';
+    }
     vz.genre.textContent = (t && t.genre) || '—';
     vz.durBig.textContent = t && t.dur ? clockStr(t.dur) : '0:00';
     var tech = t ? [
@@ -683,7 +686,14 @@
         vzLyricKey = key;
         if (vz.ly) vz.ly.textContent = line ? line.text : '';
         if (vz.lytr) vz.lytr.textContent = (line && line.tr) || '';
-        if (vz.lyric) vz.lyric.classList.toggle('is-empty', !line);
+        if (vz.lyric){
+          vz.lyric.classList.toggle('is-empty', !line);
+          if (line){
+            vz.lyric.classList.remove('is-in');
+            void vz.lyric.offsetWidth;
+            vz.lyric.classList.add('is-in');
+          }
+        }
       }
     } else if (vz.lyric && !vz.lyric.classList.contains('is-empty')){
       vz.lyric.classList.add('is-empty'); vzLyricKey = '';
