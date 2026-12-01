@@ -734,38 +734,45 @@
 
 /* ===== 图片页：父页面整页黑底灯箱（滚动条在外层、背景不动） ===== */
 (function(){
-  const gv = document.getElementById('gv'), gvImg = document.getElementById('gvImg'),
-        gvCap = document.getElementById('gvCap'), gvClose = document.getElementById('gvClose');
-  if(!gv || !gvImg) return;
-  const JD = 'https://cdn.jsdelivr.net/gh/myal-325/pic-go@main/';
-  const RAW = 'https://raw.githubusercontent.com/myal-325/pic-go/main/';
-  let cur = null;
+  const gv=document.getElementById('gv'), gvImg=document.getElementById('gvImg'),
+        gvCap=document.getElementById('gvCap'), gvClose=document.getElementById('gvClose');
+  if(!gv||!gvImg) return;
+  const PG='https://myal-325.github.io/pic-go/';
+  const JD='https://cdn.jsdelivr.net/gh/myal-325/pic-go@main/';
+  const RAW='https://raw.githubusercontent.com/myal-325/pic-go/main/';
+  let cur=null;
+  const enc=p=>p.split('/').map(encodeURIComponent).join('/');
+  const abs=(base,p)=>base+enc(p);
 
-  function enc(p){ return p.split('/').map(encodeURIComponent).join('/'); }
+  function setSrc(el, list, i){
+    i=i||0; if(i>=list.length) return;
+    el.onerror=()=>setSrc(el,list,i+1);
+    el.src=list[i];
+  }
   function open(it){
-    cur = it;
-    gvImg.src = JD + enc(it.thumb || it.path);
-    gvCap.textContent = it.name + (it.size ? ' · ' + (it.size/1048576).toFixed(1) + ' MB' : '');
+    cur=it;
+    const t=it.thumb||it.path;
+    gvCap.textContent=it.name+(it.size?' · '+(it.size/1048576).toFixed(1)+' MB':'');
     document.documentElement.classList.add('gv-open');
-    gv.hidden = false;
-    gv.scrollTop = 0;
-    const full = new Image();
-    full.onload = () => { if(cur === it) gvImg.src = full.src; };
-    full.onerror = () => { if(cur === it) gvImg.src = RAW + enc(it.path); };
-    full.src = JD + enc(it.path);
-    try{ history.pushState({gv:1}, '', '#photo'); }catch(e){}
+    gv.hidden=false; gv.scrollTop=0;
+    setSrc(gvImg,[abs(PG,t),abs(JD,t),abs(RAW,t)]);
+    const full=new Image();
+    full.onload=()=>{ if(cur===it) setSrc(gvImg,[full.src]); };
+    setSrc(full,[abs(PG,it.path),abs(JD,it.path),abs(RAW,it.path)]);
+    try{ history.pushState({gv:1},'','#photo'); }catch(e){}
+    try{ window.focus(); }catch(e){}
   }
   function close(){
-    cur = null; gv.hidden = true; gvImg.removeAttribute('src');
+    cur=null; gv.hidden=true; gvImg.removeAttribute('src');
     document.documentElement.classList.remove('gv-open');
   }
-  gvClose.addEventListener('click', close);
-  gv.addEventListener('click', ev => { if(ev.target === gv || ev.target.classList.contains('gv-inner')) close(); });
-  document.addEventListener('keydown', ev => { if(ev.key === 'Escape' && !gv.hidden) close(); });
-  window.addEventListener('popstate', () => { if(!gv.hidden) close(); });
-  window.addEventListener('message', ev => {
-    const d = ev.data || {};
-    if(d.type === 'picgo:open' && d.path) open(d);
-    if(d.type === 'picgo:close') close();
+  gvClose.addEventListener('click',close);
+  gv.addEventListener('click',e=>{ if(e.target===gv||e.target.classList.contains('gv-inner')) close(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!gv.hidden) close(); });
+  window.addEventListener('popstate',()=>{ if(!gv.hidden) close(); });
+  window.addEventListener('message',e=>{
+    const d=e.data||{};
+    if(d.type==='picgo:open'&&d.path) open(d);
+    if(d.type==='picgo:close') close();
   });
 })();
