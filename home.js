@@ -179,7 +179,7 @@
   }
 
   function paint(t){
-    var cover = t && (t.cover || '');
+    var cover = (t && (t.cover || '')) || 'assets/home/bg-glass.jpg';
     if (cover){
       pl.style.setProperty('--pl-cover', 'url("' + cover + '")');
       if (el.cover)  el.cover.style.backgroundImage  = 'url("' + cover + '")';
@@ -196,9 +196,9 @@
     if (el.vTitle)  el.vTitle.textContent  = title;
     if (el.vArtist) el.vArtist.textContent = artist || '—';
     if (el.vAlbum)  el.vAlbum.textContent  = album;
-    if (el.vTrack)  el.vTrack.textContent  = tracks.length ? pad2(idx + 1) : '09';
-    if (el.vFrom)   el.vFrom.textContent   = tracks.length ? pad2(tracks.length) : '20';
-    if (el.cvNo)    el.cvNo.textContent    = tracks.length ? pad2(tracks.length) : '20';
+    if (el.vTrack)  el.vTrack.textContent  = tracks.length ? pad2(idx + 1) : '00';
+    if (el.vFrom)   el.vFrom.textContent   = tracks.length ? pad2(tracks.length) : '00';
+    if (el.cvNo)    el.cvNo.textContent    = tracks.length ? pad2(tracks.length) : '00';
     if (el.ghost)   el.ghost.textContent   = title.toUpperCase();
     if (el.title)   el.title.textContent   = title;
     if (el.artist)  el.artist.textContent  = artist || '—';
