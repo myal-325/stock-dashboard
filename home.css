@@ -599,4 +599,28 @@ body:has(.view[data-view="player"].is-active){overflow:hidden}
   box-shadow:0 0 0 6px rgba(239,238,236,.9)}
 .pl[data-style="viz"] .vc-main:hover{background:#2b2825}
 .pl[data-style="viz"] .vc-btn:hover:not(.vc-main){background:#8f8b86}
-@media (max-width:900px){.pl[data-style="viz"] .viz-queue{display:none}}
+@media (max-width:900px){
+  .pl[data-style="viz"] .viz-queue{display:none}
+  body:has(.view[data-view="player"].is-active) .top,
+  body:has(.view[data-view="player"].is-active) .mb-nav{display:none!important}
+  .pl[data-style="viz"]{overflow:auto}
+  .pl[data-style="viz"] .viz-ghost{display:none}
+  .pl[data-style="viz"] .viz-card{position:static;margin:14vh 5vw 0;height:auto;display:flex;flex-direction:column;gap:14px;padding:18px 16px}
+  .pl[data-style="viz"] .viz-cv{width:min(52vw,220px);height:auto;align-self:center}
+  .pl[data-style="viz"] .viz-body{height:auto}
+  .pl[data-style="viz"] .viz-title{white-space:normal;margin:10px 0 0;font-size:clamp(24px,7vw,34px)}
+  .pl[data-style="viz"] .viz-meta{position:static;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;justify-content:initial}
+  .pl[data-style="viz"] .viz-wave{position:static;margin-top:12px}
+  .pl[data-style="viz"] .viz-ctrl{position:static;margin:18px 0 4px;display:flex;justify-content:center;gap:24px}
+  .pl[data-style="viz"] .viz-prog{position:static;margin:6px 0 18px;min-width:0;width:auto}
+  .pl[data-style="viz"] .pl-top{position:static;padding:12px 14px 4px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .pl[data-style="viz"] .pl-tabs{display:none}
+  .pl[data-style="viz"] .pl-tools{margin-left:auto}
+  .pl[data-style="viz"] .pl-seg button,
+  .pl[data-style="viz"] .pl-imm{white-space:nowrap}
+  .pl[data-style="viz"] .viz-meta{grid-template-columns:1fr 1fr}
+  .pl[data-style="viz"] .vm-track{grid-column:1 / -1}
+  .pl[data-style="viz"] .viz-card{margin:10px 5vw 0}
+  .pl[data-style="viz"] .viz-prog{margin:8px 16px 20px;width:calc(100% - 32px)}
+  .pl[data-style="viz"] .viz-t{font-size:9.5px}
+}
