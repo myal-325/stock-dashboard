@@ -770,9 +770,19 @@
   gv.addEventListener('click',e=>{ if(e.target===gv||e.target.classList.contains('gv-inner')) close(); });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!gv.hidden) close(); });
   window.addEventListener('popstate',()=>{ if(!gv.hidden) close(); });
+  const frame=document.getElementById('gframe');
+  const galleryView=document.querySelector('.view[data-view="gallery"]');
   window.addEventListener('message',e=>{
     const d=e.data||{};
     if(d.type==='picgo:open'&&d.path) open(d);
     if(d.type==='picgo:close') close();
+    if(d.type==='picgo:h'&&frame&&d.h){
+      const h=Math.min(Math.max(d.h,600),30000);
+      frame.style.height=h+'px';
+      if(galleryView) galleryView.scrollTop=galleryView.scrollTop; // 保持位置
+    }
+    if(d.type==='picgo:scroll'&&galleryView&&typeof d.dy==='number'){
+      galleryView.scrollTop += d.dy;
+    }
   });
 })();
