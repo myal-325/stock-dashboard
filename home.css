@@ -601,8 +601,10 @@ body:has(.view[data-view="player"].is-active){overflow:hidden}
 .pl[data-style="viz"] .vc-btn:hover:not(.vc-main){background:#8f8b86}
 @media (max-width:900px){
   .pl[data-style="viz"] .viz-queue{display:none}
-  body:has(.view[data-view="player"].is-active) .top,
   body:has(.view[data-view="player"].is-active) .mb-nav{display:none!important}
+  body:has(.view[data-view="player"].is-active) .top{display:flex!important;position:relative;z-index:90;padding:14px 18px 0}
+  body:has(.view[data-view="player"].is-active) .top .nav{display:none!important}
+  body:has(.view[data-view="player"].is-active) .top .who{pointer-events:auto}
   .pl[data-style="viz"]{overflow:auto}
   .pl[data-style="viz"] .viz-ghost{display:none}
   .pl[data-style="viz"] .viz-card{position:static;margin:14vh 5vw 0;height:auto;display:flex;flex-direction:column;gap:14px;padding:18px 16px}
