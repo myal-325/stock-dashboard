@@ -1015,3 +1015,7 @@ body:has(.pl[data-style="viz"]) .pl-corner{top:auto;right:16px;bottom:16px}
 @media (max-width:900px){
   .pl[data-style="viz"] .vz-lyric{left:16px!important;right:16px!important;position:static!important;animation:none!important}
 }
+
+/* 风格互斥：可视化视图与卡片视图只显示一个 */
+.pl[data-style="amll"] .vz{display:none!important}
+.pl[data-style="viz"] .pl-hero.pl-amll{display:none!important}
