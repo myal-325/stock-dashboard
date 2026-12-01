@@ -624,3 +624,90 @@ body:has(.view[data-view="player"].is-active){overflow:hidden}
   .pl[data-style="viz"] .viz-prog{margin:8px 16px 20px;width:calc(100% - 32px)}
   .pl[data-style="viz"] .viz-t{font-size:9.5px}
 }
+
+
+/* ================= 控制簇移到右下角 ================= */
+.pl-corner{position:fixed;right:22px;bottom:22px;z-index:70;display:flex;align-items:center;gap:8px}
+.pl-corner .pl-exit{display:none}
+body.immersive .pl-corner .pl-exit{display:inline;color:#6d6a66;font-size:11px;margin-right:2px}
+.pl-corner .pl-seg{background:rgba(255,255,255,.72);border:1px solid rgba(0,0,0,.12);padding:2px}
+.pl-corner .pl-seg button{color:#5c5954}
+.pl-corner .pl-seg button.is-on{background:#1b1b1b;color:#fff}
+.pl-corner .pl-imm{background:rgba(255,255,255,.72);border:1px solid rgba(0,0,0,.12);color:#3a3733}
+.pl-corner .pl-imm:hover{background:#fff}
+/* 深色（卡片模式）下反色 */
+.pl[data-style="amll"] ~ .pl-corner,
+body:has(.pl[data-style="amll"]) .pl-corner .pl-seg{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22)}
+body:has(.pl[data-style="amll"]) .pl-corner .pl-seg button{color:rgba(255,255,255,.72)}
+body:has(.pl[data-style="amll"]) .pl-corner .pl-seg button.is-on{background:#fff;color:#111}
+body:has(.pl[data-style="amll"]) .pl-corner .pl-imm{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.24);color:#fff}
+body:has(.pl[data-style="amll"]) .pl-corner .pl-exit{color:rgba(255,255,255,.6)}
+/* 站点顶栏始终压在播放器之上（播放器是全屏 fixed） */
+.top{position:relative;z-index:90}
+
+/* ================= 卡片模式：全屏（Apple Music Now Playing 式） ================= */
+.pl[data-style="amll"]{
+  position:fixed;inset:0;width:100vw;height:100vh;max-height:none;min-height:0;
+  margin:0;border-radius:0;border:0;background:#0b0b0d;backdrop-filter:none;overflow:hidden}
+.pl[data-style="amll"] .pl-bg{inset:-6%;filter:blur(70px) saturate(140%) brightness(.50);opacity:1}
+.pl[data-style="amll"] .pl-wrap{height:100%;padding:0;position:relative}
+/* 封面（卡片） */
+.pl[data-style="amll"] .pl-hero{display:block}
+.pl[data-style="amll"] .pl-hero-r{
+  position:absolute;left:6vw;top:50%;transform:translateY(-50%);
+  width:min(40vh,440px);display:block}
+.pl[data-style="amll"] .pl-amll-cv{
+  width:100%;aspect-ratio:1;border-radius:14px;max-height:none;
+  box-shadow:0 34px 90px rgba(0,0,0,.55)}
+.pl[data-style="amll"] .pl-disc{display:none}
+/* 右侧信息 */
+.pl[data-style="amll"] .pl-hero-l{
+  position:absolute;left:calc(6vw + min(40vh,440px) + 5vw);right:6vw;top:28vh;
+  display:flex;flex-direction:column;gap:8px;min-width:0}
+.pl[data-style="amll"] .pl-kicker{font-size:11px;letter-spacing:.16em;color:rgba(255,255,255,.55)}
+.pl[data-style="amll"] .pl-htitle{
+  font-size:clamp(24px,2.8vw,44px);font-weight:700;letter-spacing:-.02em;color:#fff;margin:0;line-height:1.16}
+.pl[data-style="amll"] .pl-hartist{font-size:clamp(13px,1.15vw,18px);color:rgba(255,255,255,.72)}
+.pl[data-style="amll"] .pl-hmeta{font-family:var(--font-mono,ui-monospace);font-size:11px;color:rgba(255,255,255,.45);letter-spacing:.06em}
+.pl[data-style="amll"] .pl-wave{display:none}
+/* 歌词 */
+.pl[data-style="amll"] .pl-lyric{
+  position:absolute;left:calc(6vw + min(40vh,440px) + 5vw);right:6vw;top:46vh;bottom:16vh;
+  display:flex;align-items:flex-start;justify-content:flex-start;
+  background:none;border:0;padding:0;overflow:hidden}
+.pl[data-style="amll"] .pl-lyric-inner{
+  font-size:clamp(17px,2.1vw,32px);font-weight:600;line-height:1.55;color:rgba(255,255,255,.92);
+  text-align:left;background:none;padding:0;white-space:pre-line}
+/* 控件：底部居中的点 + 进度 */
+.pl[data-style="amll"] .pl-ctrl{
+  position:fixed;left:0;right:0;bottom:11vh;display:flex;align-items:center;justify-content:center;gap:30px;
+  border:0;padding:0;margin:0}
+.pl[data-style="amll"] .pl-btn{width:14px;height:14px;border:0;border-radius:50%;background:rgba(255,255,255,.5);color:transparent;padding:0;overflow:hidden}
+.pl[data-style="amll"] .pl-btn svg{display:none}
+.pl[data-style="amll"] .pl-main{width:32px;height:32px;background:#fff;box-shadow:0 0 0 8px rgba(255,255,255,.10)}
+.pl[data-style="amll"] .pl-bar{position:fixed;left:6vw;right:6vw;bottom:7vh;margin:0;height:3px;border-radius:2px;background:rgba(255,255,255,.20)}
+.pl[data-style="amll"] .pl-fill{background:rgba(255,255,255,.92);border-radius:2px}
+.pl[data-style="amll"] .pl-time{position:fixed;left:6vw;right:6vw;bottom:4.2vh;margin:0;color:rgba(255,255,255,.5);font-size:10px}
+@media (max-width:900px){
+  .pl[data-style="amll"] .pl-hero-r{left:50%;transform:translate(-50%,-50%);top:36%;width:min(64vw,300px)}
+  .pl[data-style="amll"] .pl-hero-l{left:7vw;right:7vw;top:56vh;text-align:center;align-items:center}
+  .pl[data-style="amll"] .pl-lyric{left:7vw;right:7vw;top:72vh;bottom:24vh;justify-content:center}
+  .pl[data-style="amll"] .pl-lyric-inner{font-size:14px;text-align:center;line-height:1.6}
+  .pl[data-style="amll"] .pl-ctrl{bottom:17vh;gap:24px}
+  .pl[data-style="amll"] .pl-bar{left:7vw;right:7vw;bottom:12vh}
+  .pl[data-style="amll"] .pl-time{left:7vw;right:7vw;bottom:9.5vh}
+}
+
+/* 卡片模式收尾：列表/歌词底色/时间位置 */
+.pl[data-style="amll"] .pl-list{display:none!important}
+.pl[data-style="amll"] .pl-lyric{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+.pl[data-style="amll"] .pl-time{right:auto!important;justify-content:flex-start;gap:6px;bottom:3.2vh}
+.pl[data-style="amll"] .pl-bar{bottom:6vh}
+.pl-corner{bottom:18px;right:18px}
+body:has(.pl[data-style="amll"]) .pl-corner{bottom:18px}
+
+/* 可视化（浅色）全屏下：站点顶栏图标转深色，避免白字压白底 */
+body:has(.pl[data-style="viz"]) .top .iconbtn{color:#2f2b28;filter:none}
+body:has(.pl[data-style="viz"]) .top .iconbtn svg{filter:drop-shadow(0 1px 1px rgba(255,255,255,.6))}
+body:has(.pl[data-style="viz"]) .brandmk{color:#2f2b28}
+body:has(.pl[data-style="viz"]) .who .av{border-color:rgba(0,0,0,.18)}
