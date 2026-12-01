@@ -739,3 +739,58 @@ body:has(.pl[data-style="viz"]) .who .av{border-color:rgba(0,0,0,.18)}
   .pl-corner{padding:5px;border-radius:999px;background:rgba(18,18,20,.55);
     backdrop-filter:blur(10px) saturate(140%)}
 }
+
+/* ===== 卡片模式：两栏等高、左缩右放、整体居中 ===== */
+.pl[data-style="amll"] .pl-hero{
+  grid-template-columns:minmax(260px,30%) minmax(0,1fr);
+  column-gap:clamp(34px,4.2vw,76px); align-items:stretch;
+  width:100%; max-width:1160px; margin:0 auto;
+  padding-top:clamp(44px,6.2vh,84px); padding-bottom:clamp(28px,4.4vh,56px)}
+.pl[data-style="amll"] .pl-amll-left{
+  height:min(70vh,600px); min-height:0;
+  display:flex; flex-direction:column; justify-content:flex-start; gap:0}
+.pl[data-style="amll"] .pl-amll-cv{
+  flex:1 1 auto; min-height:0; height:auto; width:auto; max-width:100%;
+  aspect-ratio:1/1; align-self:center; max-height:none; border-radius:10px}
+.pl[data-style="amll"] .pl-amll-meta{margin-top:16px}
+.pl[data-style="amll"] .pl-amll-title{font-size:clamp(17px,1.35vw,21px)}
+.pl[data-style="amll"] .pl-amll-artist{margin-top:4px;font-size:clamp(13px,1vw,15px)}
+.pl[data-style="amll"] .pl-hmeta{margin-top:4px;font-size:10.5px}
+.pl[data-style="amll"] .pl-bar{margin-top:14px;height:3px}
+.pl[data-style="amll"] .pl-time{margin-top:6px;font-size:10.5px}
+.pl[data-style="amll"] .pl-ctrl{margin-top:12px}
+.pl[data-style="amll"] .pl-main{width:46px;height:46px}
+.pl[data-style="amll"] .pl-btn{width:30px;height:30px}
+.pl[data-style="amll"] .pl-vol{margin-top:14px}
+.pl[data-style="amll"] .pl-lyric{height:min(70vh,600px)}
+.pl[data-style="amll"] .pl-lyric-inner{gap:20px}
+.pl[data-style="amll"] .ly{font-size:clamp(19px,1.78vw,27px);line-height:1.5;
+  color:rgba(255,255,255,.30)}
+.pl[data-style="amll"] .ly.is-on{font-size:calc(clamp(19px,1.78vw,27px) * 1.1)}
+
+/* 卡片模式：封面严格正方形 + 左栏与歌词列等高（--plh 为统一高度） */
+.pl[data-style="amll"]{--plh:min(70vh,600px)}
+.pl[data-style="amll"] .pl-amll-left{height:var(--plh);justify-content:flex-start}
+.pl[data-style="amll"] .pl-amll-cv{
+  flex:0 0 auto; width:calc(var(--plh) - 236px); height:calc(var(--plh) - 236px);
+  max-width:100%; max-height:none; aspect-ratio:1/1; align-self:center}
+.pl[data-style="amll"] .pl-lyric{height:var(--plh)}
+
+/* 左栏：封面顶部、控制与信息贴底，整列与歌词等高 */
+.pl[data-style="amll"] .pl-amll-left{justify-content:space-between}
+.pl[data-style="amll"] .pl-amll-bottom{flex:0 0 auto;width:100%}
+.pl[data-style="amll"] .pl-amll-cv{
+  width:min(100%,calc(var(--plh) - 236px));height:auto;aspect-ratio:1/1;flex:0 0 auto;align-self:center}
+
+/* 封面在剩余空间里垂直居中 */
+.pl[data-style="amll"] .pl-cvbox{flex:1 1 auto;min-height:0;display:grid;place-items:center;width:100%}
+.pl[data-style="amll"] .pl-cvbox .pl-amll-cv{width:min(100%,calc(var(--plh) - 250px));height:auto;aspect-ratio:1/1}
+
+/* 整体垂直居中 + 歌词再放大一档 */
+.pl[data-style="amll"] .pl-hero{
+  height:100%; align-content:center; padding-top:clamp(20px,3vh,40px); padding-bottom:clamp(20px,3vh,40px)}
+.pl[data-style="amll"] .ly{font-size:clamp(20px,1.95vw,30px)}
+.pl[data-style="amll"] .ly.is-on{font-size:calc(clamp(20px,1.95vw,30px) * 1.1)}
+
+.pl[data-style="amll"] .pl-hero{grid-template-columns:minmax(280px,33%) minmax(0,1fr)}
+.pl[data-style="amll"] .pl-cvbox .pl-amll-cv{width:min(100%,calc(var(--plh) - 230px))}
