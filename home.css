@@ -1056,3 +1056,50 @@ body:has(.pl[data-style="viz"]) .pl-corner{top:auto;right:16px;bottom:16px}
   100%{transform:perspective(900px) rotateX(0) translateY(0) translateZ(0);opacity:1;filter:blur(0)}
 }
 .pl[data-style="viz"] .vz-ly{transform-origin:50% 100%}
+
+/* ===== 第二轮微调：波形再下移 / 技术行放大 / 三钮统一 / 右上自动反色 / 歌词下移 ===== */
+/* 波形再下来一点 */
+.pl[data-style="viz"] .vz-wavewrap{margin-top:clamp(18px,5.2vh,56px)}
+/* 技术行放大 */
+.pl[data-style="viz"] .vz-tech{font-size:12.5px;gap:12px 20px;padding-top:12px}
+.pl[data-style="viz"] .vz-tech div{font-size:12.5px;gap:2px}
+.pl[data-style="viz"] .vz-tech dt,.pl[data-style="viz"] .vz-tech span{font-size:11.5px;letter-spacing:.03em}
+.pl[data-style="viz"] .vz-tech dd,.pl[data-style="viz"] .vz-tech b{font-size:16px;line-height:1.25}
+/* 三个按钮：等大、同轴 */
+.pl[data-style="viz"] .vz-ctrl{align-items:center}
+.pl[data-style="viz"] .vz-btn,.pl[data-style="viz"] .vz-play{width:56px;height:56px;flex:0 0 56px}
+.pl[data-style="viz"] .vz-btn svg{width:20px;height:20px}
+.pl[data-style="viz"] .vz-play svg{width:24px;height:24px}
+/* 卡片模式的控制簇也统一到 56px、同轴 */
+.pl-ctrl{align-items:center;gap:16px}
+.pl-ctrl .pl-btn,.pl-ctrl .pl-main{width:56px;height:56px;flex:0 0 56px}
+.pl-ctrl .pl-btn svg{width:20px;height:20px}
+.pl-ctrl .pl-main svg{width:24px;height:24px}
+/* 右上角按钮自动反色：浅底转深、深底转浅 */
+body:has(.pl[data-style="viz"]) .top .iconbtn{color:var(--vz-ink)}
+body:has(.pl[data-style="viz"].vz-dark) .top .iconbtn{color:#f2efe6}
+body:has(.pl[data-style="viz"].vz-dark) .top .iconbtn:hover{background:rgba(255,255,255,.12)}
+body:has(.pl[data-style="viz"].vz-dark) .brandmk{color:#f2efe6!important}
+body:has(.pl[data-style="viz"].vz-dark) .who .av{border-color:rgba(255,255,255,.5)}
+body:has(.pl[data-style="viz"]) .pl-corner .pl-seg{background:rgba(255,255,255,.72);border-color:rgba(0,0,0,.12)}
+body:has(.pl[data-style="viz"]) .pl-corner .pl-seg button{color:#5c5954}
+body:has(.pl[data-style="viz"]) .pl-corner .pl-imm{background:rgba(255,255,255,.72);border-color:rgba(0,0,0,.12);color:#3a3733}
+body:has(.pl[data-style="viz"].vz-dark) .pl-corner .pl-seg{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.26)}
+body:has(.pl[data-style="viz"].vz-dark) .pl-corner .pl-seg button{color:rgba(255,255,255,.78)}
+body:has(.pl[data-style="viz"].vz-dark) .pl-corner .pl-seg button.is-on{background:#f2efe6;color:#1b1b1b}
+body:has(.pl[data-style="viz"].vz-dark) .pl-corner .pl-imm{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.26);color:#f2efe6}
+/* 歌词再下移一点 */
+.pl[data-style="viz"] .vz-lyric{margin-top:clamp(14px,3.6vh,38px)}
+
+/* 修正：卡片模式控制簇盖过 amll 早期 34/52px 规则 */
+.pl[data-style="amll"] .pl-ctrl .pl-btn,
+.pl[data-style="amll"] .pl-ctrl .pl-main{width:56px;height:56px;flex:0 0 56px}
+.pl[data-style="amll"] .pl-ctrl .pl-btn svg{width:20px;height:20px}
+.pl[data-style="amll"] .pl-ctrl .pl-main svg{width:24px;height:24px}
+/* 修正：--vz-ink 定义在 .pl 作用域，顶栏取不到 → 直接给色值 */
+body:has(.pl[data-style="viz"]) .top .iconbtn{color:#1c2b4a!important}
+body:has(.pl[data-style="viz"]) .top .iconbtn svg{color:#1c2b4a!important;filter:none!important}
+body:has(.pl[data-style="viz"]) .brandmk{color:#1c2b4a!important}
+body:has(.pl[data-style="viz"].vz-dark) .top .iconbtn{color:#f2efe6!important}
+body:has(.pl[data-style="viz"].vz-dark) .top .iconbtn svg{color:#f2efe6!important}
+body:has(.pl[data-style="viz"].vz-dark) .brandmk{color:#f2efe6!important}
