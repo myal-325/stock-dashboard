@@ -1192,3 +1192,6 @@ html.gv-open .who{opacity:0!important;pointer-events:none!important}
   .view[data-view="gallery"]{padding:6px 0 0!important}
   .view[data-view="gallery"] .gwrap{padding:4px 8vw 96px}
 }
+
+/* 沉浸：背景色卡片一并隐藏 */
+body.immersive .vz-pal{visibility:hidden!important;pointer-events:none!important;opacity:0!important}
