@@ -436,3 +436,19 @@ body.immersive .pl-title{font-size:clamp(30px,3.4vw,46px)}
   body.immersive .pl-hero{grid-template-columns:minmax(0,1fr)}
   body.immersive .pl-hero-r{order:-1}
 }
+
+
+/* 沉浸模式：最终覆盖（优先级压过 [data-style] 规则） */
+body.immersive .pl[data-style="amll"] .pl-hero,
+body.immersive .pl[data-style="viz"] .pl-hero{grid-template-columns:minmax(0,1fr)!important;justify-items:center!important;gap:18px!important;width:100%!important}
+body.immersive .pl-hero-l{width:min(720px,88vw)!important;align-items:center!important;text-align:center!important}
+body.immersive .pl-wrap{justify-content:center!important;align-items:center!important;padding:0 20px!important;overflow:visible!important}
+body.immersive .pl-hero-r,
+body.immersive .pl-lyric,
+body.immersive .pl-kicker,
+body.immersive .pl-amll-cv,
+body.immersive .pl-canvas,
+body.immersive .pl-disc{display:none!important}
+body.immersive .pl{min-height:100vh!important;max-height:none!important;background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+body.immersive .pl-bg{opacity:.9!important}
+body.immersive .pl-title{font-size:clamp(30px,3.4vw,46px)!important}
