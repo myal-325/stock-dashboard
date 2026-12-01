@@ -161,6 +161,20 @@
   }
   function pad2(n){ n = parseInt(n, 10) || 0; return (n < 10 ? '0' : '') + n; }
 
+  function warmNext(){
+    return; /* 预取会与当前曲争带宽，已停用 */
+  }
+  function warmNextOld(){
+    if (tracks.length < 2 || !tracks.length) return;
+    var t = tracks[(idx + 1) % tracks.length];
+    if (!t || !t.src) return;
+    try { if (warm) { warm.src = ''; warm = null; } } catch(e){}
+    warm = new Audio();
+    warm.preload = 'auto';
+    warm.src = t.src;
+    try { warm.load(); } catch(e){}
+  }
+
   function ensureAudio(){
     if (actx) { if (actx.state === 'suspended') actx.resume(); return; }
     var AC = window.AudioContext || window.webkitAudioContext;
@@ -176,6 +190,42 @@
       freq = new Uint8Array(analyser.frequencyBinCount);
       levels = new Array(NB); for (var i = 0; i < NB; i++) levels[i] = 0;
     } catch(e){ actx = null; }
+  }
+
+  var lyricLines = [], lyricIdx = -1, lyricWrap = null;
+  function renderLyrics(t){
+    lyricWrap = document.getElementById('plLyric');
+    var lines = (t && t.lyric && t.lyric.length) ? t.lyric : null;
+    if (!lines){
+      lyricLines = []; lyricIdx = -1;
+      if (el.lyric) el.lyric.innerHTML = '<div class="ly ly-empty">暂无歌词</div>';
+      return;
+    }
+    lyricLines = lines.slice().sort(function(a,b){ return a.t - b.t; });
+    lyricIdx = -1;
+    if (el.lyric){
+      el.lyric.innerHTML = lyricLines.map(function(l){
+        return '<div class="ly" data-t="' + l.t + '">' + (l.text || '') + '</div>';
+      }).join('');
+      el.lyric.style.transform = 'translateY(0px)';
+    }
+  }
+  function syncLyric(c){
+    if (!el.lyric || !lyricLines.length || !lyricWrap) return;
+    var i = -1;
+    for (var k = 0; k < lyricLines.length; k++){ if (lyricLines[k].t <= c + 0.12) i = k; else break; }
+    if (i === lyricIdx) return;
+    lyricIdx = i;
+    var nodes = el.lyric.children;
+    for (var n = 0; n < nodes.length; n++){
+      if (nodes[n].classList) nodes[n].classList.toggle('is-on', n === i);
+    }
+    var act = nodes[i];
+    if (act){
+      var h = lyricWrap.clientHeight || 0;
+      var target = h * 0.42 - (act.offsetTop + act.offsetHeight / 2);
+      el.lyric.style.transform = 'translateY(' + Math.round(target) + 'px)';
+    }
   }
 
   function paint(t){
@@ -203,7 +253,7 @@
     if (el.title)   el.title.textContent   = title;
     if (el.artist)  el.artist.textContent  = artist || '—';
     if (el.meta)    el.meta.textContent    = [album, year, tracks.length ? 'TRACK ' + pad2(idx + 1) : ''].filter(Boolean).join(' · ') || '—';
-    if (el.lyric)   el.lyric.textContent   = (t && t.lyric && t.lyric.length) ? t.lyric[0].text : '暂无歌词';
+    renderLyrics(t);
     paintQueue();
     document.title = title + ' · .myal';
   }
@@ -226,7 +276,8 @@
     if (el.vCur)  el.vCur.textContent  = fmt(c);
     if (el.vDur)  el.vDur.textContent  = fmt(d);
     if (el.cur)   el.cur.textContent   = fmt(c);
-    if (el.dur)   el.dur.textContent   = fmt(d);
+    if (el.dur)   el.dur.textContent   = (el.dur.classList && el.dur.classList.contains('pl-remain')) ? '-' + fmt(Math.max(0, d - c)) : fmt(d);
+    syncLyric(c);
   }
 
   function isPlaying(){ return !audio.paused && !audio.ended && audio.readyState > 2; }
@@ -259,6 +310,7 @@
     idx = (i + tracks.length) % tracks.length;
     var t = tracks[idx];
     audio.src = t.src || '';
+    try { audio.load(); } catch(e){}
     paint(t); renderList(); syncTime();
     if (autoplay){ ensureAudio(); audio.play().catch(function(){}); }
   }
@@ -267,12 +319,6 @@
     ensureAudio();
     if (audio.paused) audio.play().catch(function(){}); else audio.pause();
   }
-  function seekBy(e, bar){
-    var r = bar.getBoundingClientRect();
-    var p = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-    if (audio.duration) audio.currentTime = p * audio.duration;
-  }
-
   /* ---- 频谱：波形条 + 卡片波形 ---- */
   function tick(){
     raf = requestAnimationFrame(tick);
@@ -345,7 +391,6 @@
   [el.play, el.vPlay].forEach(function(b){ if (b) b.addEventListener('click', toggle); });
   [el.prev, el.vPrev].forEach(function(b){ if (b) b.addEventListener('click', function(){ load(idx - 1, true); }); });
   [el.next, el.vNext].forEach(function(b){ if (b) b.addEventListener('click', function(){ load(idx + 1, true); }); });
-  [el.bar, el.vBar].forEach(function(b){ if (b) b.addEventListener('click', function(e){ seekBy(e, b); }); });
   if (el.list) el.list.addEventListener('click', function(e){
     var li = e.target.closest('li'); if (!li || !li.dataset.i) return;
     load(parseInt(li.dataset.i, 10), true);
@@ -353,6 +398,10 @@
   audio.addEventListener('timeupdate', syncTime);
   audio.addEventListener('loadedmetadata', syncTime);
   audio.addEventListener('play', function(){ ensureAudio(); setPlayIcon(); });
+  audio.addEventListener('waiting', function(){ pl.classList.add('is-loading'); });
+  ['playing','canplay','pause'].forEach(function(ev){
+    audio.addEventListener(ev, function(){ pl.classList.remove('is-loading'); });
+  });
   audio.addEventListener('pause', setPlayIcon);
   audio.addEventListener('ended', function(){ load(idx + 1, true); });
 
