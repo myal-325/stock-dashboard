@@ -1140,3 +1140,9 @@ body:has(.pl[data-style="viz"].vz-dark) .brandmk{color:#f2efe6!important}
   background:#1c2b4a;color:#f7f3ea;font:inherit;font-size:13.5px;cursor:pointer;letter-spacing:.02em}
 .pl-notice-btn:hover{background:#243a63;border-color:#243a63}
 @media (max-width:900px){.pl-notice-card{padding:22px 20px 16px}}
+
+/* 图片页左右各内收 10%（整体收窄 20%） */
+.view[data-view="gallery"] .gwrap{padding:12px 10vw 16px}
+@media (max-width:900px){
+  .view[data-view="gallery"] .gwrap{padding:8px 5vw 96px}
+}
