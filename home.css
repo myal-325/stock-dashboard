@@ -612,11 +612,11 @@ body.immersive .pl-corner .pl-exit{display:inline;color:#6d6a66;font-size:11px;m
 .pl-corner .pl-imm:hover{background:#fff}
 /* 深色（卡片模式）下反色 */
 .pl[data-style="amll"] ~ .pl-corner,
-body:has(.pl[data-style="amll"]) .pl-corner .pl-seg{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22)}
-body:has(.pl[data-style="amll"]) .pl-corner .pl-seg button{color:rgba(255,255,255,.72)}
-body:has(.pl[data-style="amll"]) .pl-corner .pl-seg button.is-on{background:#fff;color:#111}
-body:has(.pl[data-style="amll"]) .pl-corner .pl-imm{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.24);color:#fff}
-body:has(.pl[data-style="amll"]) .pl-corner .pl-exit{color:rgba(255,255,255,.6)}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="amll"]) .pl-corner .pl-seg{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22)}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="amll"]) .pl-corner .pl-seg button{color:rgba(255,255,255,.72)}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="amll"]) .pl-corner .pl-seg button.is-on{background:#fff;color:#111}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="amll"]) .pl-corner .pl-imm{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.24);color:#fff}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="amll"]) .pl-corner .pl-exit{color:rgba(255,255,255,.6)}
 /* 站点顶栏始终压在播放器之上（播放器是全屏 fixed） */
 .top{position:relative;z-index:90}
 
@@ -694,10 +694,10 @@ body:has(.pl[data-style="amll"]) .pl-corner .pl-exit{color:rgba(255,255,255,.6)}
   .pl[data-style="amll"] .ly.is-on{font-size:19px}
 }
 /* 可视化（浅色）全屏下：站点顶栏图标转深色，避免白字压白底 */
-body:has(.pl[data-style="viz"]) .top .iconbtn{color:#2f2b28;filter:none}
-body:has(.pl[data-style="viz"]) .top .iconbtn svg{filter:drop-shadow(0 1px 1px rgba(255,255,255,.6))}
-body:has(.pl[data-style="viz"]) .brandmk{color:#2f2b28}
-body:has(.pl[data-style="viz"]) .who .av{border-color:rgba(0,0,0,.18)}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="viz"]) .top .iconbtn{color:#2f2b28;filter:none}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="viz"]) .top .iconbtn svg{filter:drop-shadow(0 1px 1px rgba(255,255,255,.6))}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="viz"]) .brandmk{color:#2f2b28}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="viz"]) .who .av{border-color:rgba(0,0,0,.18)}
 
 /* 卡片模式收尾修正：主播放键图标颜色、歌词左对齐 */
 .pl[data-style="amll"] .pl-main{color:#0b0b0d!important}
@@ -970,9 +970,9 @@ body.immersive .viz-ctrl{visibility:visible!important;pointer-events:auto!import
 .pl[data-style="viz"] .vz-lyric.is-empty{display:none}
 .pl[data-style="viz"] .vz-lyric small{font-size:.72em;color:var(--vz-soft)}
 /* 站点顶栏在浅底上的对比 */
-body:has(.pl[data-style="viz"]) .top .iconbtn{color:var(--vz-ink)}
-body:has(.pl[data-style="viz"]) .top .iconbtn:hover{background:rgba(28,43,74,.08)}
-body:has(.pl[data-style="viz"].vz-dark) .top .iconbtn:hover{background:rgba(255,255,255,.12)}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="viz"]) .top .iconbtn{color:var(--vz-ink)}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="viz"]) .top .iconbtn:hover{background:rgba(28,43,74,.08)}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="viz"].vz-dark) .top .iconbtn:hover{background:rgba(255,255,255,.12)}
 
 @media (max-width:900px){
   .pl[data-style="viz"] .vz{grid-template-columns:1fr;padding:74px 16px 84px;overflow:auto}
@@ -984,12 +984,12 @@ body:has(.pl[data-style="viz"].vz-dark) .top .iconbtn:hover{background:rgba(255,
   .pl[data-style="viz"] .vz-tech{grid-template-columns:1fr 1fr}
 }
 
-body:has(.pl[data-style="viz"]) .top .iconbtn{color:var(--vz-ink)!important}
-body:has(.pl[data-style="viz"]) .top .iconbtn svg{color:var(--vz-ink)!important;filter:none!important}
-body:has(.pl[data-style="viz"]) .brandmk{color:var(--vz-ink)!important}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="viz"]) .top .iconbtn{color:var(--vz-ink)!important}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="viz"]) .top .iconbtn svg{color:var(--vz-ink)!important;filter:none!important}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="viz"]) .brandmk{color:var(--vz-ink)!important}
 
 /* 可视化：角标控件挪到右上（避免压住技术行） */
-body:has(.pl[data-style="viz"]) .pl-corner{top:auto;right:16px;bottom:16px}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="viz"]) .pl-corner{top:auto;right:16px;bottom:16px}
 
 .pl[data-style="viz"] .vz-play:hover,
 .pl[data-style="viz"] .vz-play:active{background:var(--vz-ink)}
@@ -1087,18 +1087,18 @@ body:has(.pl[data-style="viz"]) .pl-corner{top:auto;right:16px;bottom:16px}
 .pl-ctrl .pl-btn svg{width:20px;height:20px}
 .pl-ctrl .pl-main svg{width:24px;height:24px}
 /* 右上角按钮自动反色：浅底转深、深底转浅 */
-body:has(.pl[data-style="viz"]) .top .iconbtn{color:var(--vz-ink)}
-body:has(.pl[data-style="viz"].vz-dark) .top .iconbtn{color:#f2efe6}
-body:has(.pl[data-style="viz"].vz-dark) .top .iconbtn:hover{background:rgba(255,255,255,.12)}
-body:has(.pl[data-style="viz"].vz-dark) .brandmk{color:#f2efe6!important}
-body:has(.pl[data-style="viz"].vz-dark) .who .av{border-color:rgba(255,255,255,.5)}
-body:has(.pl[data-style="viz"]) .pl-corner .pl-seg{background:rgba(255,255,255,.72);border-color:rgba(0,0,0,.12)}
-body:has(.pl[data-style="viz"]) .pl-corner .pl-seg button{color:#5c5954}
-body:has(.pl[data-style="viz"]) .pl-corner .pl-imm{background:rgba(255,255,255,.72);border-color:rgba(0,0,0,.12);color:#3a3733}
-body:has(.pl[data-style="viz"].vz-dark) .pl-corner .pl-seg{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.26)}
-body:has(.pl[data-style="viz"].vz-dark) .pl-corner .pl-seg button{color:rgba(255,255,255,.78)}
-body:has(.pl[data-style="viz"].vz-dark) .pl-corner .pl-seg button.is-on{background:#f2efe6;color:#1b1b1b}
-body:has(.pl[data-style="viz"].vz-dark) .pl-corner .pl-imm{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.26);color:#f2efe6}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="viz"]) .top .iconbtn{color:var(--vz-ink)}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="viz"].vz-dark) .top .iconbtn{color:#f2efe6}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="viz"].vz-dark) .top .iconbtn:hover{background:rgba(255,255,255,.12)}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="viz"].vz-dark) .brandmk{color:#f2efe6!important}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="viz"].vz-dark) .who .av{border-color:rgba(255,255,255,.5)}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="viz"]) .pl-corner .pl-seg{background:rgba(255,255,255,.72);border-color:rgba(0,0,0,.12)}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="viz"]) .pl-corner .pl-seg button{color:#5c5954}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="viz"]) .pl-corner .pl-imm{background:rgba(255,255,255,.72);border-color:rgba(0,0,0,.12);color:#3a3733}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="viz"].vz-dark) .pl-corner .pl-seg{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.26)}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="viz"].vz-dark) .pl-corner .pl-seg button{color:rgba(255,255,255,.78)}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="viz"].vz-dark) .pl-corner .pl-seg button.is-on{background:#f2efe6;color:#1b1b1b}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="viz"].vz-dark) .pl-corner .pl-imm{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.26);color:#f2efe6}
 /* 歌词再下移一点 */
 .pl[data-style="viz"] .vz-lyric{margin-top:clamp(14px,3.6vh,38px)}
 
@@ -1108,12 +1108,12 @@ body:has(.pl[data-style="viz"].vz-dark) .pl-corner .pl-imm{background:rgba(255,2
 .pl[data-style="amll"] .pl-ctrl .pl-btn svg{width:20px;height:20px}
 .pl[data-style="amll"] .pl-ctrl .pl-main svg{width:24px;height:24px}
 /* 修正：--vz-ink 定义在 .pl 作用域，顶栏取不到 → 直接给色值 */
-body:has(.pl[data-style="viz"]) .top .iconbtn{color:#1c2b4a!important}
-body:has(.pl[data-style="viz"]) .top .iconbtn svg{color:#1c2b4a!important;filter:none!important}
-body:has(.pl[data-style="viz"]) .brandmk{color:#1c2b4a!important}
-body:has(.pl[data-style="viz"].vz-dark) .top .iconbtn{color:#f2efe6!important}
-body:has(.pl[data-style="viz"].vz-dark) .top .iconbtn svg{color:#f2efe6!important}
-body:has(.pl[data-style="viz"].vz-dark) .brandmk{color:#f2efe6!important}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="viz"]) .top .iconbtn{color:#1c2b4a!important}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="viz"]) .top .iconbtn svg{color:#1c2b4a!important;filter:none!important}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="viz"]) .brandmk{color:#1c2b4a!important}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="viz"].vz-dark) .top .iconbtn{color:#f2efe6!important}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="viz"].vz-dark) .top .iconbtn svg{color:#f2efe6!important}
+body:has(.view[data-view="player"].is-active):has(.pl[data-style="viz"].vz-dark) .brandmk{color:#f2efe6!important}
 
 /* 图片页：直接嵌入图床（pic-go） */
 .view[data-view="gallery"]{padding:0!important;display:flex;flex-direction:column}
