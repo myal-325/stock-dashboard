@@ -124,3 +124,160 @@
     if (idx >= 0 && idx < ORDER.length) go(ORDER[idx]);
   }, { passive: true });
 })();
+
+
+/* ===== 播放器：数据 / 两种风格 / 沉浸模式 ===== */
+(function () {
+  var pl = document.getElementById('pl');
+  if (!pl) return;
+  var audio = new Audio();
+  var tracks = [], i = 0, ready = false;
+  var el = {
+    vinyl: document.getElementById('plVinyl'),
+    cover: document.getElementById('plCover'),
+    cardCv: document.getElementById('plCardCv'),
+    title: document.getElementById('plTitle'),
+    artist: document.getElementById('plArtist'),
+    cardTitle: document.getElementById('plCardTitle'),
+    cardArtist: document.getElementById('plCardArtist'),
+    fill: document.getElementById('plFill'),
+    bar: document.getElementById('plBar'),
+    cur: document.getElementById('plCur'),
+    dur: document.getElementById('plDur'),
+    play: document.getElementById('plPlay'),
+    prev: document.getElementById('plPrev'),
+    next: document.getElementById('plNext'),
+    list: document.getElementById('plList'),
+    style: document.getElementById('plStyle'),
+    imm: document.getElementById('plImm')
+  };
+  var ICON_PLAY = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5.2v13.6L19 12z"/></svg>';
+  var ICON_PAUSE = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><rect x="7" y="5" width="3.6" height="14" rx="1"/><rect x="13.4" y="5" width="3.6" height="14" rx="1"/></svg>';
+  var DEF_COVER = '/assets/home/bg.jpg';
+
+  var hint = document.createElement('div');
+  hint.className = 'pl-exit';
+  hint.textContent = '按 Esc 或 I 退出沉浸';
+  document.body.appendChild(hint);
+
+  function fmt(t) {
+    if (!isFinite(t) || t < 0) t = 0;
+    var m = Math.floor(t / 60), sec = Math.floor(t % 60);
+    return m + ':' + (sec < 10 ? '0' : '') + sec;
+  }
+
+  function setCover(src) {
+    src = src || DEF_COVER;
+    el.cover.style.backgroundImage = 'url("' + src + '")';
+    el.cardCv.style.backgroundImage = 'url("' + src + '")';
+    var ab = document.querySelector('.pl');
+    if (ab) ab.style.setProperty('--pl-cover', 'url("' + src + '")');
+  }
+
+  function renderList() {
+    el.list.innerHTML = '';
+    if (!tracks.length) return;
+    tracks.forEach(function (t, idx) {
+      var li = document.createElement('li');
+      li.className = idx === i ? 'is-on' : '';
+      li.innerHTML = '<span class="n">' + (idx + 1) + '</span><span class="t"></span><span class="d">' + (t.artist || '') + '</span>';
+      li.querySelector('.t').textContent = t.title || ('曲目 ' + (idx + 1));
+      li.addEventListener('click', function () { load(idx, true); });
+      el.list.appendChild(li);
+    });
+  }
+
+  function paint() {
+    var t = tracks[i];
+    el.title.textContent = t ? (t.title || '未命名') : '暂无音乐';
+    el.artist.textContent = t ? (t.artist || '') : '把你的歌放进 music.json';
+    el.cardTitle.textContent = el.title.textContent;
+    el.cardArtist.textContent = el.artist.textContent || '—';
+    setCover(t && (t.cover || t.coverUrl));
+    renderList();
+  }
+
+  function load(idx, autoplay) {
+    if (!tracks.length) return;
+    i = (idx + tracks.length) % tracks.length;
+    var t = tracks[i];
+    audio.src = t.src;
+    paint();
+    if (autoplay) audio.play().catch(function () {});
+  }
+
+  function toggle() {
+    if (!tracks.length) return;
+    if (audio.paused) audio.play().catch(function () {}); else audio.pause();
+  }
+
+  el.play.addEventListener('click', toggle);
+  el.prev.addEventListener('click', function () { load(i - 1, true); });
+  el.next.addEventListener('click', function () { load(i + 1, true); });
+  audio.addEventListener('play', function () { el.play.innerHTML = ICON_PAUSE; pl.classList.add('is-playing'); });
+  audio.addEventListener('pause', function () { el.play.innerHTML = ICON_PLAY; pl.classList.remove('is-playing'); });
+  audio.addEventListener('timeupdate', function () {
+    if (!audio.duration) return;
+    el.fill.style.width = (audio.currentTime / audio.duration * 100) + '%';
+    el.cur.textContent = fmt(audio.currentTime);
+    el.dur.textContent = fmt(audio.duration);
+  });
+  audio.addEventListener('ended', function () { load(i + 1, true); });
+  el.bar.addEventListener('click', function (ev) {
+    if (!audio.duration) return;
+    var r = el.bar.getBoundingClientRect();
+    audio.currentTime = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)) * audio.duration;
+  });
+
+  /* 风格切换：唱片 / 卡片，记住选择 */
+  var savedStyle = localStorage.getItem('plStyle') || 'disc';
+  pl.setAttribute('data-style', savedStyle);
+  Array.prototype.forEach.call(el.style.querySelectorAll('button'), function (b) {
+    if (b.getAttribute('data-style') === savedStyle) b.classList.add('is-on'); else b.classList.remove('is-on');
+    b.addEventListener('click', function () {
+      var st = b.getAttribute('data-style');
+      pl.setAttribute('data-style', st);
+      localStorage.setItem('plStyle', st);
+      Array.prototype.forEach.call(el.style.querySelectorAll('button'), function (x) {
+        x.classList.toggle('is-on', x === b);
+      });
+    });
+  });
+
+  /* 沉浸模式：隐藏所有按钮，Esc / I 退出，方向键切歌 */
+  function immersive(on) {
+    document.body.classList.toggle('immersive', on);
+    if (on) {
+      document.body.style.setProperty('--imm-cover', el.cover.style.backgroundImage || 'url("' + DEF_COVER + '")');
+    }
+  }
+  el.imm.addEventListener('click', function () { immersive(true); });
+
+  document.addEventListener('keydown', function (ev) {
+    var k = ev.key;
+    if (k === 'Escape' || k === 'i' || k === 'I') {
+      if (document.body.classList.contains('immersive')) {
+        immersive(false); ev.preventDefault(); ev.stopPropagation();
+      }
+      return;
+    }
+    if (document.body.classList.contains('immersive')) {
+      if (k === 'ArrowRight') { load(i + 1, true); ev.preventDefault(); ev.stopPropagation(); }
+      else if (k === 'ArrowLeft') { load(i - 1, true); ev.preventDefault(); ev.stopPropagation(); }
+      else if (k === ' ') { toggle(); ev.preventDefault(); ev.stopPropagation(); }
+    }
+  }, true);
+
+  fetch('/music.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      tracks = (d && (d.tracks || d)) || [];
+      if (!Array.isArray(tracks)) tracks = [];
+      tracks = tracks.filter(function (t) { return t && t.src; });
+      ready = true;
+      if (tracks.length) { i = 0; load(0, false); } else { paint(); }
+    })
+    .catch(function () { paint(); });
+
+  paint();
+})();
