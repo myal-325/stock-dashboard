@@ -1167,3 +1167,7 @@ body:has(.pl[data-style="viz"].vz-dark) .brandmk{color:#f2efe6!important}
  cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .gv-close:hover{background:rgba(44,48,56,.9)}
 html.gv-open,html.gv-open body{overflow:hidden}
+
+/* 灯箱打开时隐藏站点自身外壳，保证视野全黑 */
+html.gv-open .top,html.gv-open .mb-nav,html.gv-open .brandmk{opacity:0!important;pointer-events:none!important}
+html.gv-open .who{opacity:0!important;pointer-events:none!important}
