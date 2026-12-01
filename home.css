@@ -711,3 +711,10 @@ body:has(.pl[data-style="viz"]) .who .av{border-color:rgba(0,0,0,.18)}
 /* 进度条只做展示：不显示可拖拽光标 */
 .pl-bar,.viz-prog,.pl[data-style="viz"] .pl-bar{cursor:default;touch-action:auto}
 .pl[data-style="amll"] .pl-lyric-inner{align-items:stretch}
+
+@media (max-width:900px){
+  .pl[data-style="amll"] .pl-hero{padding-bottom:120px}
+  .pl[data-style="amll"] .pl-time{gap:10px;justify-content:space-between}
+  .pl[data-style="amll"] .pl-lyric{height:38vh;margin-top:4px}
+  .pl[data-style="amll"] .pl-corner{bottom:14px}
+}
