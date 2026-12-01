@@ -1155,3 +1155,15 @@ body:has(.pl[data-style="viz"].vz-dark) .brandmk{color:#f2efe6!important}
   .view[data-view="gallery"] .gwrap{padding:8px 8vw 96px}
   .view[data-view="gallery"] .gbar{padding:12px 14px;font-size:12.5px}
 }
+
+/* ===== 整页黑底灯箱（图片页）===== */
+.gv{position:fixed;inset:0;z-index:300;background:#000;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.gv[hidden]{display:none}
+.gv-inner{min-height:100%;display:flex;flex-direction:column;align-items:center;padding:26px 16px 60px;gap:12px}
+.gv img{max-width:min(96vw,1500px);height:auto;display:block;border-radius:6px;background:#0d0e10}
+.gv-cap{color:#8d959f;font-size:12px;padding-bottom:18px;text-align:center;word-break:break-all}
+.gv-close{position:fixed;top:14px;right:14px;z-index:301;width:38px;height:38px;border-radius:50%;
+ border:1px solid rgba(255,255,255,.18);background:rgba(22,24,28,.72);color:#fff;font-size:15px;
+ cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.gv-close:hover{background:rgba(44,48,56,.9)}
+html.gv-open,html.gv-open body{overflow:hidden}
