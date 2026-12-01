@@ -292,3 +292,97 @@ body::before{
 
   .sheet{padding:22px 20px 18px}
 }
+
+
+/* ===== 播放器：唱片 / 卡片 两种风格 + 沉浸模式 ===== */
+.view[data-view="player"]{padding-top:calc(25vh - 96px);align-items:center}
+.pl{width:min(420px,92vw);display:flex;flex-direction:column;align-items:center;gap:10px}
+
+/* 舞台 */
+.pl-stage{position:relative;width:100%;display:grid;place-items:center;margin-bottom:4px}
+.pl-vinyl{position:relative;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,#2a2a2e 0 22%,#141417 22.5% 100%);
+  box-shadow:0 18px 44px rgba(6,10,18,.5),inset 0 0 0 1px rgba(255,255,255,.06);
+  display:grid;place-items:center;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.pl-vinyl::after{content:"";position:absolute;inset:0;border-radius:50%;
+  background:repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.045) 0 1px,transparent 1px 4px)}
+.pl-cover{width:64%;height:64%;border-radius:50%;background:#cbb8a4 center/cover no-repeat;position:relative;z-index:1;
+  box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+.pl-hole{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;
+  background:#0c0d10;box-shadow:0 0 0 3px rgba(255,255,255,.18);z-index:2}
+.pl-arm{position:absolute;right:-16px;top:-10px;width:76px;height:76px;border-radius:50%;
+  border-top:3px solid rgba(226,232,240,.75);border-right:3px solid transparent;transform:rotate(38deg);opacity:.75}
+.pl.is-playing .pl-vinyl{animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* 卡片风格 */
+.pl-card{display:none;width:100%;align-items:center;gap:14px;padding:12px;border-radius:16px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.5);
+  backdrop-filter:blur(16px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 16px 40px rgba(6,10,18,.26)}
+.pl-card-cv{width:72px;height:72px;border-radius:12px;background:#cbb8a4 center/cover no-repeat;flex:0 0 auto}
+.pl-card-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.pl-card-k{font-size:10.5px;letter-spacing:.22em;opacity:.7;text-transform:uppercase}
+.pl-card-tx b{font-size:16px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-card-tx span{font-size:12px;opacity:.72;color:#fff}
+.pl[data-style="card"] .pl-vinyl{display:none}
+.pl[data-style="card"] .pl-meta{display:none}
+.pl[data-style="card"] .pl-card{display:flex}
+
+.pl-meta{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.pl-title{font-size:17px;font-weight:600;color:#fff;letter-spacing:.01em}
+.pl-artist{font-size:12px;color:rgba(255,255,255,.72)}
+
+.pl-bar{width:100%;height:4px;border-radius:999px;background:rgba(255,255,255,.24);cursor:pointer;overflow:hidden}
+.pl-fill{height:100%;width:0;border-radius:999px;background:#fff;transition:width .12s linear}
+.pl-time{width:100%;display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.66);
+  font-variant-numeric:tabular-nums}
+
+.pl-ctrl{display:flex;align-items:center;gap:18px;margin-top:2px}
+.pl-btn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.42);cursor:pointer;
+  transition:transform .18s cubic-bezier(.16,1,.3,1),background .18s}
+.pl-btn:hover{transform:scale(1.08);background:rgba(255,255,255,.22)}
+.pl-main{width:52px;height:52px;background:#fff;color:#1a1a1d;border-color:#fff}
+.pl-main:hover{transform:scale(1.06)}
+
+.pl-tools{display:flex;align-items:center;gap:10px;margin-top:6px}
+.pl-seg{display:flex;padding:2px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4)}
+.pl-seg button{border:0;background:transparent;color:rgba(255,255,255,.78);font-size:11.5px;
+  padding:5px 12px;border-radius:999px;cursor:pointer;transition:background .18s,color .18s}
+.pl-seg button.is-on{background:#fff;color:#15171a}
+.pl-imm{display:flex;align-items:center;gap:5px;height:28px;padding:0 11px;border-radius:999px;
+  color:#fff;font-size:11.5px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.42);cursor:pointer;
+  transition:background .18s,transform .18s}
+.pl-imm:hover{background:rgba(255,255,255,.22);transform:translateY(-1px)}
+
+.pl-list{list-style:none;width:100%;margin:4px 0 0;padding:0;display:none;flex-direction:column;gap:2px;max-height:150px;overflow:auto}
+.pl[data-style="card"] .pl-list{display:flex}
+.pl-list li{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:9px;cursor:pointer;color:#fff}
+.pl-list li:hover{background:rgba(255,255,255,.12)}
+.pl-list li.is-on{background:rgba(255,255,255,.2)}
+.pl-list .n{width:16px;font-size:11px;opacity:.6;font-variant-numeric:tabular-nums}
+.pl-list .t{flex:1;min-width:0;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-list .d{font-size:11px;opacity:.6;font-variant-numeric:tabular-nums}
+
+/* 沉浸模式：只留唱片/卡片与进度，按钮全隐 */
+body.immersive .top,body.immersive .nav,body.immersive .pl-tools,
+body.immersive .pl-ctrl,body.immersive .pl-list,body.immersive .pl-time{display:none!important}
+body.immersive::after{content:"";position:fixed;inset:0;z-index:-1;
+  background:var(--imm-cover,#0b0d11) center/cover no-repeat;
+  filter:blur(30px) saturate(150%) brightness(.45);transform:scale(1.12)}
+body.immersive .view[data-view="player"]{padding:0!important;justify-content:center;align-items:center}
+body.immersive .pl{width:min(560px,94vw)}
+body.immersive .pl-vinyl{width:min(340px,62vh);height:min(340px,62vh)}
+body.immersive .pl-title{font-size:22px}
+body.immersive .pl-exit{display:block}
+.pl-exit{display:none;position:fixed;left:50%;bottom:26px;transform:translateX(-50%);
+  font-size:11.5px;color:rgba(255,255,255,.55);letter-spacing:.1em;pointer-events:none}
+
+@media (max-width:900px){
+  .view[data-view="player"]{padding-top:12vh}
+  .pl{width:min(340px,88vw)}
+  .pl-vinyl{width:158px;height:158px}
+  .pl-card-cv{width:60px;height:60px}
+  .pl-main{width:48px;height:48px}
+  body.immersive .pl-vinyl{width:min(280px,52vh);height:min(280px,52vh)}
+}
