@@ -794,3 +794,32 @@ body:has(.pl[data-style="viz"]) .who .av{border-color:rgba(0,0,0,.18)}
 
 .pl[data-style="amll"] .pl-hero{grid-template-columns:minmax(280px,33%) minmax(0,1fr)}
 .pl[data-style="amll"] .pl-cvbox .pl-amll-cv{width:min(100%,calc(var(--plh) - 230px))}
+
+/* ===== 整体放大 20%（卡片模式） ===== */
+.pl[data-style="amll"]{--plh:min(84vh,720px)}
+.pl[data-style="amll"] .pl-cvbox .pl-amll-cv{width:min(100%,calc(var(--plh) - 276px))}
+.pl[data-style="amll"] .pl-amll-row{gap:14px}
+.pl[data-style="amll"] .pl-amll-title{font-size:clamp(20px,1.62vw,25px)}
+.pl[data-style="amll"] .pl-amll-artist{font-size:clamp(15px,1.2vw,18px)}
+.pl[data-style="amll"] .pl-hmeta{font-size:12.5px}
+.pl[data-style="amll"] .pl-amll-more{width:31px;height:31px;font-size:16px}
+.pl[data-style="amll"] .pl-bar{margin-top:17px;height:4px}
+.pl[data-style="amll"] .pl-time{margin-top:7px;font-size:12.5px}
+.pl[data-style="amll"] .pl-ctrl{margin-top:14px}
+.pl[data-style="amll"] .pl-btn{width:36px;height:36px}
+.pl[data-style="amll"] .pl-main{width:55px;height:55px}
+.pl[data-style="amll"] .pl-main svg{width:24px;height:24px}
+.pl[data-style="amll"] .pl-vol{margin-top:17px}
+.pl[data-style="amll"] .pl-lyric-inner{gap:24px}
+.pl[data-style="amll"] .ly{font-size:clamp(24px,2.34vw,36px)}
+.pl[data-style="amll"] .ly.is-on{font-size:calc(clamp(24px,2.34vw,36px) * 1.1)}
+
+/* ===== 沉浸：去掉头像，保留播放控件 ===== */
+body.immersive .top .who{visibility:hidden!important;pointer-events:none!important}
+body.immersive .pl-ctrl,
+body.immersive .viz-ctrl{visibility:visible!important;pointer-events:auto!important}
+
+.pl[data-style="amll"] .pl-hero{max-width:1300px;grid-template-columns:minmax(320px,36%) minmax(0,1fr);
+  column-gap:clamp(40px,4.6vw,84px)}
+.pl[data-style="amll"] .pl-cvbox .pl-amll-cv{width:100%;max-width:100%}
+.pl[data-style="amll"] .pl-cvbox{justify-items:stretch}
