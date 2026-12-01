@@ -689,10 +689,10 @@
         if (vz.lyric){
           vz.lyric.classList.toggle('is-empty', !line);
           if (line){
-            if (vz.ly){
-              vz.ly.classList.remove('pop');
-              void vz.ly.offsetWidth;
-              vz.ly.classList.add('pop');
+            if (vz.lyric){
+              vz.lyric.classList.remove('pop');
+              void vz.lyric.offsetWidth;
+              vz.lyric.classList.add('pop');
             }
           }
         }
