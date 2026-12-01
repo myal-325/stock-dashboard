@@ -148,7 +148,7 @@
     prev:$('plPrev'), play:$('plPlay'), next:$('plNext'),
     list:$('plList'), lyric:$('plLyricInner'),
     cover:$('plCover'), cover2:$('plCover2'), cardCv:$('plCardCv'), disc:$('plDisc'),
-    ghost:$('vizGhost')
+    ghost:$('vizGhost'), queue:$('vizQueue')
   };
 
   var tracks = [], idx = -1, actx = null, analyser = null, srcNode = null;
@@ -204,7 +204,19 @@
     if (el.artist)  el.artist.textContent  = artist || '—';
     if (el.meta)    el.meta.textContent    = [album, year, tracks.length ? 'TRACK ' + pad2(idx + 1) : ''].filter(Boolean).join(' · ') || '—';
     if (el.lyric)   el.lyric.textContent   = (t && t.lyric && t.lyric.length) ? t.lyric[0].text : '暂无歌词';
+    paintQueue();
     document.title = title + ' · .myal';
+  }
+
+  function paintQueue(){
+    var box = el.queue; if (!box) return;
+    var n = 5, html = '', def = 'assets/home/bg-glass.jpg';
+    for (var i = 0; i < n; i++){
+      var t = tracks.length ? tracks[(idx + 1 + i) % tracks.length] : null;
+      var src = (t && t.cover) || def;
+      html += '<div class="vq" style="background-image:url(\'' + src + '\')"></div>';
+    }
+    box.innerHTML = html;
   }
 
   function syncTime(){
