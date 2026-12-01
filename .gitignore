@@ -1,12 +1,5 @@
-# 生成物 / 缓存
-dashboard/out/
-dashboard/data/index_daily.json
-dashboard/data/webdata.json
-__pycache__/
-*.pyc
-*.class
-.DS_Store
-Thumbs.db
 
-# GitHub Contents API 临时文件
-_put*.json
+
+# 本地音乐（版权音频不入库，仅部署到服务器）
+assets/music/
+music.json
