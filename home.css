@@ -1171,3 +1171,13 @@ html.gv-open,html.gv-open body{overflow:hidden}
 /* 灯箱打开时隐藏站点自身外壳，保证视野全黑 */
 html.gv-open .top,html.gv-open .mb-nav,html.gv-open .brandmk{opacity:0!important;pointer-events:none!important}
 html.gv-open .who{opacity:0!important;pointer-events:none!important}
+
+/* 图片列表：外层页面滚动（iframe 自动撑高，内部不出滚动条） */
+.view[data-view="gallery"]{overflow-y:auto;overflow-x:hidden;align-items:stretch;justify-content:flex-start;
+  padding:10px 0 0!important}
+.view[data-view="gallery"] .gwrap{flex:0 0 auto;padding:6px 20vw 18px}
+.view[data-view="gallery"] .gframe{flex:0 0 auto;height:600px;min-height:420px;overflow:hidden}
+@media (max-width:900px){
+  .view[data-view="gallery"]{padding:6px 0 0!important}
+  .view[data-view="gallery"] .gwrap{padding:4px 8vw 96px}
+}
