@@ -56,6 +56,23 @@
     });
   }
 
+
+  /* 首次进音乐页的一次性提示 */
+  var NOTICE_KEY = 'plNoticeAck';
+  function maybeNotice(){
+    var n = document.getElementById('plNotice'); if (!n) return;
+    var acked = false;
+    try { acked = localStorage.getItem(NOTICE_KEY) === '1'; } catch(e){}
+    n.hidden = !!acked;
+  }
+  (function(){
+    var ok = document.getElementById('plNoticeOk');
+    if (ok) ok.addEventListener('click', function(){
+      try { localStorage.setItem(NOTICE_KEY, '1'); } catch(e){}
+      var n = document.getElementById('plNotice'); if (n) n.hidden = true;
+    });
+  })();
+
   function go(next, silent) {
     if (!views[next] || next === cur) return;
     var from = views[cur], to = views[next];
@@ -71,7 +88,7 @@
 
     cur = next;
     syncTabs();
-    if (next === 'player') { setTimeout(function(){ resyncLyric(); }, 60); }
+    if (next === 'player') { setTimeout(function(){ resyncLyric(); }, 60); maybeNotice(); }
 
     if (!silent) {
       var h = next === 'home' ? '' : '#' + next;
@@ -91,6 +108,7 @@
       cur = h;
     }
     syncTabs();
+    if (cur === 'player') maybeNotice();
   })();
 
   window.addEventListener('hashchange', function () {
