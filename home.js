@@ -244,7 +244,8 @@
     lyricIdx = -1;
     if (el.lyric){
       el.lyric.innerHTML = lyricLines.map(function(l){
-        return '<div class="ly" data-t="' + l.t + '">' + (l.text || '') + '</div>';
+        return '<div class="ly" data-t="' + l.t + '">' + (l.text || '') +
+          (l.tr ? '<span class="ly-tr">' + l.tr + '</span>' : '') + '</div>';
       }).join('');
       el.lyric.style.transform = 'translateY(0px)';
     }
@@ -346,10 +347,14 @@
 
   function load(i, autoplay){
     if (!tracks.length) { paint(null); return; }
-    idx = (i + tracks.length) % tracks.length;
-    var t = tracks[idx];
-    audio.src = t.src || '';
-    try { audio.load(); } catch(e){}
+    var ni = (i + tracks.length) % tracks.length;
+    var t = tracks[ni];
+    var same = (ni === idx) && !!audio.src && !audio.ended;   /* 同一首不重置，避免"一进去就回到开头" */
+    if (!same){
+      idx = ni;
+      audio.src = t.src || '';
+      try { audio.load(); } catch(e){}
+    }
     paint(t); renderList(); syncTime();
     if (autoplay){ ensureAudio(); audio.play().catch(function(){}); }
   }
@@ -420,8 +425,9 @@
     var ready = api ? Promise.resolve({tracks: api}) : fetch('/music.json', {cache:'no-store'}).then(function(r){ return r.json(); });
     ready.then(function(d){
       tracks = (d && d.tracks) || [];
-      var st = localStorage.getItem('plStyle'); pl.dataset.style = (st === 'viz') ? 'viz' : 'amll';
-      if (tracks.length) load(0, false); else { paint(null); renderList(); }
+      var st = localStorage.getItem('plStyle'); pl.dataset.style = (st === 'amll') ? 'amll' : 'viz';
+      if (tracks.length){ if (!audio.src) load(0, false); else { paint(tracks[idx] || tracks[0]); renderList(); } }
+      else { paint(null); renderList(); }
       syncTime(); tick();
     }).catch(function(){ paint(null); renderList(); tick(); });
   }
