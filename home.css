@@ -511,3 +511,65 @@ body.immersive .pl-exit{display:block}
   .pl-amll-cv{max-height:44vh;justify-self:center}
   .pl-htitle{font-size:22px}
 }
+
+
+/* ================= 可视化：全屏对齐参考帧（16:9 板式） ================= */
+.pl[data-style="viz"]{
+  position:fixed;inset:0;width:100vw;height:100vh;max-height:none;min-height:0;
+  margin:0;border-radius:0;border:0;background:#efeeec;backdrop-filter:none;overflow:hidden}
+.pl[data-style="viz"] .pl-bg{inset:0;filter:blur(90px) saturate(115%) brightness(1.0);opacity:.35}
+.pl[data-style="viz"] .pl-wrap{padding:0;gap:0;overflow:visible}
+/* 顶栏浮在左上/右上，保留本站按钮 */
+.pl[data-style="viz"] .pl-top{position:absolute;left:3.9vw;right:3vw;top:2.2vh;z-index:6;pointer-events:none}
+.pl[data-style="viz"] .pl-top > *{pointer-events:auto}
+/* 舞台 */
+.pl[data-style="viz"] .viz{position:absolute;inset:0;display:block;padding:0}
+/* 虚影标题 */
+.pl[data-style="viz"] .viz-ghost{
+  left:3.9vw;right:3vw;top:6.2vh;text-align:center;
+  font-size:clamp(40px,6.9vw,126px);line-height:1;color:#2f2b28;filter:blur(10px);opacity:.30}
+/* 主卡：参考图里是 93% 宽、23%→75% 高 */
+.pl[data-style="viz"] .viz-card{
+  position:absolute;left:3.9vw;right:3vw;top:23.1vh;height:51.6vh;
+  display:grid;grid-template-columns:auto minmax(0,1fr);
+  gap:clamp(16px,3.2vw,54px);padding:clamp(20px,4.9vh,52px) clamp(26px,4.0vw,64px) clamp(14px,3.6vh,38px);
+  background:#f7f6f3;border:1px solid rgba(30,28,26,.55);border-radius:3px;
+  box-shadow:0 26px 70px rgba(20,18,16,.20)}
+.pl[data-style="viz"] .viz-cv{height:82%;width:auto;aspect-ratio:1;align-self:start}
+/* 右栏：整体上对齐，元数据贴底，波形在卡底 */
+.pl[data-style="viz"] .viz-body{height:100%;justify-content:flex-start;gap:0}
+.pl[data-style="viz"] .viz-r1{margin-top:.6vh}
+.pl[data-style="viz"] .viz-rbar i{width:clamp(30px,2.7vw,46px);height:clamp(6px,.9vh,10px)}
+.pl[data-style="viz"] .viz-title{
+  font-size:clamp(26px,4.25vw,72px);line-height:1.02;margin:clamp(40px,7.4vh,84px) 0 0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl[data-style="viz"] .viz-ubar i{width:clamp(80px,8.5vw,148px);height:clamp(6px,.9vh,10px)}
+.pl[data-style="viz"] .viz-body{position:relative}
+.pl[data-style="viz"] .viz-meta{position:absolute;left:0;right:0;top:53%;margin:0;
+  grid-template-columns:33% 30% 22%;gap:clamp(10px,2.2vw,44px);justify-content:space-between}
+.pl[data-style="viz"] .viz-wave{position:absolute;left:0;right:0;bottom:0;margin:0}
+.pl[data-style="viz"] .vm span{margin-bottom:clamp(6px,1.2vh,14px)}
+.pl[data-style="viz"] .vm b{font-size:clamp(13px,1.55vw,26px)}
+.pl[data-style="viz"] .vm-track b{font-size:clamp(18px,2.35vw,40px);padding:clamp(2px,.5vh,6px) clamp(8px,1vw,16px)}
+.pl[data-style="viz"] .viz-wave{padding-top:clamp(6px,1.2vh,12px)}
+.pl[data-style="viz"] .viz-canvas{height:clamp(18px,3.1vh,34px)}
+/* 卡下控制条（对应参考图卡片下方那排圆点） */
+.pl[data-style="viz"] .viz-ctrl{
+  position:absolute;left:0;right:0;top:82.4vh;justify-content:center;gap:clamp(10px,1.4vw,20px)}
+.pl[data-style="viz"] .viz-prog{position:absolute;left:3.9vw;right:3vw;top:88.6vh;min-width:0}
+.pl[data-style="viz"] .viz-t{color:#6d6a66}
+/* 手机：竖屏改成上下叠 */
+@media (max-width:900px){
+  .pl[data-style="viz"] .viz-card{left:5vw;right:5vw;top:19vh;height:auto;display:flex;flex-direction:column;gap:14px}
+  .pl[data-style="viz"] .viz-cv{width:min(46vw,190px);height:auto;margin:0 auto}
+  .pl[data-style="viz"] .viz-title{white-space:normal}
+  .pl[data-style="viz"] .viz-ctrl{position:static;margin-top:16px}
+  .pl[data-style="viz"] .viz-prog{position:static;margin:10px 6vw 0;width:auto}
+  .pl[data-style="viz"] .pl-top{top:1.6vh}
+}
+
+/* 播放器全屏：去掉祖先 transform/will-change，fixed 才相对视口 */
+.view[data-view="player"],.view[data-view="player"].is-active{
+  transform:none!important;will-change:auto!important;filter:none!important}
+.views:has(.view[data-view="player"].is-active){transform:none!important}
+body:has(.view[data-view="player"].is-active){overflow:hidden}
