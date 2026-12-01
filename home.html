@@ -126,13 +126,55 @@
                 <button data-style="viz" class="is-on">可视化</button>
                 <button data-style="amll">卡片</button>
               </div>
-              <button class="pl-imm" id="plImm" title="沉浸模式（Esc 退出）">
+              <span class="pl-exit" id="plExit">按 Esc 或 I 退出沉浸</span>
+        <button class="pl-imm" id="plImm" title="沉浸模式（Esc 退出）">
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M15 20h5v-5M9 20H4v-5"/></svg>
                 <span>沉浸</span>
               </button>
             </div>
           </div>
 
+          <!-- ============ 可视化：仿参考视频的界面卡 ============ -->
+          <div class="viz">
+            <div class="viz-ghost" id="vizGhost">WACCA ULTRA DREAM MEGAMIX</div>
+            <div class="viz-card">
+              <div class="viz-cv">
+                <div class="viz-cv-img" id="plCover"></div>
+                <b class="viz-cv-no" id="vizCvNo">20</b>
+                <i class="viz-ck tl"></i><i class="viz-ck tr"></i><i class="viz-ck bl"></i><i class="viz-ck br"></i>
+              </div>
+              <div class="viz-body">
+                <div class="viz-r1">
+                  <i class="viz-sq"></i>
+                  <span class="viz-from">From: <b id="vizFrom">20</b></span>
+                  <span class="viz-rule"></span>
+                  <span class="viz-api">AUDIO VISUALIZATION INTERFACE <b>&raquo;</b></span>
+                </div>
+                <div class="viz-rbar"><i></i></div>
+                <h2 class="viz-title" id="vTitle">暂无音乐</h2>
+                <div class="viz-ubar"><i></i></div>
+                <div class="viz-meta">
+                  <div class="vm"><span>ARTIST</span><b id="vArtist">把你的歌放进 music.json</b></div>
+                  <div class="vm"><span>ALBUM</span><b id="vAlbum">—</b></div>
+                  <div class="vm vm-track"><span>TRACK</span><b id="vTrack">09</b><i class="viz-ck tl"></i><i class="viz-ck br"></i></div>
+                </div>
+                <div class="viz-wave">
+                  <i class="viz-tri"></i><span class="viz-wl">WAVEFORM PREVIEW</span>
+                  <canvas class="viz-canvas" id="vCanvas"></canvas>
+                  <span class="viz-live">LIVE FEED <i></i></span>
+                </div>
+              </div>
+            </div>
+            <div class="viz-ctrl">
+              <button class="vc-btn" id="vPrev" aria-label="上一首"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5v14L8 12z"/><path d="M5 5v14"/></svg></button>
+              <button class="vc-btn vc-main" id="vPlay" aria-label="播放"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5.2v13.6L19 12z"/></svg></button>
+              <button class="vc-btn" id="vNext" aria-label="下一首"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v14l11-7z"/><path d="M19 5v14"/></svg></button>
+              <div class="viz-prog"><div class="viz-bar" id="vBar" role="slider" aria-label="进度" tabindex="0"><div class="viz-fill" id="vFill"></div></div>
+              <span class="viz-t"><b id="vCur">0:00</b> / <b id="vDur">0:00</b></span></div>
+            </div>
+          </div>
+
+          <!-- ============ 卡片：Apple Music 风 ============ -->
           <div class="pl-hero">
             <div class="pl-hero-l">
               <div class="pl-kicker">正在播放</div>
@@ -153,11 +195,8 @@
             </div>
 
             <div class="pl-hero-r">
-              <canvas class="pl-canvas" id="plCanvas"></canvas>
               <div class="pl-amll-cv" id="plCardCv"></div>
-              <div class="pl-disc" id="plDisc">
-                <div class="pl-disc-cv" id="plCover"></div>
-              </div>
+              <div class="pl-disc" id="plDisc"><div class="pl-disc-cv" id="plCover2"></div></div>
             </div>
           </div>
 
