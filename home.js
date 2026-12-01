@@ -420,7 +420,7 @@
     var ready = api ? Promise.resolve({tracks: api}) : fetch('/music.json', {cache:'no-store'}).then(function(r){ return r.json(); });
     ready.then(function(d){
       tracks = (d && d.tracks) || [];
-      var st = localStorage.getItem('plStyle'); if (st === 'amll' || st === 'viz') pl.dataset.style = st;
+      var st = localStorage.getItem('plStyle'); pl.dataset.style = (st === 'viz') ? 'viz' : 'amll';
       if (tracks.length) load(0, false); else { paint(null); renderList(); }
       syncTime(); tick();
     }).catch(function(){ paint(null); renderList(); tick(); });
