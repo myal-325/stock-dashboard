@@ -823,3 +823,8 @@ body.immersive .viz-ctrl{visibility:visible!important;pointer-events:auto!import
   column-gap:clamp(40px,4.6vw,84px)}
 .pl[data-style="amll"] .pl-cvbox .pl-amll-cv{width:100%;max-width:100%}
 .pl[data-style="amll"] .pl-cvbox{justify-items:stretch}
+
+/* 英文歌词的中文翻译 */
+.pl[data-style="amll"] .ly-tr{display:block;margin-top:.22em;font-size:.62em;line-height:1.35;opacity:.55;letter-spacing:0;font-weight:400}
+.pl[data-style="amll"] .ly.is-on .ly-tr{opacity:.9}
+.pl[data-style="amll"] .ly.is-on{font-size:calc(clamp(20px,1.95vw,30px) * 1.21)}
