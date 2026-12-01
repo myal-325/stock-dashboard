@@ -126,263 +126,246 @@
 })();
 
 
-/* ===== 播放器：可视化 / 卡片 两种风格 + 沉浸模式 ===== */
-(function () {
-  var pl = document.getElementById('pl');
+/* ===== 播放器：可视化（仿参考卡面） / 卡片（Apple Music） ===== */
+(function(){
+  var pl      = document.getElementById('pl');
   if (!pl) return;
-  var audio = new Audio();
+  var audio   = new Audio();
   audio.preload = 'metadata';
-  var tracks = [], i = 0;
+  audio.crossOrigin = 'anonymous';
+
+  var $ = function(id){ return document.getElementById(id); };
   var el = {
-    bg: document.getElementById('plBg'),
-    canvas: document.getElementById('plCanvas'),
-    disc: document.getElementById('plDisc'),
-    cover: document.getElementById('plCover'),
-    cardCv: document.getElementById('plCardCv'),
-    title: document.getElementById('plTitle'),
-    artist: document.getElementById('plArtist'),
-    meta: document.getElementById('plMeta'),
-    wave: document.getElementById('plWave'),
-    fill: document.getElementById('plFill'),
-    bar: document.getElementById('plBar'),
-    cur: document.getElementById('plCur'),
-    dur: document.getElementById('plDur'),
-    play: document.getElementById('plPlay'),
-    prev: document.getElementById('plPrev'),
-    next: document.getElementById('plNext'),
-    list: document.getElementById('plList'),
-    style: document.getElementById('plStyle'),
-    imm: document.getElementById('plImm'),
-    lyric: document.getElementById('plLyricInner')
+    bg:$('plBg'), style:$('plStyle'), imm:$('plImm'),
+    /* 可视化 */
+    vTitle:$('vTitle'), vArtist:$('vArtist'), vAlbum:$('vAlbum'), vTrack:$('vTrack'),
+    vFrom:$('vizFrom'), cvNo:$('vizCvNo'), canvas:$('vCanvas'),
+    vBar:$('vBar'), vFill:$('vFill'), vCur:$('vCur'), vDur:$('vDur'),
+    vPrev:$('vPrev'), vPlay:$('vPlay'), vNext:$('vNext'),
+    /* 卡片 */
+    title:$('plTitle'), artist:$('plArtist'), meta:$('plMeta'),
+    wave:$('plWave'), bar:$('plBar'), fill:$('plFill'), cur:$('plCur'), dur:$('plDur'),
+    prev:$('plPrev'), play:$('plPlay'), next:$('plNext'),
+    list:$('plList'), lyric:$('plLyricInner'),
+    cover:$('plCover'), cover2:$('plCover2'), cardCv:$('plCardCv'), disc:$('plDisc'),
+    ghost:$('vizGhost')
   };
-  var ICON_PLAY = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5.2v13.6L19 12z"/></svg>';
-  var ICON_PAUSE = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><rect x="7" y="5" width="3.6" height="14" rx="1"/><rect x="13.4" y="5" width="3.6" height="14" rx="1"/></svg>';
-  var DEF_COVER = '/assets/home/bg.jpg';
-  var NBARS = 56;
 
-  var hint = document.createElement('div');
-  hint.className = 'pl-exit';
-  hint.textContent = '按 Esc 或 I 退出沉浸';
-  document.body.appendChild(hint);
+  var tracks = [], idx = -1, actx = null, analyser = null, srcNode = null;
+  var freq = null, levels = [], raf = 0, NB = 56;
 
-  /* 波形条 */
-  var bars = [];
-  for (var b = 0; b < NBARS; b++) { var s = document.createElement('i'); el.wave.appendChild(s); bars.push(s); }
+  function fmt(s){
+    if (!isFinite(s) || s < 0) s = 0;
+    var m = Math.floor(s / 60), x = Math.floor(s % 60);
+    return m + ':' + (x < 10 ? '0' : '') + x;
+  }
+  function pad2(n){ n = parseInt(n, 10) || 0; return (n < 10 ? '0' : '') + n; }
 
-  /* WebAudio 分析 */
-  var actx = null, analyser = null, freq = null, tdata = null, srcNode = null, started = false;
-  function ensureAudio() {
-    if (started) return true;
+  function ensureAudio(){
+    if (actx) { if (actx.state === 'suspended') actx.resume(); return; }
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
     try {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return false;
       actx = new AC();
       srcNode = actx.createMediaElementSource(audio);
       analyser = actx.createAnalyser();
       analyser.fftSize = 2048;
-      analyser.smoothingTimeConstant = 0.8;
+      analyser.smoothingTimeConstant = 0.78;
       srcNode.connect(analyser);
       analyser.connect(actx.destination);
       freq = new Uint8Array(analyser.frequencyBinCount);
-      tdata = new Uint8Array(analyser.fftSize);
-      started = true;
-      return true;
-    } catch (e) { return false; }
+      levels = new Array(NB); for (var i = 0; i < NB; i++) levels[i] = 0;
+    } catch(e){ actx = null; }
   }
 
-  function fmt(t) {
-    if (!isFinite(t) || t < 0) t = 0;
-    var m = Math.floor(t / 60), s2 = Math.floor(t % 60);
-    return m + ':' + (s2 < 10 ? '0' : '') + s2;
+  function paint(t){
+    var cover = t && (t.cover || '');
+    if (cover){
+      pl.style.setProperty('--pl-cover', 'url("' + cover + '")');
+      if (el.cover)  el.cover.style.backgroundImage  = 'url("' + cover + '")';
+      if (el.cover2) el.cover2.style.backgroundImage = 'url("' + cover + '")';
+      if (el.cardCv) el.cardCv.style.backgroundImage = 'url("' + cover + '")';
+      document.body.style.setProperty('--imm-cover', cover ? 'url("' + cover + '")' : '');
+    }
+    var title = t ? (t.title || '未命名') : '暂无音乐';
+    var artist = t ? (t.artist || '') : '把你的歌放进 music.json';
+    var album = t ? (t.album || '—') : '—';
+    var year = t ? (t.year || '') : '';
+    var sub = [artist, year].filter(Boolean).join(' · ') || '—';
+
+    if (el.vTitle)  el.vTitle.textContent  = title;
+    if (el.vArtist) el.vArtist.textContent = artist || '—';
+    if (el.vAlbum)  el.vAlbum.textContent  = album;
+    if (el.vTrack)  el.vTrack.textContent  = tracks.length ? pad2(idx + 1) : '09';
+    if (el.vFrom)   el.vFrom.textContent   = tracks.length ? pad2(tracks.length) : '20';
+    if (el.cvNo)    el.cvNo.textContent    = tracks.length ? pad2(tracks.length) : '20';
+    if (el.ghost)   el.ghost.textContent   = title.toUpperCase();
+    if (el.title)   el.title.textContent   = title;
+    if (el.artist)  el.artist.textContent  = artist || '—';
+    if (el.meta)    el.meta.textContent    = [album, year, tracks.length ? 'TRACK ' + pad2(idx + 1) : ''].filter(Boolean).join(' · ') || '—';
+    if (el.lyric)   el.lyric.textContent   = (t && t.lyric && t.lyric.length) ? t.lyric[0].text : '暂无歌词';
+    document.title = title + ' · .myal';
   }
 
-  function setCover(src) {
-    var u = 'url("' + (src || DEF_COVER) + '")';
-    pl.style.setProperty('--pl-cover', u);
-    document.body.style.setProperty('--imm-cover', u);
-    if (el.cover) el.cover.style.backgroundImage = u;
-    if (el.cardCv) el.cardCv.style.backgroundImage = u;
+  function syncTime(){
+    var d = audio.duration || 0, c = audio.currentTime || 0, p = d ? (c / d * 100) : 0;
+    if (el.vFill) el.vFill.style.width = p + '%';
+    if (el.fill)  el.fill.style.width  = p + '%';
+    if (el.vCur)  el.vCur.textContent  = fmt(c);
+    if (el.vDur)  el.vDur.textContent  = fmt(d);
+    if (el.cur)   el.cur.textContent   = fmt(c);
+    if (el.dur)   el.dur.textContent   = fmt(d);
   }
 
-  function paintList() {
-    el.list.innerHTML = '';
-    if (!tracks.length) return;
-    tracks.forEach(function (t, idx) {
-      var li = document.createElement('li');
-      li.className = idx === i ? 'is-on' : '';
-      li.innerHTML = '<span class="n">' + (idx + 1) + '</span><span class="t"></span><span class="d"></span>';
-      li.querySelector('.t').textContent = t.title || ('曲目 ' + (idx + 1));
-      li.querySelector('.d').textContent = t.artist || '';
-      li.addEventListener('click', function () { load(idx, true); });
-      el.list.appendChild(li);
-    });
+  function isPlaying(){ return !audio.paused && !audio.ended && audio.readyState > 2; }
+  function setPlayIcon(){
+    var on = !audio.paused;
+    pl.classList.toggle('is-playing', on);
+    var ico = on
+      ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><rect x="7" y="5" width="3.6" height="14" rx="1"/><rect x="13.4" y="5" width="3.6" height="14" rx="1"/></svg>'
+      : '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5.2v13.6L19 12z"/></svg>';
+    [el.play, el.vPlay].forEach(function(b){ if (b) b.innerHTML = ico; });
   }
 
-  function paint() {
-    var t = tracks[i];
-    el.title.textContent = t ? (t.title || '未命名') : '暂无音乐';
-    el.artist.textContent = t ? (t.artist || '') : '把你的歌放进 music.json';
-    el.meta.textContent = t ? ((t.album || '') + (t.year ? ' · ' + t.year : '')) : '';
-    el.lyric.textContent = t ? (t.lyric || '暂无歌词') : '暂无歌词';
-    setCover(t && (t.cover || t.coverUrl));
-    paintList();
-  }
-
-  function load(idx, autoplay) {
-    if (!tracks.length) return;
-    i = (idx + tracks.length) % tracks.length;
-    audio.src = tracks[i].src;
-    paint();
-    if (autoplay) { ensureAudio(); audio.play().catch(function () {}); }
-  }
-
-  function toggle() {
-    if (!tracks.length) return;
-    if (audio.paused) { ensureAudio(); audio.play().catch(function () {}); }
-    else audio.pause();
-  }
-
-  el.play.addEventListener('click', toggle);
-  el.prev.addEventListener('click', function () { load(i - 1, true); });
-  el.next.addEventListener('click', function () { load(i + 1, true); });
-  audio.addEventListener('play', function () { el.play.innerHTML = ICON_PAUSE; pl.classList.add('is-playing'); });
-  audio.addEventListener('pause', function () { el.play.innerHTML = ICON_PLAY; pl.classList.remove('is-playing'); });
-  audio.addEventListener('ended', function () { load(i + 1, true); });
-  audio.addEventListener('timeupdate', function () {
-    if (!audio.duration) return;
-    el.fill.style.width = (audio.currentTime / audio.duration * 100) + '%';
-    el.cur.textContent = fmt(audio.currentTime);
-    el.dur.textContent = fmt(audio.duration);
-  });
-  el.bar.addEventListener('click', function (ev) {
-    if (!audio.duration) return;
-    var r = el.bar.getBoundingClientRect();
-    audio.currentTime = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)) * audio.duration;
-  });
-
-  /* 风格切换 */
-  var saved = localStorage.getItem('plStyle') || 'viz';
-  if (saved !== 'amll') saved = 'viz';
-  function applyStyle(st) {
-    pl.setAttribute('data-style', st);
-    localStorage.setItem('plStyle', st);
-    Array.prototype.forEach.call(el.style.querySelectorAll('button'), function (x) {
-      x.classList.toggle('is-on', x.getAttribute('data-style') === st);
-    });
-  }
-  applyStyle(saved);
-  Array.prototype.forEach.call(el.style.querySelectorAll('button'), function (b2) {
-    b2.addEventListener('click', function () { applyStyle(b2.getAttribute('data-style')); });
-  });
-
-  /* 沉浸 */
-  function immersive(on) {
-    document.body.classList.toggle('immersive', on);
-  }
-  el.imm.addEventListener('click', function () { immersive(true); });
-  document.addEventListener('keydown', function (ev) {
-    var k = ev.key;
-    if (k === 'Escape' || k === 'i' || k === 'I') {
-      if (document.body.classList.contains('immersive')) { immersive(false); ev.preventDefault(); ev.stopPropagation(); }
+  function renderList(){
+    if (!el.list) return;
+    if (!tracks.length){
+      el.list.innerHTML = '<li class="is-empty" style="pointer-events:none;opacity:.55">还没有歌 · 把音乐放进 music.json</li>';
       return;
     }
-    if (document.body.classList.contains('immersive')) {
-      if (k === 'ArrowRight') { load(i + 1, true); ev.preventDefault(); ev.stopPropagation(); }
-      else if (k === 'ArrowLeft') { load(i - 1, true); ev.preventDefault(); ev.stopPropagation(); }
-      else if (k === ' ') { toggle(); ev.preventDefault(); ev.stopPropagation(); }
+    el.list.innerHTML = tracks.map(function(t, i){
+      return '<li data-i="' + i + '" class="' + (i === idx ? 'is-on' : '') + '">' +
+        '<span class="li-n">' + pad2(i + 1) + '</span>' +
+        '<span class="li-t">' + (t.title || '未命名') + '</span>' +
+        '<span class="li-a">' + (t.artist || '') + '</span>' +
+        '<span class="li-s">' + (t.source || 'local') + '</span></li>';
+    }).join('');
+  }
+
+  function load(i, autoplay){
+    if (!tracks.length) { paint(null); return; }
+    idx = (i + tracks.length) % tracks.length;
+    var t = tracks[idx];
+    audio.src = t.src || '';
+    paint(t); renderList(); syncTime();
+    if (autoplay){ ensureAudio(); audio.play().catch(function(){}); }
+  }
+  function toggle(){
+    if (!tracks.length) return;
+    ensureAudio();
+    if (audio.paused) audio.play().catch(function(){}); else audio.pause();
+  }
+  function seekBy(e, bar){
+    var r = bar.getBoundingClientRect();
+    var p = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    if (audio.duration) audio.currentTime = p * audio.duration;
+  }
+
+  /* ---- 频谱：波形条 + 卡片波形 ---- */
+  function tick(){
+    raf = requestAnimationFrame(tick);
+    if (document.hidden) return;
+    var playing = !audio.paused && !audio.ended;
+    var data = null;
+    if (analyser && playing){
+      analyser.getByteFrequencyData(freq);
+      for (var k = 0; k < NB; k++){
+        var lo = Math.floor(Math.pow(k / NB, 1.8) * freq.length * 0.72);
+        var hi = Math.max(lo + 1, Math.floor(Math.pow((k + 1) / NB, 1.8) * freq.length * 0.72));
+        var s = 0; for (var q = lo; q < hi; q++) s += freq[q];
+        var v = Math.min(1, (s / (hi - lo)) / 200);
+        levels[k] = levels[k] * 0.55 + v * 0.45;
+      }
+    } else {
+      for (var k2 = 0; k2 < NB; k2++) levels[k2] *= 0.86;
     }
+    if (el.wave){
+      if (!el.wave.children.length){
+        var buf = '';
+        for (var b = 0; b < NB; b++) buf += '<i style="height:2px"></i>';
+        el.wave.innerHTML = buf;
+      }
+      for (var c = 0; c < NB; c++){
+        var bar = el.wave.children[c];
+        if (bar) bar.style.height = Math.max(2, levels[c] * 26) + 'px';
+      }
+    }
+    drawViz();
+  }
+
+  function drawViz(){
+    var cv = el.canvas;
+    if (!cv || pl.dataset.style !== 'viz') return;
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var w = cv.clientWidth || 600, h = cv.clientHeight || 26;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)){
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    }
+    var ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    var n = Math.max(60, Math.min(220, Math.round(w / 3.2)));
+    var mid = h / 2;
+    for (var i = 0; i < n; i++){
+      var lp = Math.pow(Math.sin(Math.PI * (i + 0.5) / n), 0.55);
+      var k = Math.min(NB - 1, Math.floor(i / n * NB));
+      var v = (levels[k] || 0) * 0.9 + 0.10;
+      var bh = Math.max(1, lp * v * (h - 2));
+      var x = i * (w / n) + 0.5;
+      ctx.fillStyle = i / n < 0.62 ? 'rgba(27,27,27,.72)' : 'rgba(197,33,58,.82)';
+      ctx.fillRect(x, mid - bh / 2, Math.max(1, w / n * 0.42), bh);
+    }
+  }
+
+  /* ---- 数据 ---- */
+  function boot(){
+    var api = window.musicLocal && window.musicLocal.tracks;
+    var ready = api ? Promise.resolve({tracks: api}) : fetch('/music.json', {cache:'no-store'}).then(function(r){ return r.json(); });
+    ready.then(function(d){
+      tracks = (d && d.tracks) || [];
+      var st = localStorage.getItem('plStyle'); if (st === 'amll' || st === 'viz') pl.dataset.style = st;
+      if (tracks.length) load(0, false); else { paint(null); renderList(); }
+      syncTime(); tick();
+    }).catch(function(){ paint(null); renderList(); tick(); });
+  }
+
+  /* ---- 事件 ---- */
+  [el.play, el.vPlay].forEach(function(b){ if (b) b.addEventListener('click', toggle); });
+  [el.prev, el.vPrev].forEach(function(b){ if (b) b.addEventListener('click', function(){ load(idx - 1, true); }); });
+  [el.next, el.vNext].forEach(function(b){ if (b) b.addEventListener('click', function(){ load(idx + 1, true); }); });
+  [el.bar, el.vBar].forEach(function(b){ if (b) b.addEventListener('click', function(e){ seekBy(e, b); }); });
+  if (el.list) el.list.addEventListener('click', function(e){
+    var li = e.target.closest('li'); if (!li || !li.dataset.i) return;
+    load(parseInt(li.dataset.i, 10), true);
+  });
+  audio.addEventListener('timeupdate', syncTime);
+  audio.addEventListener('loadedmetadata', syncTime);
+  audio.addEventListener('play', function(){ ensureAudio(); setPlayIcon(); });
+  audio.addEventListener('pause', setPlayIcon);
+  audio.addEventListener('ended', function(){ load(idx + 1, true); });
+
+  if (el.style) el.style.addEventListener('click', function(e){
+    var b = e.target.closest('button[data-style]'); if (!b) return;
+    pl.dataset.style = b.dataset.style;
+    localStorage.setItem('plStyle', b.dataset.style);
+    [].forEach.call(el.style.querySelectorAll('button'), function(x){ x.classList.toggle('is-on', x === b); });
+    setTimeout(drawViz, 60);
+  });
+
+  function setImm(on){
+    document.body.classList.toggle('immersive', on);
+    document.documentElement.style.overflow = on ? 'hidden' : '';
+    if (on) ensureAudio();
+  }
+  if (el.imm) el.imm.addEventListener('click', function(){ setImm(!document.body.classList.contains('immersive')); });
+  window.addEventListener('keydown', function(e){
+    var imm = document.body.classList.contains('immersive');
+    if (e.key === 'Escape' || (imm && (e.key === 'i' || e.key === 'I'))){ if (imm) setImm(false); return; }
+    if (imm && (e.key === 'ArrowLeft')){ load(idx - 1, true); return; }
+    if (imm && (e.key === 'ArrowRight')){ load(idx + 1, true); return; }
+    if (imm && e.code === 'Space'){ e.preventDefault(); toggle(); }
   }, true);
 
-  /* 可视化绘制 */
-  var cv = el.canvas, ctx = cv.getContext('2d');
-  var dpr = Math.min(2, window.devicePixelRatio || 1);
-  function sizeCanvas() {
-    var r = cv.getBoundingClientRect();
-    if (!r.width || !r.height) return;
-    cv.width = Math.round(r.width * dpr);
-    cv.height = Math.round(r.height * dpr);
-  }
-  window.addEventListener('resize', sizeCanvas);
-  sizeCanvas();
-
-  var energy = 0, levels = new Array(NBARS).fill(0.08);
-  function sample() {
-    if (!analyser) return;
-    analyser.getByteFrequencyData(freq);
-    analyser.getByteTimeDomainData(tdata);
-    var sum = 0;
-    for (var k = 0; k < NBARS; k++) {
-      var f0 = Math.floor(Math.pow(k / NBARS, 1.7) * freq.length * 0.62);
-      var v = 0;
-      for (var m = 0; m < 3; m++) v = Math.max(v, freq[Math.min(freq.length - 1, f0 + m)] || 0);
-      levels[k] = levels[k] * 0.62 + (v / 255) * 0.38;
-      sum += levels[k];
-    }
-    energy = sum / NBARS;
-    for (var w = 0; w < NBARS; w++) {
-      bars[w].style.height = Math.max(6, Math.min(100, levels[w] * 100)) + '%';
-    }
-  }
-
-  function draw() {
-    var W = cv.width, H = cv.height;
-    if (!W || !H) { sizeCanvas(); return; }
-    ctx.clearRect(0, 0, W, H);
-    var cx = W * 0.5, cy = H * 0.5;
-    var baseR = Math.min(W, H) * 0.30;
-    ctx.save();
-    ctx.translate(cx, cy);
-    var n = 72;
-    for (var k = 0; k < n; k++) {
-      var idx2 = Math.floor(Math.pow(k / n, 1.6) * NBARS);
-      var v = Math.max(0.06, levels[Math.min(NBARS - 1, idx2)]);
-      var a = (k / n) * Math.PI * 2 - Math.PI / 2;
-      var len = baseR * (0.62 + v * 0.95);
-      var x1 = Math.cos(a) * baseR, y1 = Math.sin(a) * baseR;
-      var x2 = Math.cos(a) * (baseR + len), y2 = Math.sin(a) * (baseR + len);
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.lineTo(x2, y2);
-      ctx.lineWidth = (2 * Math.PI * baseR / n) * 0.46;
-      ctx.lineCap = 'round';
-      ctx.strokeStyle = 'rgba(255,255,255,' + (0.34 + v * 0.58) + ')';
-      ctx.stroke();
-    }
-    ctx.restore();
-    var glow = ctx.createRadialGradient(cx, cy, baseR * 0.6, cx, cy, baseR * 1.9);
-    glow.addColorStop(0, 'rgba(255,255,255,' + (0.05 + energy * 0.10) + ')');
-    glow.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = glow;
-    ctx.beginPath();
-    ctx.arc(cx, cy, baseR * 1.9, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  function loop() {
-    requestAnimationFrame(loop);
-    if (document.hidden) return;
-    if (pl.getAttribute('data-style') !== 'viz') return;
-    if (!audio.paused && analyser) sample();
-    else {
-      for (var k = 0; k < NBARS; k++) {
-        levels[k] += (0.06 - levels[k]) * 0.08;
-        bars[k].style.height = Math.max(6, levels[k] * 100) + '%';
-      }
-      energy *= 0.94;
-    }
-    draw();
-  }
-  loop();
-
-  fetch('/music.json', { cache: 'no-store' })
-    .then(function (r) { return r.json(); })
-    .then(function (d) {
-      var t = (d && (d.tracks || d)) || [];
-      if (!Array.isArray(t)) t = [];
-      tracks = t.filter(function (x) { return x && x.src; });
-      if (tracks.length) { i = 0; load(0, false); } else { paint(); }
-    })
-    .catch(function () { paint(); });
-
-  paint();
+  window._pl = { load: load, toggle: toggle, tracks: function(){ return tracks; }, state: function(){ return { idx: idx, style: pl.dataset.style, playing: !audio.paused }; } };
+  boot();
 })();
